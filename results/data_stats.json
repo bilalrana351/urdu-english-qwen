@@ -1,0 +1,375 @@
+{
+  "cleaning": {
+    "config": {
+      "in_dir": "/workspace/data/raw/urdu",
+      "out_dir": "/workspace/data/clean/urdu",
+      "workers": 16,
+      "batch_docs": 500,
+      "min_chars": 200,
+      "min_urdu_frac": 0.5
+    },
+    "splits": {
+      "val": {
+        "input_file": "/workspace/data/raw/urdu/val.txt",
+        "output_file": "/workspace/data/clean/urdu/val.txt",
+        "docs_in": 5606,
+        "chars_in": 7478520,
+        "bytes_in": 13122589,
+        "docs_out": 5606,
+        "chars_out": 7478197,
+        "bytes_out": 13122183,
+        "file_bytes_in": 13206679,
+        "file_bytes_out": 13206273,
+        "steps": {
+          "html": {
+            "docs": 1,
+            "chars": 3,
+            "bytes": 3
+          },
+          "wiki": {
+            "docs": 15,
+            "chars": 128,
+            "bytes": 166
+          },
+          "urls": {
+            "docs": 8,
+            "chars": 171,
+            "bytes": 171
+          },
+          "lines": {},
+          "malformed": {},
+          "normalize": {
+            "docs": 38,
+            "chars": 21,
+            "bytes": 66
+          },
+          "short": {},
+          "not_urdu": {},
+          "dup_within": {},
+          "dup_heldout": {}
+        },
+        "seconds": 0.3
+      },
+      "test": {
+        "input_file": "/workspace/data/raw/urdu/test.txt",
+        "output_file": "/workspace/data/clean/urdu/test.txt",
+        "docs_in": 5606,
+        "chars_in": 7319515,
+        "bytes_in": 12869811,
+        "docs_out": 5605,
+        "chars_out": 7319105,
+        "bytes_out": 12869270,
+        "file_bytes_in": 12953901,
+        "file_bytes_out": 12953345,
+        "steps": {
+          "html": {
+            "docs": 2,
+            "chars": 8,
+            "bytes": 8
+          },
+          "wiki": {
+            "docs": 11,
+            "chars": 161,
+            "bytes": 167
+          },
+          "urls": {
+            "docs": 8,
+            "chars": 128,
+            "bytes": 128
+          },
+          "lines": {},
+          "malformed": {},
+          "normalize": {
+            "docs": 31,
+            "chars": 21,
+            "bytes": 73
+          },
+          "short": {
+            "docs": 1
+          },
+          "not_urdu": {},
+          "dup_within": {},
+          "dup_heldout": {}
+        },
+        "seconds": 0.3,
+        "overlap_with_val_docs": 0
+      },
+      "train": {
+        "input_file": "/workspace/data/raw/urdu/train.txt",
+        "output_file": "/workspace/data/clean/urdu/train.txt",
+        "docs_in": 549373,
+        "chars_in": 718956480,
+        "bytes_in": 1265263812,
+        "docs_out": 549369,
+        "chars_out": 718936840,
+        "bytes_out": 1265235358,
+        "file_bytes_in": 1273504407,
+        "file_bytes_out": 1273475893,
+        "steps": {
+          "html": {
+            "docs": 47,
+            "chars": 314,
+            "bytes": 295
+          },
+          "wiki": {
+            "docs": 859,
+            "chars": 7729,
+            "bytes": 9715
+          },
+          "urls": {
+            "docs": 486,
+            "chars": 8550,
+            "bytes": 8552
+          },
+          "lines": {},
+          "malformed": {
+            "docs": 55,
+            "chars": 635
+          },
+          "normalize": {
+            "docs": 2285,
+            "chars": 2320,
+            "bytes": 8591
+          },
+          "short": {
+            "docs": 4
+          },
+          "not_urdu": {},
+          "dup_within": {},
+          "dup_heldout": {}
+        },
+        "seconds": 22.7
+      }
+    },
+    "seconds_total": 23.4
+  },
+  "cpt_blocks": {
+    "tokenizer": "Qwen/Qwen2.5-0.5B",
+    "tokenizer_revision": "060db6499f32faf8b98477b0a26969ef7d8b9987",
+    "separator": "<|endoftext|>",
+    "separator_id": 151643,
+    "block_size": 1024,
+    "dtype": "uint32",
+    "config": {
+      "urdu_dir": "/workspace/data/clean/urdu",
+      "out_dir": "/workspace/data/cpt",
+      "block_size": 1024,
+      "urdu_train_tokens": 120000000,
+      "urdu_eval_tokens": 2000000,
+      "english_train_tokens": 60000000,
+      "english_val_tokens": 1000000,
+      "fineweb_revision": "9bb295ddab0e05d785b879661af7260fed5140fc",
+      "fineweb_file": "sample/10BT/000_00000.parquet",
+      "english_min_chars": 500,
+      "english_min_lang_score": 0.9,
+      "english_pool_factor": 1.2,
+      "seed": 417,
+      "batch_docs": 2000,
+      "data_stats_out": "/workspace/urdu-english-qwen/results/data_stats.json"
+    },
+    "files": {
+      "urdu_val": {
+        "blocks": 1953,
+        "block_size": 1024,
+        "tokens": 1999872,
+        "documents": 2188,
+        "documents_complete": 2187,
+        "separator_tokens": 2187,
+        "source_bytes": 5247498,
+        "source_chars": 3004674,
+        "source_words": 634109,
+        "bytes_per_token": 2.6255,
+        "chars_per_token": 1.5033,
+        "tokens_per_word": 3.1521,
+        "mean_doc_tokens": 913.4,
+        "special_token_strings_removed": 0,
+        "source": "/workspace/data/clean/urdu/val.txt",
+        "corpus": "CS 417 Assignment-1 Urdu corpus (Wikipedia, UFAL, Express), cleaned by 02_clean_corpus.py",
+        "order": "file order (corpus shuffled with seed 417 in Assignment 1)",
+        "seconds": 0.4
+      },
+      "urdu_test": {
+        "blocks": 1953,
+        "block_size": 1024,
+        "tokens": 1999872,
+        "documents": 2325,
+        "documents_complete": 2324,
+        "separator_tokens": 2324,
+        "source_bytes": 5298456,
+        "source_chars": 3010376,
+        "source_words": 648282,
+        "bytes_per_token": 2.6429,
+        "chars_per_token": 1.5017,
+        "tokens_per_word": 3.0918,
+        "mean_doc_tokens": 856.3,
+        "special_token_strings_removed": 0,
+        "source": "/workspace/data/clean/urdu/test.txt",
+        "corpus": "CS 417 Assignment-1 Urdu corpus (Wikipedia, UFAL, Express), cleaned by 02_clean_corpus.py",
+        "order": "file order (corpus shuffled with seed 417 in Assignment 1)",
+        "seconds": 0.4
+      },
+      "urdu_train": {
+        "blocks": 117187,
+        "block_size": 1024,
+        "tokens": 119999488,
+        "documents": 136427,
+        "documents_complete": 136426,
+        "separator_tokens": 136426,
+        "source_bytes": 316881774,
+        "source_chars": 180052528,
+        "source_words": 38637872,
+        "bytes_per_token": 2.6437,
+        "chars_per_token": 1.5021,
+        "tokens_per_word": 3.1022,
+        "mean_doc_tokens": 878.6,
+        "special_token_strings_removed": 0,
+        "source": "/workspace/data/clean/urdu/train.txt",
+        "corpus": "CS 417 Assignment-1 Urdu corpus (Wikipedia, UFAL, Express), cleaned by 02_clean_corpus.py",
+        "order": "file order (corpus shuffled with seed 417 in Assignment 1)",
+        "seconds": 16.5
+      },
+      "english_val": {
+        "blocks": 976,
+        "block_size": 1024,
+        "tokens": 999424,
+        "documents": 1361,
+        "documents_complete": 1360,
+        "separator_tokens": 1360,
+        "source_bytes": 4583969,
+        "source_chars": 4556273,
+        "source_words": 774011,
+        "bytes_per_token": 4.5912,
+        "chars_per_token": 4.5634,
+        "tokens_per_word": 1.2899,
+        "mean_doc_tokens": 731.6,
+        "special_token_strings_removed": 0,
+        "source": {
+          "dataset": "HuggingFaceFW/fineweb",
+          "config": "sample-10BT",
+          "revision": "9bb295ddab0e05d785b879661af7260fed5140fc",
+          "file": "sample/10BT/000_00000.parquet",
+          "row_groups_read": [
+            0,
+            123
+          ],
+          "licence": "odc-by",
+          "licence_note": "ODC-By 1.0; also subject to the Common Crawl terms of use",
+          "filter": {
+            "language": "en",
+            "min_language_score": 0.9,
+            "min_chars_after_normalize": 500
+          },
+          "docs_read": 122947,
+          "docs_dropped": {
+            "not_en": 0,
+            "low_lang_score": 25144,
+            "short": 5548
+          },
+          "pool_docs": 92255,
+          "pool_est_gpt2_tokens": 73205156,
+          "shuffle_seed": 417
+        },
+        "seconds": 0.3
+      },
+      "english_train": {
+        "blocks": 58593,
+        "block_size": 1024,
+        "tokens": 59999232,
+        "documents": 76850,
+        "documents_complete": 76849,
+        "separator_tokens": 76849,
+        "source_bytes": 274646273,
+        "source_chars": 272887476,
+        "source_words": 46269594,
+        "bytes_per_token": 4.5832,
+        "chars_per_token": 4.5539,
+        "tokens_per_word": 1.2951,
+        "mean_doc_tokens": 779.7,
+        "special_token_strings_removed": 0,
+        "source": {
+          "dataset": "HuggingFaceFW/fineweb",
+          "config": "sample-10BT",
+          "revision": "9bb295ddab0e05d785b879661af7260fed5140fc",
+          "file": "sample/10BT/000_00000.parquet",
+          "row_groups_read": [
+            0,
+            123
+          ],
+          "licence": "odc-by",
+          "licence_note": "ODC-By 1.0; also subject to the Common Crawl terms of use",
+          "filter": {
+            "language": "en",
+            "min_language_score": 0.9,
+            "min_chars_after_normalize": 500
+          },
+          "docs_read": 122947,
+          "docs_dropped": {
+            "not_en": 0,
+            "low_lang_score": 25144,
+            "short": 5548
+          },
+          "pool_docs": 92255,
+          "pool_est_gpt2_tokens": 73205156,
+          "shuffle_seed": 417
+        },
+        "seconds": 15.2
+      }
+    },
+    "english_pool_seconds": 40.7,
+    "overlap_checks": {
+      "urdu_train&urdu_val": 0,
+      "urdu_train&urdu_test": 0,
+      "urdu_val&urdu_test": 0,
+      "english_train&english_val": 0,
+      "english_train&english_val_fineweb_ids": 0
+    },
+    "sanity": {
+      "urdu_val": {
+        "shape": [
+          1953,
+          1024
+        ],
+        "dtype": "uint32",
+        "max_id": 151643,
+        "separator_tokens": 2187
+      },
+      "urdu_test": {
+        "shape": [
+          1953,
+          1024
+        ],
+        "dtype": "uint32",
+        "max_id": 151643,
+        "separator_tokens": 2324
+      },
+      "urdu_train": {
+        "shape": [
+          117187,
+          1024
+        ],
+        "dtype": "uint32",
+        "max_id": 151643,
+        "separator_tokens": 136426
+      },
+      "english_val": {
+        "shape": [
+          976,
+          1024
+        ],
+        "dtype": "uint32",
+        "max_id": 151643,
+        "separator_tokens": 1360
+      },
+      "english_train": {
+        "shape": [
+          58593,
+          1024
+        ],
+        "dtype": "uint32",
+        "max_id": 151643,
+        "separator_tokens": 76849
+      }
+    },
+    "seconds_total": 74.9
+  }
+}

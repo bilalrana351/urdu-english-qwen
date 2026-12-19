@@ -1,0 +1,22 @@
+# Training / data (GPU instance). Versions are the ones the experiments ran with.
+torch==2.14.1
+transformers==5.27.1
+datasets==5.2.0
+accelerate==1.16.0
+peft==0.22.0
+trl==1.20.0
+tokenizers==0.23.3
+huggingface_hub==2.8.0
+kernels==0.19.3        # FlashAttention-2 kernel used by train_cpt.py / train_sft.py
+numpy
+pandas
+pyarrow
+regex
+tqdm
+gdown
+# Evaluation and report figures
+anthropic>=2.23        # LLM-as-a-judge (scripts/eval_judge.py)
+sacrebleu
+matplotlib
+# Demo
+gradio

@@ -1,0 +1,32 @@
+{
+  "model": "Qwen/Qwen2.5-0.5B",
+  "tag": "base",
+  "template": "chatml",
+  "prompts_file": "eval/prompts.jsonl",
+  "n_prompts": 60,
+  "example_formatted_prompt": "<|im_start|>user\nپاکستان کا دارالحکومت کون سا شہر ہے؟<|im_end|>\n<|im_start|>assistant\n",
+  "generation_config": {
+    "max_new_tokens": 320,
+    "do_sample": false,
+    "repetition_penalty": 1.1,
+    "pad_token_id": 151643,
+    "eos_token_id": [
+      151645,
+      151643
+    ],
+    "transformers_version": "5.27.1"
+  },
+  "batch_size": 16,
+  "dtype": "float32",
+  "seed": 1234,
+  "elapsed_s": 15.2,
+  "new_tokens_total": 13061,
+  "new_tokens_per_s": 859.0,
+  "n_truncated": 34,
+  "versions": {
+    "torch": "2.14.1+cu130",
+    "transformers": "5.27.1",
+    "python": "3.12.3"
+  },
+  "gpu": "NVIDIA GeForce RTX 5090"
+}

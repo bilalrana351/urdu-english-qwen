@@ -1,0 +1,702 @@
+{
+  "description": "Bilingual Urdu/English SFT dataset built by scripts/data/04_build_sft_dataset.py",
+  "args": {
+    "out_dir": "/workspace/data/sft",
+    "stats_out": "/workspace/urdu-english-qwen/results/sft_stats.json",
+    "exclude_prompts": "eval/prompts.jsonl",
+    "tokenizer": "Qwen/Qwen2.5-0.5B",
+    "max_tokens": 1024,
+    "val_size": 1000,
+    "seed": 1234
+  },
+  "tokenizer": "Qwen/Qwen2.5-0.5B",
+  "eval_exclusion": {
+    "file": "eval/prompts.jsonl",
+    "found": true,
+    "n_prompts": 60,
+    "n_payloads": 59
+  },
+  "train": {
+    "n": 55145,
+    "by_lang": {
+      "en": 21510,
+      "en-ur": 3585,
+      "ur": 26465,
+      "ur-en": 3585
+    },
+    "by_task": {
+      "instruct": 23361,
+      "qa": 16253,
+      "summarization": 8361,
+      "translation": 7170
+    },
+    "by_lang_task": {
+      "en-ur/translation": 3585,
+      "en/instruct": 10841,
+      "en/qa": 6237,
+      "en/summarization": 4432,
+      "ur-en/translation": 3585,
+      "ur/instruct": 12520,
+      "ur/qa": 10016,
+      "ur/summarization": 3929
+    },
+    "by_source": {
+      "CohereLabs/aya_dataset": 335,
+      "HuggingFaceH4/no_robots": 5898,
+      "ai4bharat/indic-align": 8843,
+      "csebuetnlp/xlsum": 7267,
+      "databricks/databricks-dolly-15k": 5881,
+      "large-traversaal/urdu-instruct": 18071,
+      "rajpurkar/squad": 2463,
+      "uqa/UQA": 2457,
+      "yahma/alpaca-cleaned": 3930
+    },
+    "by_bucket": {
+      "alpaca_en": 3930,
+      "aya_ur": 335,
+      "dolly_en": 5881,
+      "ia_dolly_ur": 2955,
+      "ia_oasst_ur": 1469,
+      "ia_translation_en_ur": 1816,
+      "ia_translation_ur_en": 1816,
+      "ia_wikihow_ur": 787,
+      "lt_classification": 1473,
+      "lt_ethics": 778,
+      "lt_generation": 4422,
+      "lt_qa": 5890,
+      "lt_reasoning": 1970,
+      "lt_translation_en_ur": 1769,
+      "lt_translation_ur_en": 1769,
+      "no_robots_en": 5898,
+      "squad_en": 2463,
+      "uqa_ur": 2457,
+      "xlsum_en": 3338,
+      "xlsum_ur": 3929
+    },
+    "multi_turn": 615,
+    "response_language_share": {
+      "urdu": 0.5449,
+      "english": 0.4551
+    },
+    "tokens_all": {
+      "n": 55145,
+      "mean": 274.4,
+      "median": 172,
+      "p90": 688,
+      "p99": 987,
+      "max": 1024,
+      "total": 15130379
+    },
+    "tokens_by_lang_task": {
+      "en-ur/translation": {
+        "n": 3585,
+        "mean": 132.3,
+        "median": 73,
+        "p90": 344,
+        "p99": 569,
+        "max": 670,
+        "total": 474319
+      },
+      "en/instruct": {
+        "n": 10841,
+        "mean": 229.8,
+        "median": 192,
+        "p90": 470,
+        "p99": 778,
+        "max": 1023,
+        "total": 2491648
+      },
+      "en/qa": {
+        "n": 6237,
+        "mean": 188.8,
+        "median": 169,
+        "p90": 326,
+        "p99": 707,
+        "max": 1024,
+        "total": 1177733
+      },
+      "en/summarization": {
+        "n": 4432,
+        "mean": 460.3,
+        "median": 420,
+        "p90": 792,
+        "p99": 987,
+        "max": 1023,
+        "total": 2040117
+      },
+      "ur-en/translation": {
+        "n": 3585,
+        "mean": 142.1,
+        "median": 78,
+        "p90": 374,
+        "p99": 601,
+        "max": 795,
+        "total": 509376
+      },
+      "ur/instruct": {
+        "n": 12520,
+        "mean": 250.7,
+        "median": 164,
+        "p90": 667,
+        "p99": 983,
+        "max": 1024,
+        "total": 3138837
+      },
+      "ur/qa": {
+        "n": 10016,
+        "mean": 223.0,
+        "median": 94,
+        "p90": 568,
+        "p99": 898,
+        "max": 1024,
+        "total": 2233630
+      },
+      "ur/summarization": {
+        "n": 3929,
+        "mean": 780.0,
+        "median": 803,
+        "p90": 983,
+        "p99": 1020,
+        "max": 1024,
+        "total": 3064719
+      }
+    }
+  },
+  "val": {
+    "n": 1000,
+    "by_lang": {
+      "en": 390,
+      "en-ur": 65,
+      "ur": 480,
+      "ur-en": 65
+    },
+    "by_task": {
+      "instruct": 424,
+      "qa": 295,
+      "summarization": 151,
+      "translation": 130
+    },
+    "by_lang_task": {
+      "en-ur/translation": 65,
+      "en/instruct": 197,
+      "en/qa": 113,
+      "en/summarization": 80,
+      "ur-en/translation": 65,
+      "ur/instruct": 227,
+      "ur/qa": 182,
+      "ur/summarization": 71
+    },
+    "by_source": {
+      "CohereLabs/aya_dataset": 10,
+      "HuggingFaceH4/no_robots": 102,
+      "ai4bharat/indic-align": 157,
+      "csebuetnlp/xlsum": 133,
+      "databricks/databricks-dolly-15k": 119,
+      "large-traversaal/urdu-instruct": 329,
+      "rajpurkar/squad": 37,
+      "uqa/UQA": 43,
+      "yahma/alpaca-cleaned": 70
+    },
+    "by_bucket": {
+      "alpaca_en": 70,
+      "aya_ur": 10,
+      "dolly_en": 119,
+      "ia_dolly_ur": 45,
+      "ia_oasst_ur": 31,
+      "ia_translation_en_ur": 34,
+      "ia_translation_ur_en": 34,
+      "ia_wikihow_ur": 13,
+      "lt_classification": 27,
+      "lt_ethics": 22,
+      "lt_generation": 78,
+      "lt_qa": 110,
+      "lt_reasoning": 30,
+      "lt_translation_en_ur": 31,
+      "lt_translation_ur_en": 31,
+      "no_robots_en": 102,
+      "squad_en": 37,
+      "uqa_ur": 43,
+      "xlsum_en": 62,
+      "xlsum_ur": 71
+    },
+    "multi_turn": 12,
+    "response_language_share": {
+      "urdu": 0.545,
+      "english": 0.455
+    },
+    "tokens_all": {
+      "n": 1000,
+      "mean": 267.1,
+      "median": 171,
+      "p90": 658,
+      "p99": 989,
+      "max": 1020,
+      "total": 267140
+    },
+    "tokens_by_lang_task": {
+      "en-ur/translation": {
+        "n": 65,
+        "mean": 128.8,
+        "median": 70,
+        "p90": 337,
+        "p99": 649,
+        "max": 649,
+        "total": 8369
+      },
+      "en/instruct": {
+        "n": 197,
+        "mean": 228.2,
+        "median": 200,
+        "p90": 474,
+        "p99": 684,
+        "max": 879,
+        "total": 44951
+      },
+      "en/qa": {
+        "n": 113,
+        "mean": 176.6,
+        "median": 157,
+        "p90": 312,
+        "p99": 448,
+        "max": 563,
+        "total": 19957
+      },
+      "en/summarization": {
+        "n": 80,
+        "mean": 448.4,
+        "median": 389,
+        "p90": 694,
+        "p99": 1010,
+        "max": 1010,
+        "total": 35873
+      },
+      "ur-en/translation": {
+        "n": 65,
+        "mean": 126.2,
+        "median": 75,
+        "p90": 321,
+        "p99": 554,
+        "max": 554,
+        "total": 8201
+      },
+      "ur/instruct": {
+        "n": 227,
+        "mean": 243.2,
+        "median": 164,
+        "p90": 629,
+        "p99": 958,
+        "max": 1007,
+        "total": 55215
+      },
+      "ur/qa": {
+        "n": 182,
+        "mean": 214.8,
+        "median": 96,
+        "p90": 571,
+        "p99": 884,
+        "max": 912,
+        "total": 39086
+      },
+      "ur/summarization": {
+        "n": 71,
+        "mean": 781.5,
+        "median": 785,
+        "p90": 989,
+        "p99": 1020,
+        "max": 1020,
+        "total": 55488
+      }
+    }
+  },
+  "buckets": {
+    "ia_translation_en_ur": {
+      "candidates": 5116,
+      "examined": 2078,
+      "passed_text_filters": 2007,
+      "selected": 1850,
+      "quota": 1850,
+      "removed": {
+        "boilerplate": 3,
+        "english_leftover": 2,
+        "lang_mismatch": 1,
+        "length_ratio": 41,
+        "mt_artefact": 2,
+        "number_mismatch": 17,
+        "repeated_line": 2,
+        "url_or_email": 3
+      },
+      "seconds": 1.4
+    },
+    "ia_translation_ur_en": {
+      "candidates": 5121,
+      "examined": 2080,
+      "passed_text_filters": 2008,
+      "selected": 1850,
+      "quota": 1850,
+      "removed": {
+        "boilerplate": 3,
+        "code": 3,
+        "duplicate_prompt": 1,
+        "english_leftover": 2,
+        "lang_mismatch": 4,
+        "length_ratio": 26,
+        "mt_artefact": 2,
+        "number_mismatch": 23,
+        "repeated_line": 3,
+        "url_or_email": 6
+      },
+      "seconds": 0.9
+    },
+    "lt_translation_en_ur": {
+      "candidates": 4215,
+      "examined": 1954,
+      "passed_text_filters": 1932,
+      "selected": 1800,
+      "quota": 1800,
+      "removed": {
+        "lang_mismatch": 22
+      },
+      "seconds": 0.3
+    },
+    "lt_translation_ur_en": {
+      "candidates": 5786,
+      "examined": 1975,
+      "passed_text_filters": 1932,
+      "selected": 1800,
+      "quota": 1800,
+      "removed": {
+        "lang_mismatch": 43
+      },
+      "seconds": 0.3
+    },
+    "ia_dolly_ur": {
+      "candidates": 10435,
+      "examined": 4941,
+      "passed_text_filters": 3165,
+      "selected": 3000,
+      "quota": 3000,
+      "removed": {
+        "boilerplate": 14,
+        "code": 15,
+        "document_used_elsewhere": 1710,
+        "duplicate_prompt": 30,
+        "english_leftover": 11,
+        "lang_mismatch": 10,
+        "mt_artefact": 6,
+        "profanity": 1,
+        "repeated_line": 7,
+        "too_long": 109,
+        "too_short": 2
+      },
+      "seconds": 1.9
+    },
+    "lt_qa": {
+      "candidates": 8177,
+      "examined": 6320,
+      "passed_text_filters": 6144,
+      "selected": 6000,
+      "quota": 6000,
+      "removed": {
+        "boilerplate": 2,
+        "lang_mismatch": 174
+      },
+      "seconds": 0.6
+    },
+    "lt_generation": {
+      "candidates": 5907,
+      "examined": 4609,
+      "passed_text_filters": 4608,
+      "selected": 4500,
+      "quota": 4500,
+      "removed": {
+        "lang_mismatch": 1
+      },
+      "seconds": 0.8
+    },
+    "lt_reasoning": {
+      "candidates": 9590,
+      "examined": 2319,
+      "passed_text_filters": 2048,
+      "selected": 2000,
+      "quota": 2000,
+      "removed": {
+        "english_leftover": 7,
+        "lang_mismatch": 263,
+        "repeated_line": 1
+      },
+      "seconds": 0.3
+    },
+    "lt_classification": {
+      "candidates": 9009,
+      "examined": 1784,
+      "passed_text_filters": 1536,
+      "selected": 1500,
+      "quota": 1500,
+      "removed": {
+        "english_leftover": 1,
+        "lang_mismatch": 169,
+        "too_short": 78
+      },
+      "seconds": 0.3
+    },
+    "lt_ethics": {
+      "candidates": 9002,
+      "examined": 944,
+      "passed_text_filters": 944,
+      "selected": 800,
+      "quota": 800,
+      "removed": {},
+      "seconds": 0.1
+    },
+    "aya_ur": {
+      "candidates": 654,
+      "examined": 654,
+      "passed_text_filters": 522,
+      "selected": 345,
+      "quota": null,
+      "removed": {
+        "boilerplate": 7,
+        "duplicate_prompt": 58,
+        "english_leftover": 22,
+        "lang_mismatch": 65,
+        "repeated_line": 38,
+        "too_long": 119
+      },
+      "seconds": 0.7
+    },
+    "ia_oasst_ur": {
+      "candidates": 19909,
+      "examined": 3662,
+      "passed_text_filters": 2821,
+      "selected": 1500,
+      "quota": 1500,
+      "removed": {
+        "boilerplate": 300,
+        "code": 149,
+        "duplicate_prompt": 346,
+        "english_leftover": 42,
+        "lang_mismatch": 45,
+        "mt_artefact": 32,
+        "profanity": 24,
+        "repeated_line": 56,
+        "too_long": 965,
+        "too_short": 193
+      },
+      "seconds": 4.1
+    },
+    "ia_wikihow_ur": {
+      "candidates": 20313,
+      "examined": 3225,
+      "passed_text_filters": 2920,
+      "selected": 800,
+      "quota": 800,
+      "removed": {
+        "code": 10,
+        "english_leftover": 113,
+        "lang_mismatch": 8,
+        "mt_artefact": 35,
+        "repeated_line": 138,
+        "too_long": 2107,
+        "too_short": 1
+      },
+      "seconds": 12.0
+    },
+    "uqa_ur": {
+      "candidates": 83018,
+      "examined": 2696,
+      "passed_text_filters": 2576,
+      "selected": 2500,
+      "quota": 2500,
+      "removed": {
+        "english_leftover": 46,
+        "lang_mismatch": 51,
+        "mt_artefact": 22,
+        "profanity": 1,
+        "same_document": 18,
+        "too_long": 51
+      },
+      "seconds": 3.3
+    },
+    "xlsum_ur": {
+      "candidates": 60393,
+      "examined": 13118,
+      "passed_text_filters": 13087,
+      "selected": 4000,
+      "quota": 4000,
+      "removed": {
+        "english_leftover": 12,
+        "lang_mismatch": 1,
+        "mt_artefact": 5,
+        "profanity": 1,
+        "too_long": 9079,
+        "too_short": 12
+      },
+      "seconds": 39.7
+    },
+    "xlsum_en": {
+      "candidates": 258654,
+      "examined": 3588,
+      "passed_text_filters": 3584,
+      "selected": 3400,
+      "quota": 3400,
+      "removed": {
+        "profanity": 4,
+        "too_long": 26
+      },
+      "seconds": 70.6
+    },
+    "dolly_en": {
+      "candidates": 15011,
+      "examined": 11332,
+      "passed_text_filters": 6205,
+      "selected": 6000,
+      "quota": 6000,
+      "removed": {
+        "boilerplate": 24,
+        "document_used_elsewhere": 5080,
+        "duplicate_prompt": 40,
+        "lang_mismatch": 12,
+        "mt_artefact": 1,
+        "profanity": 2,
+        "too_long": 145,
+        "too_short": 8
+      },
+      "seconds": 4.2
+    },
+    "no_robots_en": {
+      "candidates": 8371,
+      "examined": 6190,
+      "passed_text_filters": 6144,
+      "selected": 6000,
+      "quota": 6000,
+      "removed": {
+        "boilerplate": 2,
+        "duplicate_prompt": 3,
+        "eval_overlap_exact": 1,
+        "lang_mismatch": 2,
+        "mt_artefact": 1,
+        "profanity": 20,
+        "too_long": 106,
+        "too_short": 20
+      },
+      "seconds": 3.7
+    },
+    "alpaca_en": {
+      "candidates": 51760,
+      "examined": 4461,
+      "passed_text_filters": 4096,
+      "selected": 4000,
+      "quota": 4000,
+      "removed": {
+        "boilerplate": 130,
+        "code": 179,
+        "lang_mismatch": 1,
+        "too_short": 55
+      },
+      "seconds": 1.8
+    },
+    "squad_en": {
+      "candidates": 87599,
+      "examined": 2711,
+      "passed_text_filters": 2701,
+      "selected": 2500,
+      "quota": 2500,
+      "removed": {
+        "lang_mismatch": 5,
+        "profanity": 5,
+        "same_document": 168
+      },
+      "seconds": 2.1
+    }
+  },
+  "removed_by_filter_total": {
+    "boilerplate": 485,
+    "code": 356,
+    "document_used_elsewhere": 6790,
+    "duplicate_prompt": 478,
+    "english_leftover": 258,
+    "eval_overlap_exact": 1,
+    "lang_mismatch": 877,
+    "length_ratio": 67,
+    "mt_artefact": 106,
+    "number_mismatch": 40,
+    "profanity": 58,
+    "repeated_line": 245,
+    "same_document": 186,
+    "too_long": 12707,
+    "too_short": 369,
+    "url_or_email": 9
+  },
+  "filter_notes": {
+    "removed counts": "per bucket, over the candidates examined (in seeded random order) before the bucket quota was filled, not over the whole source",
+    "lang_mismatch": "Urdu responses need >=85% Arabic-script letters (prompts >=50%); English responses >=95% Latin letters (prompts >=90%); translation sources checked too",
+    "english_leftover": "a run of >=5 (translations: >=4) consecutive Latin-script words inside Urdu text, or a UQA context with >10% Latin letters",
+    "mt_artefact": "unknown-token marks (⁇, <unk>) or a word repeated 4+ times in a row",
+    "code": "source code (only for machine-translated sources and Alpaca)",
+    "boilerplate": "'as an AI language model' style assistant-identity text (English and Urdu)",
+    "too_short": "reply shorter than the bucket minimum, or a user message under 8 characters",
+    "profanity": "English profanity/slurs in the text or in the English original",
+    "length_ratio": "translation pairs whose target/source character ratio is implausible",
+    "number_mismatch / url_or_email": "machine-translated pairs whose numbers differ, or that contain URLs/e-mails (which the MT system mangles)",
+    "repeated_line": "a reply contains the same line (>=15 chars) twice",
+    "answer_not_in_context": "extractive QA answer is not a substring of its passage",
+    "eval_overlap_*": "prompt equals an evaluation prompt, or contains an evaluation passage"
+  },
+  "sources": {
+    "large-traversaal/urdu-instruct": {
+      "hub_id": "large-traversaal/urdu-instruct",
+      "revision": "ef3bd1c37d13702335f57801d459f8c3818152c7",
+      "license": "cc-by-sa-4.0",
+      "note": "GPT-4o-generated native Urdu instructions (Alif-1.0 project)"
+    },
+    "CohereLabs/aya_dataset": {
+      "hub_id": "CohereLabs/aya_dataset",
+      "revision": "f9ea04583f02a8f86404ff6c58bf75fe637df8a2",
+      "license": "apache-2.0",
+      "note": "human-written; Urdu rows of the train split"
+    },
+    "ai4bharat/indic-align": {
+      "hub_id": "ai4bharat/indic-align",
+      "revision": "032b6a9070e7f85f1a38e0506419f4590a20455a",
+      "license": "cc-by-4.0",
+      "note": "Dolly/OpenAssistant/WikiHow machine-translated with IndicTrans2 (urd_Arab column)"
+    },
+    "uqa/UQA": {
+      "hub_id": "uqa/UQA",
+      "revision": "92455d5936280a83aa750edb12753f4a95488b7c",
+      "license": "cc-by-4.0",
+      "note": "SQuAD 2.0 translated into Urdu; answerable questions only"
+    },
+    "csebuetnlp/xlsum": {
+      "hub_id": "csebuetnlp/xlsum",
+      "revision": "30fece425f9a3866e04321773ca7a80056d55ca6",
+      "license": "cc-by-nc-sa-4.0",
+      "note": "BBC articles + one/two-sentence summaries; train split only"
+    },
+    "databricks/databricks-dolly-15k": {
+      "hub_id": "databricks/databricks-dolly-15k",
+      "revision": "bdd27f4d94b9c1f951818a7da7fd7aeea5dbff1a",
+      "license": "cc-by-sa-3.0",
+      "note": "human-written English instructions"
+    },
+    "HuggingFaceH4/no_robots": {
+      "hub_id": "HuggingFaceH4/no_robots",
+      "revision": "e6f9a4ac5c37faeb744ba9ecf0473184d7f8105b",
+      "license": "cc-by-nc-4.0",
+      "note": "human-written English instructions; Coding category and system-prompt chats dropped"
+    },
+    "yahma/alpaca-cleaned": {
+      "hub_id": "yahma/alpaca-cleaned",
+      "revision": "12567cabf869d7c92e573c7c783905fc160e9639",
+      "license": "cc-by-4.0",
+      "note": "cleaned Stanford Alpaca (text-davinci-003 generated); code examples dropped"
+    },
+    "rajpurkar/squad": {
+      "hub_id": "rajpurkar/squad",
+      "revision": "7b6d24c440a36b6815f21b70d25016731768db1f",
+      "license": "cc-by-sa-4.0",
+      "note": "SQuAD 1.1 train; one question per paragraph"
+    }
+  },
+  "seconds": 151.3
+}
