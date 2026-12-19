@@ -1,0 +1,18 @@
+[
+  {
+    "tag": "instruct",
+    "judge_model": "claude-sonnet-5-5",
+    "this_run": {
+      "input_tokens": 32902,
+      "output_tokens": 6614,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 157080,
+      "requests": 60,
+      "judged_via_api": 60,
+      "failures": [],
+      "elapsed_s": 30.3,
+      "estimated_cost_usd": 0.14765,
+      "estimated_cost_per_response_usd": 0.00246
+    }
+  }
+]

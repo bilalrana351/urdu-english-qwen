@@ -1,0 +1,23 @@
+{
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "tag": "instruct",
+  "dtype": "bf16",
+  "urdu_val": {
+    "loss": 2.7938058403528636,
+    "ppl": 16.343100824232074,
+    "tokens": 1997919,
+    "blocks": 1953
+  },
+  "urdu_test": {
+    "loss": 2.8306839587391464,
+    "ppl": 16.957054785004143,
+    "tokens": 1997919,
+    "blocks": 1953
+  },
+  "english_val": {
+    "loss": 3.1111209479925344,
+    "ppl": 22.446191317017398,
+    "tokens": 998448,
+    "blocks": 976
+  }
+}
