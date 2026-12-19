@@ -1,0 +1,23 @@
+{
+  "model": "/workspace/checkpoints/sft_base/final",
+  "tag": "sft_base",
+  "dtype": "bf16",
+  "urdu_val": {
+    "loss": 2.1741165956859754,
+    "ppl": 8.794412667493297,
+    "tokens": 1997919,
+    "blocks": 1953
+  },
+  "urdu_test": {
+    "loss": 2.2003212374091454,
+    "ppl": 9.027913137099292,
+    "tokens": 1997919,
+    "blocks": 1953
+  },
+  "english_val": {
+    "loss": 3.290635860556756,
+    "ppl": 26.85993740181325,
+    "tokens": 998448,
+    "blocks": 976
+  }
+}
