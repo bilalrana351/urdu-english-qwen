@@ -18,6 +18,7 @@ and writes
       c_judge_by_language.png  judge overall score per model, Urdu vs English responses
       d_judge_by_task.png      judge overall score per model and task
       e_q2_sft_vs_cpt_sft.png  Q2: direct SFT vs CPT->SFT, every criterion, by language
+      f_q1_judge_vs_urdu_share.png  Q1: judge overall on Urdu / English responses vs Urdu share
 
 Missing inputs are reported (in the console, summary.json and summary.md) and the affected
 tables/figures are skipped; malformed files are an error.
@@ -33,6 +34,13 @@ Besides the judge, two automatic, API-free metrics are computed from the generat
 "Language" in the judge breakdowns is the expected RESPONSE language (`expected_lang`), so
 English->Urdu translation counts as an Urdu response. Confidence intervals are 95%
 percentile bootstrap intervals over prompts (10,000 resamples, fixed seed).
+
+Because every model answers the same prompts, models are also compared prompt by prompt
+(section "Paired comparisons", key "paired" in summary.json): mean per-prompt score difference,
+paired bootstrap CI, paired sign-flip permutation p-value and win/tie/loss counts, for every
+criterion on all prompts, per response language and per task. Comparisons: every sft_cpt_u*
+vs sft_base (Q2), every fine-tuned model vs instruct, and every Urdu share vs the 80 % share
+(Q1). No multiple-comparison correction is applied.
 
 Run anywhere (numpy + matplotlib; sacrebleu optional), from the repo root:
 
@@ -166,6 +174,56 @@ def rate(flags) -> dict:
             "n_pass": int(sum(flags))}
 
 
+def paired_stats(a, b, n_boot: int = 10_000, n_perm: int = 10_000, seed: int = 0) -> dict:
+    """Paired comparison of per-prompt scores a[i] vs b[i] (difference = a - b).
+
+    Mean difference with a 95 % percentile bootstrap interval (resampling prompts, i.e. pairs),
+    a two-sided p-value from a sign-flip permutation test (under H0 each difference is equally
+    likely to have either sign; p = (1 + #{|perm mean| >= |observed mean|}) / (1 + n_perm)),
+    and win / tie / loss counts of a against b. Fixed seeds, so reruns give the same numbers.
+    """
+    a, b = np.asarray(a, dtype=float), np.asarray(b, dtype=float)
+    d = a - b
+    if d.size == 0:
+        return {"n": 0, "mean_a": None, "mean_b": None, "mean_diff": None, "lo": None, "hi": None,
+                "p": None, "wins": 0, "ties": 0, "losses": 0}
+    rng = np.random.default_rng(seed)
+    boot = d[rng.integers(0, d.size, size=(n_boot, d.size))].mean(axis=1)
+    lo, hi = np.percentile(boot, [2.5, 97.5])
+    signs = np.random.default_rng(seed + 1).choice((-1.0, 1.0), size=(n_perm, d.size))
+    perm = np.abs((signs * d).mean(axis=1))
+    p = (1 + int((perm >= abs(d.mean()) - 1e-12).sum())) / (n_perm + 1)
+    return {"n": int(d.size), "mean_a": float(a.mean()), "mean_b": float(b.mean()),
+            "mean_diff": float(d.mean()), "lo": float(lo), "hi": float(hi), "p": float(p),
+            "wins": int((d > 0).sum()), "ties": int((d == 0).sum()), "losses": int((d < 0).sum())}
+
+
+def paired_compare(rows_a: list[dict], rows_b: list[dict]) -> dict:
+    """Paired stats of model a vs model b on their shared prompt ids, for every criterion, on all
+    prompts, per expected response language and per task. Raises ValueError when a shared id
+    has a different task or response language in the two files (not the same prompt set)."""
+    ia, ib = {r["id"]: r for r in rows_a}, {r["id"]: r for r in rows_b}
+    ids = sorted(set(ia) & set(ib))
+    bad = [i for i in ids if (ia[i]["task"], ia[i]["expected_lang"]) != (ib[i]["task"], ib[i]["expected_lang"])]
+    if bad:
+        raise ValueError(f"prompt ids with different task/language in the two files: {bad[:5]}")
+
+    def block(sub):
+        return {c: paired_stats([ia[i][c] for i in sub], [ib[i][c] for i in sub]) for c in CRITERIA}
+
+    out = {"n_shared": len(ids), "n_only_a": len(set(ia) - set(ib)), "n_only_b": len(set(ib) - set(ia)),
+           "all": block(ids), "by_lang": {}, "by_task": {}}
+    for lang in ("ur", "en"):
+        sub = [i for i in ids if ia[i]["expected_lang"] == lang]
+        if sub:
+            out["by_lang"][lang] = block(sub)
+    for task in TASKS:
+        sub = [i for i in ids if ia[i]["task"] == task]
+        if sub:
+            out["by_task"][task] = block(sub)
+    return out
+
+
 # --------------------------------------------------------------------------- language check
 
 def script_counts(text: str) -> dict:
@@ -259,6 +317,88 @@ def load_runs(runs_dir: Path, notes: list[str]) -> dict:
     if not runs:
         notes.append(f"no training logs found under {runs_dir}/*/log.jsonl")
     return runs
+
+
+def paired_section(judge_rows: dict, judge: dict, ppl: dict, notes: list[str],
+                   ref_share: int = 80) -> dict:
+    """(a) every sft_cpt_u* vs sft_base, (b) every fine-tuned model vs instruct, (c) the Urdu-share
+    table: judge overall on Urdu / English responses, CPT perplexity, paired diff vs `ref_share`."""
+    out = {"difference": "a - b (positive: a scored higher)",
+           "ci": "95% paired percentile bootstrap over prompts, 10000 resamples, seed 0",
+           "p_value": "two-sided paired sign-flip permutation test, 10000 permutations, seed 1",
+           "multiple_comparisons": "none applied",
+           "q2_vs_sft_base": {}, "vs_instruct": {}, "urdu_share": None}
+
+    def compare(a, b):
+        try:
+            comp = paired_compare(judge_rows[a], judge_rows[b])
+        except ValueError as e:
+            notes.append(f"paired `{a}` vs `{b}` skipped: {e}")
+            return None
+        if comp["n_shared"] == 0:
+            notes.append(f"paired `{a}` vs `{b}` skipped: no shared prompt ids")
+            return None
+        if comp["n_only_a"] or comp["n_only_b"]:
+            notes.append(f"paired `{a}` vs `{b}` uses the {comp['n_shared']} shared prompts "
+                         f"({comp['n_only_a']} only in `{a}`, {comp['n_only_b']} only in `{b}`)")
+        n = out.setdefault("n_prompts", {"all": set(), "per_lang": set(), "per_task": set()})
+        n["all"].add(comp["n_shared"])
+        n["per_lang"].update(v["overall"]["n"] for v in comp["by_lang"].values())
+        n["per_task"].update(v["overall"]["n"] for v in comp["by_task"].values())
+        return {"a": a, "b": b} | comp
+
+    cpt_sft = sorted((t for t in judge_rows if t.startswith("sft_cpt_u") and share_of(t) is not None),
+                     key=model_sort_key)
+    if "sft_base" not in judge_rows:
+        notes.append("paired comparisons vs `sft_base` (Q2) skipped: no judge results for `sft_base`")
+    elif not cpt_sft:
+        notes.append("paired comparisons vs `sft_base` (Q2) skipped: no judge results for any `sft_cpt_u*`")
+    else:
+        for t in cpt_sft:
+            if (c := compare(t, "sft_base")) is not None:
+                out["q2_vs_sft_base"][t] = c
+    tuned = [t for t in ["sft_base"] + cpt_sft if t in judge_rows]
+    if "instruct" not in judge_rows:
+        notes.append("paired comparisons vs `instruct` skipped: no judge results for `instruct`")
+    else:
+        for t in tuned:
+            if (c := compare(t, "instruct")) is not None:
+                out["vs_instruct"][t] = c
+
+    # (c) Urdu share: one row per share with judge results or CPT perplexity.
+    ref = f"sft_cpt_u{ref_share}"
+    shares = sorted({share_of(t) for t in cpt_sft} |
+                    {share_of(t) for t in ppl if t.startswith("cpt_u") and share_of(t) is not None})
+    if not shares:
+        notes.append("Urdu-share table skipped: no `sft_cpt_u*` judge results and no `cpt_u*` perplexity")
+        return finish_paired(out)
+    if ref not in judge_rows:
+        notes.append(f"Urdu-share table: no judge results for `{ref}`, paired differences vs the "
+                     f"{ref_share}% share omitted")
+    rows = {}
+    for s in shares:
+        tag, cpt = f"sft_cpt_u{s}", f"cpt_u{s}"
+        p = ppl.get(cpt, {})
+        row = {"share": s, "tag": tag, "judge_available": tag in judge,
+               "judge_overall": {lang: judge[tag]["by_lang"].get(lang, {}).get("overall") if tag in judge else None
+                                 for lang in ("ur", "en")},
+               "cpt_ppl": {"urdu_val": p["urdu_val"]["ppl"] if p.get("urdu_val") else None,
+                           "english_val": p["english_val"]["ppl"] if p.get("english_val") else None},
+               "vs_ref": None}
+        if tag in judge_rows and ref in judge_rows and tag != ref:
+            if (c := compare(tag, ref)) is not None:
+                row["vs_ref"] = {"all": c["all"]["overall"]} | \
+                    {lang: c["by_lang"][lang]["overall"] for lang in c["by_lang"]}
+        rows[str(s)] = row
+    out["urdu_share"] = {"reference": ref, "reference_available": ref in judge_rows, "rows": rows}
+    return finish_paired(out)
+
+
+def finish_paired(out: dict) -> dict:
+    """Sets -> sorted lists, so summary.json stays plain JSON."""
+    if "n_prompts" in out:
+        out["n_prompts"] = {k: sorted(v) for k, v in out["n_prompts"].items()}
+    return out
 
 
 def run_summary(rows: list[dict]) -> dict:
@@ -394,6 +534,47 @@ def fig_q1(plt, ppl: dict, path: Path) -> bool:
     return True
 
 
+def fig_q1_judge(plt, judge: dict, path: Path) -> bool:
+    """Q1 on the judge: overall score of every CPT->SFT model on Urdu- and English-response
+    prompts vs Urdu share (mean, 95 % CI over prompts), with SFT (no CPT) and Instruct as lines."""
+    cpt = sorted((share_of(t), t) for t in judge if t.startswith("sft_cpt_u") and share_of(t) is not None)
+    if len(cpt) < 2:
+        return False
+    fig, axes = plt.subplots(1, 2, figsize=(7.0, 3.4), sharey=True)
+    for ax, lang in zip(axes, ("ur", "en")):
+        pts = [(s, judge[t]["by_lang"][lang]["overall"]) for s, t in cpt
+               if judge[t]["by_lang"].get(lang, {}).get("overall", {}).get("mean") is not None]
+        for ref, color, style in (("sft_base", SFT_BASE_COLOR, "--"), ("instruct", INSTRUCT_COLOR, ":")):
+            st = judge.get(ref, {}).get("by_lang", {}).get(lang, {}).get("overall")
+            if st and st["mean"] is not None:
+                ax.axhline(st["mean"], color=color, linestyle=style, linewidth=1.5,
+                           label=f"{model_label(ref)} (mean)")
+        if pts:
+            xs = [x for x, _ in pts]
+            ys = [st["mean"] for _, st in pts]
+            yerr = [[st["mean"] - st["lo"] for _, st in pts], [st["hi"] - st["mean"] for _, st in pts]]
+            ax.errorbar(xs, ys, yerr=yerr, color=SHARE_RAMP[80], marker="o", markersize=6,
+                        capsize=3, elinewidth=1.2, label="CPT→SFT (mean, 95% CI)")
+            for x, st in pts:  # above the upper whisker, clear of the connecting line
+                ax.annotate(f"{st['mean']:.2f}", (x, st["hi"]), textcoords="offset points",
+                            xytext=(0, 3), ha="center", va="bottom", fontsize=8)
+        ax.set_xlim(44, 106)
+        ax.set_xticks(SHARES)
+        ax.set_ylim(1, 5.45)
+        ax.set_yticks([1, 2, 3, 4, 5])
+        ax.set_xlabel("Urdu share of CPT tokens (%)")
+        ax.set_title(f"{LANG_LABEL[lang]} responses")
+    axes[0].set_ylabel("Judge overall score (1-5)")
+    handles, labels = axes[0].get_legend_handles_labels()
+    fig.legend(handles, labels, loc="lower center", ncol=len(labels), frameon=False,
+               bbox_to_anchor=(0.5, -0.08))
+    fig.suptitle("Q1: judge overall score vs Urdu share of CPT, by response language", y=1.0)
+    fig.tight_layout()
+    fig.savefig(path)
+    plt.close(fig)
+    return True
+
+
 def bars(ax, tags: list[str], stats: list[dict]) -> None:
     """Bars on the 1-5 judge scale (baseline 1), with 95 % CI whiskers; labelled on the x axis."""
     x = np.arange(len(tags))
@@ -483,6 +664,114 @@ def md_table(header: list[str], rows: list[list[str]]) -> str:
     return "\n".join(lines)
 
 
+def fmt_p(p: float | None) -> str:
+    if p is None:
+        return "–"
+    return "<0.001" if p < 0.001 else f"{p:.3f}"
+
+
+def fmt_p_eq(p: float | None) -> str:
+    return "p" + fmt_p(p) if fmt_p(p).startswith("<") else f"p={fmt_p(p)}"
+
+
+def fmt_diff(st: dict | None, with_p: bool = False) -> str:
+    """'+0.37 [+0.05, +0.68]*' (* = p < 0.05), optionally followed by the p-value."""
+    if not st or st.get("mean_diff") is None:
+        return "–"
+    star = "*" if st["p"] < 0.05 else ""
+    s = f"{st['mean_diff']:+.2f} [{st['lo']:+.2f}, {st['hi']:+.2f}]{star}"
+    return s + f", {fmt_p_eq(st['p'])}" if with_p else s
+
+
+def fmt_wtl(st: dict | None) -> str:
+    return f"{st['wins']}/{st['ties']}/{st['losses']}" if st and st.get("n") else "–"
+
+
+PAIRED_SUBSETS = [("all", None, "all"), ("by_lang", "ur", "Urdu resp."), ("by_lang", "en", "English resp.")] + \
+    [("by_task", t, TASK_LABEL[t]) for t in TASKS]
+
+
+def paired_subset(comp: dict, key: str, g: str | None) -> dict | None:
+    return comp["all"] if g is None else comp[key].get(g)
+
+
+def paired_tables(comps: dict) -> list[str]:
+    """Two tables per group of comparisons: overall in detail, then the other criteria."""
+    rows, rows2 = [], []
+    for comp in sorted(comps.values(), key=lambda c: model_sort_key(c["a"])):
+        name = f"`{comp['a']}` − `{comp['b']}`"
+        for key, g, label in PAIRED_SUBSETS:
+            sub = paired_subset(comp, key, g)
+            if sub is None:
+                continue
+            o = sub["overall"]
+            rows.append([name, label, str(o["n"]), f"{o['mean_a']:.2f}", f"{o['mean_b']:.2f}",
+                         fmt_diff(o), fmt_p(o["p"]), fmt_wtl(o)])
+            rows2.append([name, label] + [fmt_diff(sub[c], with_p=True) for c in CRITERIA[1:]])
+    return [md_table(["comparison (a − b)", "prompts", "n", "mean a", "mean b",
+                      "Δ overall [95% CI]", "p", "a wins/ties/losses"], rows), "",
+            md_table(["comparison (a − b)", "prompts"] + [f"Δ {CRIT_LABEL[c]} [95% CI]" for c in CRITERIA[1:]],
+                     rows2), ""]
+
+
+def power_sentence(n: dict | None) -> list[str]:
+    """The sample-size caveat, with the prompt counts of the actual comparisons."""
+    if not n:
+        return []
+    each = lambda ns: "/".join(map(str, ns)) or "–"  # noqa: E731
+    return [f"With {each(n['all'])} prompts ({each(n['per_lang'])} per response language, "
+            f"{each(n['per_task'])} per task) only large differences reach significance, and no "
+            "multiple-comparison correction is applied across these comparisons.", ""]
+
+
+def build_paired_markdown(pc: dict) -> list[str]:
+    comps = list(pc["q2_vs_sft_base"].values()) + list(pc["vs_instruct"].values())
+    us = pc["urdu_share"]
+    if not comps and not us:
+        return []
+    out = ["## Paired comparisons", "",
+           "Every model answered the same prompts, so models are compared prompt by prompt: Δ is the "
+           "mean over prompts of (score of a − score of b) on the 1-5 judge scale, positive when a "
+           "scored higher; the 95% CI is a paired bootstrap over prompts (10,000 resamples), p is a "
+           "two-sided paired sign-flip permutation test (10,000 permutations), * marks p < 0.05, and "
+           "wins/ties/losses count prompts where a scored higher / the same / lower. Judge "
+           "significance by p: with few, discrete scores the percentile bootstrap interval is slightly "
+           "too narrow, so it can exclude 0 while p is above 0.05.", ""]
+    out += power_sentence(pc.get("n_prompts"))
+    if pc["q2_vs_sft_base"]:
+        out += ["### Q2: CPT→SFT vs direct SFT (`sft_base`)", ""] + paired_tables(pc["q2_vs_sft_base"])
+    if pc["vs_instruct"]:
+        out += ["### Fine-tuned models vs Qwen Instruct (`instruct`)", ""] + paired_tables(pc["vs_instruct"])
+    if us:
+        ref = us["reference"]
+        ref_share = share_of(ref)
+        out += ["### Q1: Urdu share of CPT", "",
+                "Judge overall score of each CPT→SFT model on Urdu-response and English-response prompts "
+                "(mean, 95% bootstrap CI), the perplexity of the CPT checkpoint before SFT, and the paired "
+                f"difference of each share against the {ref_share}% share (`{ref}`; Δ = this share − "
+                f"{ref_share}%, with p and wins/ties/losses)."
+                + ("" if us["reference_available"] else f" No judge results for `{ref}` yet, so no paired "
+                   "differences."), ""]
+        if any(r["vs_ref"] for r in us["rows"].values()):
+            out += power_sentence(pc.get("n_prompts"))
+        rows = []
+        for r in us["rows"].values():
+            ppl_cell = lambda k: f"{r['cpt_ppl'][k]:.2f}" if r["cpt_ppl"][k] is not None else "–"  # noqa: E731
+            if r["tag"] == ref:
+                diffs = ["reference"] * 2
+            else:
+                v = r["vs_ref"] or {}
+                diffs = [f"{fmt_diff(v.get(g))}, {fmt_p_eq(v[g]['p'])}, {fmt_wtl(v[g])}" if v.get(g) else "–"
+                         for g in ("ur", "en")]
+            rows.append([f"{r['share']}%", f"`{r['tag']}`" if r["judge_available"] else f"`{r['tag']}` (not judged)",
+                         fmt_ci(r["judge_overall"]["ur"]), fmt_ci(r["judge_overall"]["en"]),
+                         ppl_cell("urdu_val"), ppl_cell("english_val")] + diffs)
+        out += [md_table(["Urdu share", "model", "judge Urdu resp.", "judge English resp.",
+                          "CPT Urdu val ppl", "CPT English val ppl",
+                          f"Δ vs {ref_share}%, Urdu resp.", f"Δ vs {ref_share}%, English resp."], rows), ""]
+    return out
+
+
 def build_markdown(s: dict) -> str:
     out = ["# Evaluation summary", "",
            "Generated by `scripts/eval_aggregate.py`. Judge scores are means over prompts with "
@@ -522,6 +811,8 @@ def build_markdown(s: dict) -> str:
         rows = [[f"`{t}`"] + [f"{j[t]['by_category'][c]['overall']['mean']:.2f}"
                               if c in j[t]["by_category"] else "–" for c in cats] for t in tags]
         out += [md_table(["model"] + cats, rows), ""]
+
+    out += build_paired_markdown(s["paired"])
 
     lc = s["language_consistency"]
     if lc:
@@ -582,8 +873,8 @@ def main() -> None:
     notes: list[str] = []
     summary = {"settings": {"lang_threshold": args.lang_threshold, "bootstrap": "95% percentile, 10000 resamples, seed 0",
                             "language_breakdown": "expected_lang"},
-               "notes": notes, "perplexity": {}, "judge": {}, "language_consistency": {}, "chrf": {},
-               "runs": {}, "figures": []}
+               "notes": notes, "perplexity": {}, "judge": {}, "paired": {}, "language_consistency": {},
+               "chrf": {}, "runs": {}, "figures": []}
 
     # Perplexity.
     ppl_dir = res / "perplexity"
@@ -618,6 +909,7 @@ def main() -> None:
 
     # Judge.
     judge_dir = res / "judge"
+    judge_rows = {}
     for f in sorted(judge_dir.glob("*.jsonl")) if judge_dir.is_dir() else []:
         rows = read_jsonl(f)
         if not rows:
@@ -625,6 +917,7 @@ def main() -> None:
             continue
         require(rows, ("id", "task", "lang_in", "expected_lang", "correct_language") + CRITERIA, f)
         summary["judge"][f.stem] = aggregate_judge(rows)
+        judge_rows[f.stem] = rows
         judges = sorted({r.get("judge_model_served", r.get("judge_model", "?")) for r in rows})
         summary["judge"][f.stem]["judge_models_served"] = judges
         if f.stem in gens and len(rows) < len(gens[f.stem]):
@@ -635,6 +928,7 @@ def main() -> None:
     served = {m for d in summary["judge"].values() for m in d["judge_models_served"]}
     if len(served - {"rule:empty"}) > 1:
         notes.append(f"more than one judge model answered (refusal fallback?): {sorted(served)}")
+    summary["paired"] = paired_section(judge_rows, summary["judge"], summary["perplexity"], notes)
 
     # Training logs.
     runs = load_runs(res / "runs", notes)
@@ -697,6 +991,11 @@ def main() -> None:
             done("e_q2_sft_vs_cpt_sft.png")
         else:
             notes.append("figure (e) skipped: needs judge results for `sft_base` and a `sft_cpt_*` model")
+
+        if fig_q1_judge(plt, summary["judge"], fig_dir / "f_q1_judge_vs_urdu_share.png"):
+            done("f_q1_judge_vs_urdu_share.png")
+        else:
+            notes.append("figure (f) skipped: needs judge results for at least two sft_cpt_u* models")
 
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / "summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2) + "\n",
