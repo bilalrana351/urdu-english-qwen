@@ -1,0 +1,16 @@
+# secrets
+.env
+*.key
+# data and model artefacts (hosted on Drive / Hugging Face, not in git)
+data/
+checkpoints/
+outputs/
+wandb/
+*.bin
+*.safetensors
+*.pt
+# python
+__pycache__/
+*.pyc
+.venv/
+.ipynb_checkpoints/
