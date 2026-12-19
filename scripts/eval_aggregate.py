@@ -45,7 +45,7 @@ vs sft_base (Q2), every fine-tuned model vs instruct, and every Urdu share vs th
 Run anywhere (numpy + matplotlib; sacrebleu optional), from the repo root:
 
     python scripts/eval_aggregate.py
-    python scripts/eval_aggregate.py --results-dir results --q2-tag sft_cpt_u80
+    python scripts/eval_aggregate.py --results-dir results --q2-tag sft_cpt_u70
 """
 
 from __future__ import annotations
@@ -860,7 +860,7 @@ def parse_args() -> argparse.Namespace:
     p.add_argument("--lang-threshold", type=float, default=0.6,
                    help="minimum share of letters in the expected script")
     p.add_argument("--q2-tag", default=None,
-                   help="CPT->SFT model for the Q2 figure; default sft_cpt_u80, else the "
+                   help="CPT->SFT model for the Q2 figure; default sft_cpt_u70, else the "
                         "sft_cpt_* with the highest judge overall mean")
     p.add_argument("--no-figures", action="store_true")
     return p.parse_args()
@@ -979,8 +979,8 @@ def main() -> None:
         q2 = args.q2_tag
         cands = [t for t in summary["judge"] if t.startswith("sft_cpt_")]
         if q2 is None:
-            if "sft_cpt_u80" in summary["judge"]:
-                q2 = "sft_cpt_u80"
+            if "sft_cpt_u70" in summary["judge"]:
+                q2 = "sft_cpt_u70"
             elif cands:
                 q2 = max(cands, key=lambda t: summary["judge"][t]["overall"]["mean"])
                 notes.append(f"Q2 figure uses `{q2}` (highest judge overall among {sorted(cands)}); "

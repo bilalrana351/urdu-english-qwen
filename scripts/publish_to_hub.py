@@ -2,9 +2,9 @@
 
 Hub layout (repo names are arguments, these are the defaults):
 
-    bilalrana351/qwen2.5-0.5b-urdu-english            final assistant (--final-tag, default sft_cpt_u80),
+    bilalrana351/qwen2.5-0.5b-urdu-english            final assistant (--final-tag, default sft_cpt_u70),
                                                       at the repo root
-    bilalrana351/qwen2.5-0.5b-urdu-cpt                its CPT-only checkpoint (--cpt-tag, default cpt_u80),
+    bilalrana351/qwen2.5-0.5b-urdu-cpt                its CPT-only checkpoint (--cpt-tag, default cpt_u70),
                                                       at the repo root
     bilalrana351/qwen2.5-0.5b-urdu-english-ablations  every other experiment checkpoint in a subfolder
                                                       named by its tag (cpt_u50/, sft_base/, ...)
@@ -842,7 +842,7 @@ def parse_args() -> argparse.Namespace:
                                 formatter_class=argparse.ArgumentDefaultsHelpFormatter)
     p.add_argument("--checkpoints-dir", default="/workspace/checkpoints", help="contains <tag>/final/")
     p.add_argument("--results-dir", default=str(REPO_ROOT / "results"))
-    p.add_argument("--final-tag", default="sft_cpt_u80", help="SFT model published as the final assistant")
+    p.add_argument("--final-tag", default="sft_cpt_u70", help="SFT model published as the final assistant")
     p.add_argument("--cpt-tag", default=None,
                    help="CPT checkpoint published on its own; default: the CPT run the final tag was "
                         "fine-tuned from (sft_cpt_uXX -> cpt_uXX)")

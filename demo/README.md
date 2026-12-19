@@ -41,7 +41,7 @@ python demo/app.py                  # http://127.0.0.1:7860
 Examples:
 
 ```bash
-python demo/app.py --model /workspace/checkpoints/sft_cpt_u80/final   # a local checkpoint
+python demo/app.py --model /workspace/checkpoints/sft_cpt_u70/final   # a local checkpoint
 MODEL_ID=Qwen/Qwen2.5-0.5B-Instruct python demo/app.py                # official Instruct model, for comparison
 CUDA_VISIBLE_DEVICES="" python demo/app.py                            # force CPU
 python demo/app.py --host 0.0.0.0 --port 7860                         # reachable from other machines

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Main experiment driver. Runs, in order of importance and skipping anything already done:
-#   1. CPT at Urdu share 80% (the main model), then direct SFT of the base model and SFT of
+#   1. CPT at Urdu share 80%, then direct SFT of the base model and SFT of
 #      the CPT checkpoint (experiment Q2), with perplexity and generations for each.
 #   2. CPT at Urdu shares 70/90/100/50% with the same token budget, each followed by the
 #      same SFT recipe (experiment Q1).
@@ -11,7 +11,7 @@ LR=${LR:-5e-5}              # CPT learning rate (chosen with scripts/run_lr_prob
 T=${T:-100000}              # CPT budget in blocks of 1024 tokens, identical for every share
 SHARES=${SHARES:-"80 70 90 100 50"}
 CKPT=${CKPT:-/workspace/checkpoints}
-SFT_MICRO=${SFT_MICRO:-8}
+SFT_MICRO=${SFT_MICRO:-4}       # 8 ran out of memory on a 32 GB card
 mkdir -p results/perplexity results/generations
 
 ppl() {   # ppl <model> <tag>
@@ -31,8 +31,7 @@ cpt() {   # cpt <share in %>
 }
 sft() {   # sft <start model> <run name>
   if [ ! -d $CKPT/$2/final ]; then
-    python scripts/train_sft.py --model "$1" --output-dir $CKPT/$2 --micro-batch $SFT_MICRO --overwrite \
-      || python scripts/train_sft.py --model "$1" --output-dir $CKPT/$2 --micro-batch 4 --overwrite
+    python scripts/train_sft.py --model "$1" --output-dir $CKPT/$2 --micro-batch $SFT_MICRO --overwrite
   fi
   ppl $CKPT/$2/final $2
   gen $CKPT/$2/final $2 chatml
