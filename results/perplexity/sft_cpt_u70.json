@@ -1,0 +1,23 @@
+{
+  "model": "/workspace/checkpoints/sft_cpt_u70/final",
+  "tag": "sft_cpt_u70",
+  "dtype": "bf16",
+  "urdu_val": {
+    "loss": 1.686474025567475,
+    "ppl": 5.400405404002184,
+    "tokens": 1997919,
+    "blocks": 1953
+  },
+  "urdu_test": {
+    "loss": 1.6837069276368193,
+    "ppl": 5.385482609322981,
+    "tokens": 1997919,
+    "blocks": 1953
+  },
+  "english_val": {
+    "loss": 3.2703281935213844,
+    "ppl": 26.3199759715425,
+    "tokens": 998448,
+    "blocks": 976
+  }
+}
