@@ -1,0 +1,8 @@
+# Requirements of the Gradio demo (demo/app.py), written for a CPU-only Hugging Face Space.
+# Gradio itself is installed by the Space from `sdk_version` in its README front matter;
+# to run locally, also `pip install gradio==6.34.0` (the version the demo was tested with).
+# The extra index serves CPU-only torch wheels (about 200 MB instead of several GB of CUDA
+# libraries); on a GPU machine use the torch you already have instead of this file.
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.14.1
+transformers==5.27.1

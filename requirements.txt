@@ -19,4 +19,4 @@ anthropic>=2.23        # LLM-as-a-judge (scripts/eval_judge.py)
 sacrebleu
 matplotlib
 # Demo
-gradio
+gradio==6.34.0
