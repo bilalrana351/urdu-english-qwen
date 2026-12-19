@@ -1,0 +1,23 @@
+{
+  "model": "/workspace/checkpoints/cpt_u100/final",
+  "tag": "cpt_u100",
+  "dtype": "bf16",
+  "urdu_val": {
+    "loss": 1.444404942328699,
+    "ppl": 4.239328747019799,
+    "tokens": 1997919,
+    "blocks": 1953
+  },
+  "urdu_test": {
+    "loss": 1.43076183320625,
+    "ppl": 4.18188387667185,
+    "tokens": 1997919,
+    "blocks": 1953
+  },
+  "english_val": {
+    "loss": 3.876593766005309,
+    "ppl": 48.25955146439891,
+    "tokens": 998448,
+    "blocks": 976
+  }
+}

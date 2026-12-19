@@ -1,0 +1,18 @@
+[
+  {
+    "tag": "sft_cpt_u90",
+    "judge_model": "claude-sonnet-5-5",
+    "this_run": {
+      "input_tokens": 24611,
+      "output_tokens": 7016,
+      "cache_creation_input_tokens": 2618,
+      "cache_read_input_tokens": 154462,
+      "requests": 60,
+      "judged_via_api": 60,
+      "failures": [],
+      "elapsed_s": 30.6,
+      "estimated_cost_usd": 0.14137,
+      "estimated_cost_per_response_usd": 0.00236
+    }
+  }
+]

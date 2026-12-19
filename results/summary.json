@@ -6,9 +6,9 @@
     "q2_tag": "sft_cpt_u80"
   },
   "notes": [
-    "perplexity missing for: cpt_u50, cpt_u90, cpt_u100, sft_cpt_u50, sft_cpt_u90, sft_cpt_u100",
-    "generations missing for: sft_cpt_u50, sft_cpt_u90, sft_cpt_u100",
-    "judge scores missing for: sft_cpt_u50, sft_cpt_u90, sft_cpt_u100"
+    "perplexity missing for: cpt_u50, sft_cpt_u50",
+    "generations missing for: sft_cpt_u50",
+    "judge scores missing for: sft_cpt_u50"
   ],
   "perplexity": {
     "base": {
@@ -30,6 +30,29 @@
       "english_val": {
         "loss": 3.048449576555314,
         "ppl": 21.082632063062682,
+        "tokens": 998448,
+        "blocks": 976
+      }
+    },
+    "cpt_u100": {
+      "model": "/workspace/checkpoints/cpt_u100/final",
+      "tag": "cpt_u100",
+      "dtype": "bf16",
+      "urdu_val": {
+        "loss": 1.444404942328699,
+        "ppl": 4.239328747019799,
+        "tokens": 1997919,
+        "blocks": 1953
+      },
+      "urdu_test": {
+        "loss": 1.43076183320625,
+        "ppl": 4.18188387667185,
+        "tokens": 1997919,
+        "blocks": 1953
+      },
+      "english_val": {
+        "loss": 3.876593766005309,
+        "ppl": 48.25955146439891,
         "tokens": 998448,
         "blocks": 976
       }
@@ -80,6 +103,29 @@
         "blocks": 976
       }
     },
+    "cpt_u90": {
+      "model": "/workspace/checkpoints/cpt_u90/final",
+      "tag": "cpt_u90",
+      "dtype": "bf16",
+      "urdu_val": {
+        "loss": 1.4625142759044936,
+        "ppl": 4.31679952028783,
+        "tokens": 1997919,
+        "blocks": 1953
+      },
+      "urdu_test": {
+        "loss": 1.4520656259011817,
+        "ppl": 4.271929616147141,
+        "tokens": 1997919,
+        "blocks": 1953
+      },
+      "english_val": {
+        "loss": 3.1326228343009443,
+        "ppl": 22.93405294743905,
+        "tokens": 998448,
+        "blocks": 976
+      }
+    },
     "instruct": {
       "model": "Qwen/Qwen2.5-0.5B-Instruct",
       "tag": "instruct",
@@ -126,6 +172,29 @@
         "blocks": 976
       }
     },
+    "sft_cpt_u100": {
+      "model": "/workspace/checkpoints/sft_cpt_u100/final",
+      "tag": "sft_cpt_u100",
+      "dtype": "bf16",
+      "urdu_val": {
+        "loss": 1.6171696388251156,
+        "ppl": 5.038808466849407,
+        "tokens": 1997919,
+        "blocks": 1953
+      },
+      "urdu_test": {
+        "loss": 1.6074765333276784,
+        "ppl": 4.990202715703102,
+        "tokens": 1997919,
+        "blocks": 1953
+      },
+      "english_val": {
+        "loss": 3.409331244493798,
+        "ppl": 30.24501097696866,
+        "tokens": 998448,
+        "blocks": 976
+      }
+    },
     "sft_cpt_u70": {
       "model": "/workspace/checkpoints/sft_cpt_u70/final",
       "tag": "sft_cpt_u70",
@@ -168,6 +237,29 @@
       "english_val": {
         "loss": 3.286516396347522,
         "ppl": 26.749516444767927,
+        "tokens": 998448,
+        "blocks": 976
+      }
+    },
+    "sft_cpt_u90": {
+      "model": "/workspace/checkpoints/sft_cpt_u90/final",
+      "tag": "sft_cpt_u90",
+      "dtype": "bf16",
+      "urdu_val": {
+        "loss": 1.6402655360424494,
+        "ppl": 5.156538577305132,
+        "tokens": 1997919,
+        "blocks": 1953
+      },
+      "urdu_test": {
+        "loss": 1.634705548696661,
+        "ppl": 5.127947843778721,
+        "tokens": 1997919,
+        "blocks": 1953
+      },
+      "english_val": {
+        "loss": 3.317173027685452,
+        "ppl": 27.58226593681188,
         "tokens": 998448,
         "blocks": 976
       }
@@ -1152,6 +1244,332 @@
         "claude-sonnet-5-5"
       ]
     },
+    "sft_cpt_u100": {
+      "overall": {
+        "mean": 2.466666666666667,
+        "lo": 2.1333333333333333,
+        "hi": 2.8,
+        "n": 60
+      },
+      "correctness": {
+        "mean": 2.316666666666667,
+        "lo": 2.0,
+        "hi": 2.65,
+        "n": 60
+      },
+      "fluency": {
+        "mean": 3.8666666666666667,
+        "lo": 3.6,
+        "hi": 4.116666666666666,
+        "n": 60
+      },
+      "instruction_following": {
+        "mean": 3.65,
+        "lo": 3.35,
+        "hi": 3.933333333333333,
+        "n": 60
+      },
+      "correct_language_judge": {
+        "rate": 1.0,
+        "n": 60,
+        "n_pass": 60
+      },
+      "by_lang": {
+        "ur": {
+          "overall": {
+            "mean": 1.9666666666666666,
+            "lo": 1.5666666666666667,
+            "hi": 2.4,
+            "n": 30
+          },
+          "correctness": {
+            "mean": 1.8666666666666667,
+            "lo": 1.5,
+            "hi": 2.2666666666666666,
+            "n": 30
+          },
+          "fluency": {
+            "mean": 3.3333333333333335,
+            "lo": 2.966666666666667,
+            "hi": 3.7333333333333334,
+            "n": 30
+          },
+          "instruction_following": {
+            "mean": 3.433333333333333,
+            "lo": 3.033333333333333,
+            "hi": 3.8333333333333335,
+            "n": 30
+          }
+        },
+        "en": {
+          "overall": {
+            "mean": 2.966666666666667,
+            "lo": 2.566666666666667,
+            "hi": 3.4,
+            "n": 30
+          },
+          "correctness": {
+            "mean": 2.7666666666666666,
+            "lo": 2.3333333333333335,
+            "hi": 3.2333333333333334,
+            "n": 30
+          },
+          "fluency": {
+            "mean": 4.4,
+            "lo": 4.166666666666667,
+            "hi": 4.633333333333334,
+            "n": 30
+          },
+          "instruction_following": {
+            "mean": 3.8666666666666667,
+            "lo": 3.433333333333333,
+            "hi": 4.233333333333333,
+            "n": 30
+          }
+        }
+      },
+      "by_task": {
+        "qa": {
+          "overall": {
+            "mean": 2.6,
+            "lo": 1.9,
+            "hi": 3.3,
+            "n": 20
+          },
+          "correctness": {
+            "mean": 2.5,
+            "lo": 1.85,
+            "hi": 3.201249999999982,
+            "n": 20
+          },
+          "fluency": {
+            "mean": 4.35,
+            "lo": 3.95,
+            "hi": 4.7,
+            "n": 20
+          },
+          "instruction_following": {
+            "mean": 3.9,
+            "lo": 3.5,
+            "hi": 4.3,
+            "n": 20
+          }
+        },
+        "summarization": {
+          "overall": {
+            "mean": 2.1,
+            "lo": 1.7,
+            "hi": 2.5,
+            "n": 20
+          },
+          "correctness": {
+            "mean": 2.05,
+            "lo": 1.65,
+            "hi": 2.45,
+            "n": 20
+          },
+          "fluency": {
+            "mean": 3.6,
+            "lo": 3.25,
+            "hi": 3.95,
+            "n": 20
+          },
+          "instruction_following": {
+            "mean": 2.95,
+            "lo": 2.5,
+            "hi": 3.4,
+            "n": 20
+          }
+        },
+        "translation": {
+          "overall": {
+            "mean": 2.7,
+            "lo": 2.2,
+            "hi": 3.25,
+            "n": 20
+          },
+          "correctness": {
+            "mean": 2.4,
+            "lo": 1.9,
+            "hi": 2.95,
+            "n": 20
+          },
+          "fluency": {
+            "mean": 3.65,
+            "lo": 3.1,
+            "hi": 4.2,
+            "n": 20
+          },
+          "instruction_following": {
+            "mean": 4.1,
+            "lo": 3.6,
+            "hi": 4.55,
+            "n": 20
+          }
+        }
+      },
+      "by_category": {
+        "qa:en->en": {
+          "overall": {
+            "mean": 3.2,
+            "lo": 2.4,
+            "hi": 4.0,
+            "n": 10
+          },
+          "correctness": {
+            "mean": 3.0,
+            "lo": 2.1,
+            "hi": 3.9,
+            "n": 10
+          },
+          "fluency": {
+            "mean": 4.6,
+            "lo": 4.1,
+            "hi": 5.0,
+            "n": 10
+          },
+          "instruction_following": {
+            "mean": 4.1,
+            "lo": 3.7,
+            "hi": 4.5,
+            "n": 10
+          }
+        },
+        "qa:ur->ur": {
+          "overall": {
+            "mean": 2.0,
+            "lo": 1.1,
+            "hi": 3.1,
+            "n": 10
+          },
+          "correctness": {
+            "mean": 2.0,
+            "lo": 1.1,
+            "hi": 3.1,
+            "n": 10
+          },
+          "fluency": {
+            "mean": 4.1,
+            "lo": 3.5,
+            "hi": 4.6,
+            "n": 10
+          },
+          "instruction_following": {
+            "mean": 3.7,
+            "lo": 3.0,
+            "hi": 4.4,
+            "n": 10
+          }
+        },
+        "summarization:en->en": {
+          "overall": {
+            "mean": 2.4,
+            "lo": 1.9,
+            "hi": 2.9,
+            "n": 10
+          },
+          "correctness": {
+            "mean": 2.5,
+            "lo": 2.0,
+            "hi": 3.1,
+            "n": 10
+          },
+          "fluency": {
+            "mean": 3.9,
+            "lo": 3.6,
+            "hi": 4.2,
+            "n": 10
+          },
+          "instruction_following": {
+            "mean": 2.8,
+            "lo": 2.1,
+            "hi": 3.5,
+            "n": 10
+          }
+        },
+        "summarization:ur->ur": {
+          "overall": {
+            "mean": 1.8,
+            "lo": 1.3,
+            "hi": 2.5,
+            "n": 10
+          },
+          "correctness": {
+            "mean": 1.6,
+            "lo": 1.2,
+            "hi": 2.0,
+            "n": 10
+          },
+          "fluency": {
+            "mean": 3.3,
+            "lo": 2.7,
+            "hi": 3.9,
+            "n": 10
+          },
+          "instruction_following": {
+            "mean": 3.1,
+            "lo": 2.5,
+            "hi": 3.7,
+            "n": 10
+          }
+        },
+        "translation:en->ur": {
+          "overall": {
+            "mean": 2.1,
+            "lo": 1.5,
+            "hi": 2.8,
+            "n": 10
+          },
+          "correctness": {
+            "mean": 2.0,
+            "lo": 1.5,
+            "hi": 2.6,
+            "n": 10
+          },
+          "fluency": {
+            "mean": 2.6,
+            "lo": 2.1,
+            "hi": 3.1,
+            "n": 10
+          },
+          "instruction_following": {
+            "mean": 3.5,
+            "lo": 2.8,
+            "hi": 4.3,
+            "n": 10
+          }
+        },
+        "translation:ur->en": {
+          "overall": {
+            "mean": 3.3,
+            "lo": 2.6,
+            "hi": 4.0,
+            "n": 10
+          },
+          "correctness": {
+            "mean": 2.8,
+            "lo": 2.0,
+            "hi": 3.7,
+            "n": 10
+          },
+          "fluency": {
+            "mean": 4.7,
+            "lo": 4.4,
+            "hi": 5.0,
+            "n": 10
+          },
+          "instruction_following": {
+            "mean": 4.7,
+            "lo": 4.4,
+            "hi": 5.0,
+            "n": 10
+          }
+        }
+      },
+      "judge_models_served": [
+        "claude-sonnet-5-5"
+      ]
+    },
     "sft_cpt_u70": {
       "overall": {
         "mean": 2.683333333333333,
@@ -1803,6 +2221,332 @@
       "judge_models_served": [
         "claude-sonnet-5-5"
       ]
+    },
+    "sft_cpt_u90": {
+      "overall": {
+        "mean": 2.65,
+        "lo": 2.3,
+        "hi": 3.0,
+        "n": 60
+      },
+      "correctness": {
+        "mean": 2.55,
+        "lo": 2.216666666666667,
+        "hi": 2.9166666666666665,
+        "n": 60
+      },
+      "fluency": {
+        "mean": 3.7666666666666666,
+        "lo": 3.5,
+        "hi": 4.016666666666667,
+        "n": 60
+      },
+      "instruction_following": {
+        "mean": 3.716666666666667,
+        "lo": 3.4166666666666665,
+        "hi": 4.0,
+        "n": 60
+      },
+      "correct_language_judge": {
+        "rate": 1.0,
+        "n": 60,
+        "n_pass": 60
+      },
+      "by_lang": {
+        "ur": {
+          "overall": {
+            "mean": 2.1,
+            "lo": 1.6333333333333333,
+            "hi": 2.6,
+            "n": 30
+          },
+          "correctness": {
+            "mean": 2.0,
+            "lo": 1.5666666666666667,
+            "hi": 2.5,
+            "n": 30
+          },
+          "fluency": {
+            "mean": 3.2666666666666666,
+            "lo": 2.9,
+            "hi": 3.6333333333333333,
+            "n": 30
+          },
+          "instruction_following": {
+            "mean": 3.5,
+            "lo": 3.1666666666666665,
+            "hi": 3.8333333333333335,
+            "n": 30
+          }
+        },
+        "en": {
+          "overall": {
+            "mean": 3.2,
+            "lo": 2.7666666666666666,
+            "hi": 3.6333333333333333,
+            "n": 30
+          },
+          "correctness": {
+            "mean": 3.1,
+            "lo": 2.6666666666666665,
+            "hi": 3.533333333333333,
+            "n": 30
+          },
+          "fluency": {
+            "mean": 4.266666666666667,
+            "lo": 4.0,
+            "hi": 4.533333333333333,
+            "n": 30
+          },
+          "instruction_following": {
+            "mean": 3.933333333333333,
+            "lo": 3.466666666666667,
+            "hi": 4.366666666666666,
+            "n": 30
+          }
+        }
+      },
+      "by_task": {
+        "qa": {
+          "overall": {
+            "mean": 2.8,
+            "lo": 2.05,
+            "hi": 3.6,
+            "n": 20
+          },
+          "correctness": {
+            "mean": 2.75,
+            "lo": 2.0,
+            "hi": 3.55,
+            "n": 20
+          },
+          "fluency": {
+            "mean": 4.15,
+            "lo": 3.75,
+            "hi": 4.5,
+            "n": 20
+          },
+          "instruction_following": {
+            "mean": 3.85,
+            "lo": 3.45,
+            "hi": 4.25,
+            "n": 20
+          }
+        },
+        "summarization": {
+          "overall": {
+            "mean": 2.5,
+            "lo": 2.1,
+            "hi": 2.9,
+            "n": 20
+          },
+          "correctness": {
+            "mean": 2.4,
+            "lo": 2.0,
+            "hi": 2.8,
+            "n": 20
+          },
+          "fluency": {
+            "mean": 3.75,
+            "lo": 3.35,
+            "hi": 4.15,
+            "n": 20
+          },
+          "instruction_following": {
+            "mean": 3.05,
+            "lo": 2.5,
+            "hi": 3.6,
+            "n": 20
+          }
+        },
+        "translation": {
+          "overall": {
+            "mean": 2.65,
+            "lo": 2.1,
+            "hi": 3.25,
+            "n": 20
+          },
+          "correctness": {
+            "mean": 2.5,
+            "lo": 1.95,
+            "hi": 3.1,
+            "n": 20
+          },
+          "fluency": {
+            "mean": 3.4,
+            "lo": 2.9,
+            "hi": 3.9,
+            "n": 20
+          },
+          "instruction_following": {
+            "mean": 4.25,
+            "lo": 3.9,
+            "hi": 4.6,
+            "n": 20
+          }
+        }
+      },
+      "by_category": {
+        "qa:en->en": {
+          "overall": {
+            "mean": 3.3,
+            "lo": 2.3,
+            "hi": 4.2,
+            "n": 10
+          },
+          "correctness": {
+            "mean": 3.2,
+            "lo": 2.2,
+            "hi": 4.2,
+            "n": 10
+          },
+          "fluency": {
+            "mean": 4.3,
+            "lo": 3.8,
+            "hi": 4.8,
+            "n": 10
+          },
+          "instruction_following": {
+            "mean": 4.0,
+            "lo": 3.5,
+            "hi": 4.5,
+            "n": 10
+          }
+        },
+        "qa:ur->ur": {
+          "overall": {
+            "mean": 2.3,
+            "lo": 1.3,
+            "hi": 3.5,
+            "n": 10
+          },
+          "correctness": {
+            "mean": 2.3,
+            "lo": 1.3,
+            "hi": 3.5,
+            "n": 10
+          },
+          "fluency": {
+            "mean": 4.0,
+            "lo": 3.4,
+            "hi": 4.5,
+            "n": 10
+          },
+          "instruction_following": {
+            "mean": 3.7,
+            "lo": 3.1,
+            "hi": 4.3,
+            "n": 10
+          }
+        },
+        "summarization:en->en": {
+          "overall": {
+            "mean": 3.1,
+            "lo": 2.7,
+            "hi": 3.5,
+            "n": 10
+          },
+          "correctness": {
+            "mean": 3.1,
+            "lo": 2.8,
+            "hi": 3.4,
+            "n": 10
+          },
+          "fluency": {
+            "mean": 4.3,
+            "lo": 3.8,
+            "hi": 4.8,
+            "n": 10
+          },
+          "instruction_following": {
+            "mean": 3.0,
+            "lo": 2.1,
+            "hi": 3.9,
+            "n": 10
+          }
+        },
+        "summarization:ur->ur": {
+          "overall": {
+            "mean": 1.9,
+            "lo": 1.4,
+            "hi": 2.4,
+            "n": 10
+          },
+          "correctness": {
+            "mean": 1.7,
+            "lo": 1.3,
+            "hi": 2.1,
+            "n": 10
+          },
+          "fluency": {
+            "mean": 3.2,
+            "lo": 2.7,
+            "hi": 3.6,
+            "n": 10
+          },
+          "instruction_following": {
+            "mean": 3.1,
+            "lo": 2.5,
+            "hi": 3.7,
+            "n": 10
+          }
+        },
+        "translation:en->ur": {
+          "overall": {
+            "mean": 2.1,
+            "lo": 1.5,
+            "hi": 2.9,
+            "n": 10
+          },
+          "correctness": {
+            "mean": 2.0,
+            "lo": 1.5,
+            "hi": 2.8,
+            "n": 10
+          },
+          "fluency": {
+            "mean": 2.6,
+            "lo": 2.2,
+            "hi": 3.1,
+            "n": 10
+          },
+          "instruction_following": {
+            "mean": 3.7,
+            "lo": 3.2,
+            "hi": 4.2,
+            "n": 10
+          }
+        },
+        "translation:ur->en": {
+          "overall": {
+            "mean": 3.2,
+            "lo": 2.4,
+            "hi": 4.0,
+            "n": 10
+          },
+          "correctness": {
+            "mean": 3.0,
+            "lo": 2.2,
+            "hi": 3.9,
+            "n": 10
+          },
+          "fluency": {
+            "mean": 4.2,
+            "lo": 3.7,
+            "hi": 4.6,
+            "n": 10
+          },
+          "instruction_following": {
+            "mean": 4.8,
+            "lo": 4.5,
+            "hi": 5.0,
+            "n": 10
+          }
+        }
+      },
+      "judge_models_served": [
+        "claude-sonnet-5-5"
+      ]
     }
   },
   "paired": {
@@ -2429,6 +3173,628 @@
               "wins": 4,
               "ties": 11,
               "losses": 5
+            }
+          }
+        }
+      },
+      "sft_cpt_u90": {
+        "a": "sft_cpt_u90",
+        "b": "sft_base",
+        "n_shared": 60,
+        "n_only_a": 0,
+        "n_only_b": 0,
+        "all": {
+          "overall": {
+            "n": 60,
+            "mean_a": 2.65,
+            "mean_b": 2.316666666666667,
+            "mean_diff": 0.3333333333333333,
+            "lo": 0.06666666666666667,
+            "hi": 0.6166666666666667,
+            "p": 0.027897210278972105,
+            "wins": 20,
+            "ties": 31,
+            "losses": 9
+          },
+          "correctness": {
+            "n": 60,
+            "mean_a": 2.55,
+            "mean_b": 2.3,
+            "mean_diff": 0.25,
+            "lo": -0.016666666666666666,
+            "hi": 0.5166666666666667,
+            "p": 0.09399060093990601,
+            "wins": 18,
+            "ties": 34,
+            "losses": 8
+          },
+          "fluency": {
+            "n": 60,
+            "mean_a": 3.7666666666666666,
+            "mean_b": 3.65,
+            "mean_diff": 0.11666666666666667,
+            "lo": -0.13333333333333333,
+            "hi": 0.38333333333333336,
+            "p": 0.45535446455354467,
+            "wins": 17,
+            "ties": 29,
+            "losses": 14
+          },
+          "instruction_following": {
+            "n": 60,
+            "mean_a": 3.716666666666667,
+            "mean_b": 3.316666666666667,
+            "mean_diff": 0.4,
+            "lo": 0.1495833333333337,
+            "hi": 0.65,
+            "p": 0.0065993400659934,
+            "wins": 24,
+            "ties": 28,
+            "losses": 8
+          }
+        },
+        "by_lang": {
+          "ur": {
+            "overall": {
+              "n": 30,
+              "mean_a": 2.1,
+              "mean_b": 1.5666666666666667,
+              "mean_diff": 0.5333333333333333,
+              "lo": 0.2,
+              "hi": 0.9,
+              "p": 0.0081991800819918,
+              "wins": 12,
+              "ties": 16,
+              "losses": 2
+            },
+            "correctness": {
+              "n": 30,
+              "mean_a": 2.0,
+              "mean_b": 1.5333333333333334,
+              "mean_diff": 0.4666666666666667,
+              "lo": 0.16666666666666666,
+              "hi": 0.8333333333333334,
+              "p": 0.008899110088991101,
+              "wins": 10,
+              "ties": 19,
+              "losses": 1
+            },
+            "fluency": {
+              "n": 30,
+              "mean_a": 3.2666666666666666,
+              "mean_b": 2.9,
+              "mean_diff": 0.36666666666666664,
+              "lo": 0.03333333333333333,
+              "hi": 0.7,
+              "p": 0.07269273072692731,
+              "wins": 10,
+              "ties": 17,
+              "losses": 3
+            },
+            "instruction_following": {
+              "n": 30,
+              "mean_a": 3.5,
+              "mean_b": 2.966666666666667,
+              "mean_diff": 0.5333333333333333,
+              "lo": 0.16666666666666666,
+              "hi": 0.9,
+              "p": 0.0100989901009899,
+              "wins": 15,
+              "ties": 12,
+              "losses": 3
+            }
+          },
+          "en": {
+            "overall": {
+              "n": 30,
+              "mean_a": 3.2,
+              "mean_b": 3.066666666666667,
+              "mean_diff": 0.13333333333333333,
+              "lo": -0.26666666666666666,
+              "hi": 0.5333333333333333,
+              "p": 0.6388361163883611,
+              "wins": 8,
+              "ties": 15,
+              "losses": 7
+            },
+            "correctness": {
+              "n": 30,
+              "mean_a": 3.1,
+              "mean_b": 3.066666666666667,
+              "mean_diff": 0.03333333333333333,
+              "lo": -0.36666666666666664,
+              "hi": 0.43333333333333335,
+              "p": 1.0,
+              "wins": 8,
+              "ties": 15,
+              "losses": 7
+            },
+            "fluency": {
+              "n": 30,
+              "mean_a": 4.266666666666667,
+              "mean_b": 4.4,
+              "mean_diff": -0.13333333333333333,
+              "lo": -0.5,
+              "hi": 0.23333333333333334,
+              "p": 0.6054394560543945,
+              "wins": 7,
+              "ties": 12,
+              "losses": 11
+            },
+            "instruction_following": {
+              "n": 30,
+              "mean_a": 3.933333333333333,
+              "mean_b": 3.6666666666666665,
+              "mean_diff": 0.26666666666666666,
+              "lo": -0.1,
+              "hi": 0.6333333333333333,
+              "p": 0.23737626237376264,
+              "wins": 9,
+              "ties": 16,
+              "losses": 5
+            }
+          }
+        },
+        "by_task": {
+          "qa": {
+            "overall": {
+              "n": 20,
+              "mean_a": 2.8,
+              "mean_b": 2.65,
+              "mean_diff": 0.15,
+              "lo": -0.25,
+              "hi": 0.7,
+              "p": 0.7489251074892511,
+              "wins": 3,
+              "ties": 13,
+              "losses": 4
+            },
+            "correctness": {
+              "n": 20,
+              "mean_a": 2.75,
+              "mean_b": 2.6,
+              "mean_diff": 0.15,
+              "lo": -0.35,
+              "hi": 0.75,
+              "p": 0.7504249575042495,
+              "wins": 3,
+              "ties": 13,
+              "losses": 4
+            },
+            "fluency": {
+              "n": 20,
+              "mean_a": 4.15,
+              "mean_b": 4.3,
+              "mean_diff": -0.15,
+              "lo": -0.5,
+              "hi": 0.2,
+              "p": 0.595940405959404,
+              "wins": 4,
+              "ties": 10,
+              "losses": 6
+            },
+            "instruction_following": {
+              "n": 20,
+              "mean_a": 3.85,
+              "mean_b": 3.7,
+              "mean_diff": 0.15,
+              "lo": -0.3,
+              "hi": 0.55,
+              "p": 0.6527347265273473,
+              "wins": 8,
+              "ties": 7,
+              "losses": 5
+            }
+          },
+          "summarization": {
+            "overall": {
+              "n": 20,
+              "mean_a": 2.5,
+              "mean_b": 2.1,
+              "mean_diff": 0.4,
+              "lo": 0.0,
+              "hi": 0.85,
+              "p": 0.140985901409859,
+              "wins": 7,
+              "ties": 10,
+              "losses": 3
+            },
+            "correctness": {
+              "n": 20,
+              "mean_a": 2.4,
+              "mean_b": 2.1,
+              "mean_diff": 0.3,
+              "lo": 0.0,
+              "hi": 0.6,
+              "p": 0.1531846815318468,
+              "wins": 7,
+              "ties": 11,
+              "losses": 2
+            },
+            "fluency": {
+              "n": 20,
+              "mean_a": 3.75,
+              "mean_b": 3.4,
+              "mean_diff": 0.35,
+              "lo": -0.2,
+              "hi": 0.9,
+              "p": 0.33156684331566844,
+              "wins": 9,
+              "ties": 6,
+              "losses": 5
+            },
+            "instruction_following": {
+              "n": 20,
+              "mean_a": 3.05,
+              "mean_b": 2.5,
+              "mean_diff": 0.55,
+              "lo": 0.05,
+              "hi": 1.1,
+              "p": 0.0912908709129087,
+              "wins": 8,
+              "ties": 10,
+              "losses": 2
+            }
+          },
+          "translation": {
+            "overall": {
+              "n": 20,
+              "mean_a": 2.65,
+              "mean_b": 2.2,
+              "mean_diff": 0.45,
+              "lo": -0.05,
+              "hi": 0.9,
+              "p": 0.1414858514148585,
+              "wins": 10,
+              "ties": 8,
+              "losses": 2
+            },
+            "correctness": {
+              "n": 20,
+              "mean_a": 2.5,
+              "mean_b": 2.2,
+              "mean_diff": 0.3,
+              "lo": -0.2,
+              "hi": 0.75,
+              "p": 0.3203679632036796,
+              "wins": 8,
+              "ties": 10,
+              "losses": 2
+            },
+            "fluency": {
+              "n": 20,
+              "mean_a": 3.4,
+              "mean_b": 3.25,
+              "mean_diff": 0.15,
+              "lo": -0.2,
+              "hi": 0.5,
+              "p": 0.6025397460253975,
+              "wins": 4,
+              "ties": 13,
+              "losses": 3
+            },
+            "instruction_following": {
+              "n": 20,
+              "mean_a": 4.25,
+              "mean_b": 3.75,
+              "mean_diff": 0.5,
+              "lo": 0.15,
+              "hi": 0.85,
+              "p": 0.029997000299970003,
+              "wins": 8,
+              "ties": 11,
+              "losses": 1
+            }
+          }
+        }
+      },
+      "sft_cpt_u100": {
+        "a": "sft_cpt_u100",
+        "b": "sft_base",
+        "n_shared": 60,
+        "n_only_a": 0,
+        "n_only_b": 0,
+        "all": {
+          "overall": {
+            "n": 60,
+            "mean_a": 2.466666666666667,
+            "mean_b": 2.316666666666667,
+            "mean_diff": 0.15,
+            "lo": -0.08333333333333333,
+            "hi": 0.38333333333333336,
+            "p": 0.2923707629237076,
+            "wins": 18,
+            "ties": 30,
+            "losses": 12
+          },
+          "correctness": {
+            "n": 60,
+            "mean_a": 2.316666666666667,
+            "mean_b": 2.3,
+            "mean_diff": 0.016666666666666666,
+            "lo": -0.21666666666666667,
+            "hi": 0.25,
+            "p": 1.0,
+            "wins": 15,
+            "ties": 32,
+            "losses": 13
+          },
+          "fluency": {
+            "n": 60,
+            "mean_a": 3.8666666666666667,
+            "mean_b": 3.65,
+            "mean_diff": 0.21666666666666667,
+            "lo": -0.03333333333333333,
+            "hi": 0.4666666666666667,
+            "p": 0.12048795120487951,
+            "wins": 20,
+            "ties": 28,
+            "losses": 12
+          },
+          "instruction_following": {
+            "n": 60,
+            "mean_a": 3.65,
+            "mean_b": 3.316666666666667,
+            "mean_diff": 0.3333333333333333,
+            "lo": 0.13333333333333333,
+            "hi": 0.55,
+            "p": 0.0052994700529947,
+            "wins": 23,
+            "ties": 29,
+            "losses": 8
+          }
+        },
+        "by_lang": {
+          "ur": {
+            "overall": {
+              "n": 30,
+              "mean_a": 1.9666666666666666,
+              "mean_b": 1.5666666666666667,
+              "mean_diff": 0.4,
+              "lo": 0.13333333333333333,
+              "hi": 0.7,
+              "p": 0.0150984901509849,
+              "wins": 11,
+              "ties": 17,
+              "losses": 2
+            },
+            "correctness": {
+              "n": 30,
+              "mean_a": 1.8666666666666667,
+              "mean_b": 1.5333333333333334,
+              "mean_diff": 0.3333333333333333,
+              "lo": 0.1,
+              "hi": 0.6,
+              "p": 0.026797320267973202,
+              "wins": 10,
+              "ties": 18,
+              "losses": 2
+            },
+            "fluency": {
+              "n": 30,
+              "mean_a": 3.3333333333333335,
+              "mean_b": 2.9,
+              "mean_diff": 0.43333333333333335,
+              "lo": 0.13333333333333333,
+              "hi": 0.7333333333333333,
+              "p": 0.0174982501749825,
+              "wins": 12,
+              "ties": 15,
+              "losses": 3
+            },
+            "instruction_following": {
+              "n": 30,
+              "mean_a": 3.433333333333333,
+              "mean_b": 2.966666666666667,
+              "mean_diff": 0.4666666666666667,
+              "lo": 0.16666666666666666,
+              "hi": 0.7666666666666667,
+              "p": 0.011898810118988102,
+              "wins": 14,
+              "ties": 13,
+              "losses": 3
+            }
+          },
+          "en": {
+            "overall": {
+              "n": 30,
+              "mean_a": 2.966666666666667,
+              "mean_b": 3.066666666666667,
+              "mean_diff": -0.1,
+              "lo": -0.4666666666666667,
+              "hi": 0.26666666666666666,
+              "p": 0.7271272872712728,
+              "wins": 7,
+              "ties": 13,
+              "losses": 10
+            },
+            "correctness": {
+              "n": 30,
+              "mean_a": 2.7666666666666666,
+              "mean_b": 3.066666666666667,
+              "mean_diff": -0.3,
+              "lo": -0.6666666666666666,
+              "hi": 0.03333333333333333,
+              "p": 0.1606839316068393,
+              "wins": 5,
+              "ties": 14,
+              "losses": 11
+            },
+            "fluency": {
+              "n": 30,
+              "mean_a": 4.4,
+              "mean_b": 4.4,
+              "mean_diff": 0.0,
+              "lo": -0.36666666666666664,
+              "hi": 0.4,
+              "p": 1.0,
+              "wins": 8,
+              "ties": 13,
+              "losses": 9
+            },
+            "instruction_following": {
+              "n": 30,
+              "mean_a": 3.8666666666666667,
+              "mean_b": 3.6666666666666665,
+              "mean_diff": 0.2,
+              "lo": -0.06666666666666667,
+              "hi": 0.5,
+              "p": 0.26777322267773224,
+              "wins": 9,
+              "ties": 16,
+              "losses": 5
+            }
+          }
+        },
+        "by_task": {
+          "qa": {
+            "overall": {
+              "n": 20,
+              "mean_a": 2.6,
+              "mean_b": 2.65,
+              "mean_diff": -0.05,
+              "lo": -0.25,
+              "hi": 0.15,
+              "p": 1.0,
+              "wins": 2,
+              "ties": 15,
+              "losses": 3
+            },
+            "correctness": {
+              "n": 20,
+              "mean_a": 2.5,
+              "mean_b": 2.6,
+              "mean_diff": -0.1,
+              "lo": -0.4,
+              "hi": 0.2,
+              "p": 0.7664233576642335,
+              "wins": 3,
+              "ties": 13,
+              "losses": 4
+            },
+            "fluency": {
+              "n": 20,
+              "mean_a": 4.35,
+              "mean_b": 4.3,
+              "mean_diff": 0.05,
+              "lo": -0.3,
+              "hi": 0.4,
+              "p": 1.0,
+              "wins": 6,
+              "ties": 10,
+              "losses": 4
+            },
+            "instruction_following": {
+              "n": 20,
+              "mean_a": 3.9,
+              "mean_b": 3.7,
+              "mean_diff": 0.2,
+              "lo": -0.15,
+              "hi": 0.55,
+              "p": 0.43225677432256776,
+              "wins": 7,
+              "ties": 9,
+              "losses": 4
+            }
+          },
+          "summarization": {
+            "overall": {
+              "n": 20,
+              "mean_a": 2.1,
+              "mean_b": 2.1,
+              "mean_diff": 0.0,
+              "lo": -0.4,
+              "hi": 0.45,
+              "p": 1.0,
+              "wins": 5,
+              "ties": 8,
+              "losses": 7
+            },
+            "correctness": {
+              "n": 20,
+              "mean_a": 2.05,
+              "mean_b": 2.1,
+              "mean_diff": -0.05,
+              "lo": -0.4,
+              "hi": 0.35,
+              "p": 1.0,
+              "wins": 5,
+              "ties": 8,
+              "losses": 7
+            },
+            "fluency": {
+              "n": 20,
+              "mean_a": 3.6,
+              "mean_b": 3.4,
+              "mean_diff": 0.2,
+              "lo": -0.3,
+              "hi": 0.7,
+              "p": 0.5763423657634237,
+              "wins": 7,
+              "ties": 7,
+              "losses": 6
+            },
+            "instruction_following": {
+              "n": 20,
+              "mean_a": 2.95,
+              "mean_b": 2.5,
+              "mean_diff": 0.45,
+              "lo": 0.05,
+              "hi": 0.85,
+              "p": 0.073992600739926,
+              "wins": 8,
+              "ties": 10,
+              "losses": 2
+            }
+          },
+          "translation": {
+            "overall": {
+              "n": 20,
+              "mean_a": 2.7,
+              "mean_b": 2.2,
+              "mean_diff": 0.5,
+              "lo": 0.0,
+              "hi": 0.95,
+              "p": 0.0994900509949005,
+              "wins": 11,
+              "ties": 7,
+              "losses": 2
+            },
+            "correctness": {
+              "n": 20,
+              "mean_a": 2.4,
+              "mean_b": 2.2,
+              "mean_diff": 0.2,
+              "lo": -0.3,
+              "hi": 0.65,
+              "p": 0.5768423157684232,
+              "wins": 7,
+              "ties": 11,
+              "losses": 2
+            },
+            "fluency": {
+              "n": 20,
+              "mean_a": 3.65,
+              "mean_b": 3.25,
+              "mean_diff": 0.4,
+              "lo": 0.0,
+              "hi": 0.8,
+              "p": 0.11758824117588242,
+              "wins": 7,
+              "ties": 11,
+              "losses": 2
+            },
+            "instruction_following": {
+              "n": 20,
+              "mean_a": 4.1,
+              "mean_b": 3.75,
+              "mean_diff": 0.35,
+              "lo": 0.05,
+              "hi": 0.65,
+              "p": 0.0882911708829117,
+              "wins": 8,
+              "ties": 10,
+              "losses": 2
             }
           }
         }
@@ -3367,6 +4733,628 @@
             }
           }
         }
+      },
+      "sft_cpt_u90": {
+        "a": "sft_cpt_u90",
+        "b": "instruct",
+        "n_shared": 60,
+        "n_only_a": 0,
+        "n_only_b": 0,
+        "all": {
+          "overall": {
+            "n": 60,
+            "mean_a": 2.65,
+            "mean_b": 1.65,
+            "mean_diff": 1.0,
+            "lo": 0.6333333333333333,
+            "hi": 1.3833333333333333,
+            "p": 9.999000099990002e-05,
+            "wins": 34,
+            "ties": 21,
+            "losses": 5
+          },
+          "correctness": {
+            "n": 60,
+            "mean_a": 2.55,
+            "mean_b": 1.6666666666666667,
+            "mean_diff": 0.8833333333333333,
+            "lo": 0.5333333333333333,
+            "hi": 1.25,
+            "p": 9.999000099990002e-05,
+            "wins": 28,
+            "ties": 29,
+            "losses": 3
+          },
+          "fluency": {
+            "n": 60,
+            "mean_a": 3.7666666666666666,
+            "mean_b": 2.6333333333333333,
+            "mean_diff": 1.1333333333333333,
+            "lo": 0.75,
+            "hi": 1.5333333333333334,
+            "p": 9.999000099990002e-05,
+            "wins": 38,
+            "ties": 14,
+            "losses": 8
+          },
+          "instruction_following": {
+            "n": 60,
+            "mean_a": 3.716666666666667,
+            "mean_b": 2.15,
+            "mean_diff": 1.5666666666666667,
+            "lo": 1.0833333333333333,
+            "hi": 2.0166666666666666,
+            "p": 9.999000099990002e-05,
+            "wins": 45,
+            "ties": 9,
+            "losses": 6
+          }
+        },
+        "by_lang": {
+          "ur": {
+            "overall": {
+              "n": 30,
+              "mean_a": 2.1,
+              "mean_b": 1.0333333333333334,
+              "mean_diff": 1.0666666666666667,
+              "lo": 0.6333333333333333,
+              "hi": 1.5666666666666667,
+              "p": 9.999000099990002e-05,
+              "wins": 17,
+              "ties": 13,
+              "losses": 0
+            },
+            "correctness": {
+              "n": 30,
+              "mean_a": 2.0,
+              "mean_b": 1.1,
+              "mean_diff": 0.9,
+              "lo": 0.4666666666666667,
+              "hi": 1.4,
+              "p": 0.00019998000199980003,
+              "wins": 15,
+              "ties": 15,
+              "losses": 0
+            },
+            "fluency": {
+              "n": 30,
+              "mean_a": 3.2666666666666666,
+              "mean_b": 1.4,
+              "mean_diff": 1.8666666666666667,
+              "lo": 1.4,
+              "hi": 2.3,
+              "p": 9.999000099990002e-05,
+              "wins": 27,
+              "ties": 2,
+              "losses": 1
+            },
+            "instruction_following": {
+              "n": 30,
+              "mean_a": 3.5,
+              "mean_b": 1.1,
+              "mean_diff": 2.4,
+              "lo": 2.066666666666667,
+              "hi": 2.7333333333333334,
+              "p": 9.999000099990002e-05,
+              "wins": 30,
+              "ties": 0,
+              "losses": 0
+            }
+          },
+          "en": {
+            "overall": {
+              "n": 30,
+              "mean_a": 3.2,
+              "mean_b": 2.2666666666666666,
+              "mean_diff": 0.9333333333333333,
+              "lo": 0.36666666666666664,
+              "hi": 1.5,
+              "p": 0.005599440055994401,
+              "wins": 17,
+              "ties": 8,
+              "losses": 5
+            },
+            "correctness": {
+              "n": 30,
+              "mean_a": 3.1,
+              "mean_b": 2.2333333333333334,
+              "mean_diff": 0.8666666666666667,
+              "lo": 0.3333333333333333,
+              "hi": 1.4,
+              "p": 0.004199580041995801,
+              "wins": 13,
+              "ties": 14,
+              "losses": 3
+            },
+            "fluency": {
+              "n": 30,
+              "mean_a": 4.266666666666667,
+              "mean_b": 3.8666666666666667,
+              "mean_diff": 0.4,
+              "lo": -0.1,
+              "hi": 0.9333333333333333,
+              "p": 0.19018098190180982,
+              "wins": 11,
+              "ties": 12,
+              "losses": 7
+            },
+            "instruction_following": {
+              "n": 30,
+              "mean_a": 3.933333333333333,
+              "mean_b": 3.2,
+              "mean_diff": 0.7333333333333333,
+              "lo": -0.03333333333333333,
+              "hi": 1.5,
+              "p": 0.0887911208879112,
+              "wins": 15,
+              "ties": 9,
+              "losses": 6
+            }
+          }
+        },
+        "by_task": {
+          "qa": {
+            "overall": {
+              "n": 20,
+              "mean_a": 2.8,
+              "mean_b": 1.75,
+              "mean_diff": 1.05,
+              "lo": 0.35,
+              "hi": 1.8,
+              "p": 0.015998400159984,
+              "wins": 8,
+              "ties": 11,
+              "losses": 1
+            },
+            "correctness": {
+              "n": 20,
+              "mean_a": 2.75,
+              "mean_b": 1.75,
+              "mean_diff": 1.0,
+              "lo": 0.3,
+              "hi": 1.75,
+              "p": 0.022097790220977902,
+              "wins": 7,
+              "ties": 12,
+              "losses": 1
+            },
+            "fluency": {
+              "n": 20,
+              "mean_a": 4.15,
+              "mean_b": 2.75,
+              "mean_diff": 1.4,
+              "lo": 0.6,
+              "hi": 2.2,
+              "p": 0.005699430056994301,
+              "wins": 11,
+              "ties": 7,
+              "losses": 2
+            },
+            "instruction_following": {
+              "n": 20,
+              "mean_a": 3.85,
+              "mean_b": 2.25,
+              "mean_diff": 1.6,
+              "lo": 1.0,
+              "hi": 2.25,
+              "p": 0.0005999400059994001,
+              "wins": 13,
+              "ties": 7,
+              "losses": 0
+            }
+          },
+          "summarization": {
+            "overall": {
+              "n": 20,
+              "mean_a": 2.5,
+              "mean_b": 2.2,
+              "mean_diff": 0.3,
+              "lo": -0.2,
+              "hi": 0.75,
+              "p": 0.3381661833816618,
+              "wins": 10,
+              "ties": 6,
+              "losses": 4
+            },
+            "correctness": {
+              "n": 20,
+              "mean_a": 2.4,
+              "mean_b": 2.25,
+              "mean_diff": 0.15,
+              "lo": -0.2,
+              "hi": 0.45,
+              "p": 0.5633436656334366,
+              "wins": 6,
+              "ties": 12,
+              "losses": 2
+            },
+            "fluency": {
+              "n": 20,
+              "mean_a": 3.75,
+              "mean_b": 3.3,
+              "mean_diff": 0.45,
+              "lo": -0.05,
+              "hi": 0.95,
+              "p": 0.1586841315868413,
+              "wins": 10,
+              "ties": 6,
+              "losses": 4
+            },
+            "instruction_following": {
+              "n": 20,
+              "mean_a": 3.05,
+              "mean_b": 2.7,
+              "mean_diff": 0.35,
+              "lo": -0.65,
+              "hi": 1.25,
+              "p": 0.5506449355064493,
+              "wins": 12,
+              "ties": 2,
+              "losses": 6
+            }
+          },
+          "translation": {
+            "overall": {
+              "n": 20,
+              "mean_a": 2.65,
+              "mean_b": 1.0,
+              "mean_diff": 1.65,
+              "lo": 1.1,
+              "hi": 2.25,
+              "p": 9.999000099990002e-05,
+              "wins": 16,
+              "ties": 4,
+              "losses": 0
+            },
+            "correctness": {
+              "n": 20,
+              "mean_a": 2.5,
+              "mean_b": 1.0,
+              "mean_diff": 1.5,
+              "lo": 0.95,
+              "hi": 2.1,
+              "p": 9.999000099990002e-05,
+              "wins": 15,
+              "ties": 5,
+              "losses": 0
+            },
+            "fluency": {
+              "n": 20,
+              "mean_a": 3.4,
+              "mean_b": 1.85,
+              "mean_diff": 1.55,
+              "lo": 0.95,
+              "hi": 2.15,
+              "p": 0.0006999300069993001,
+              "wins": 17,
+              "ties": 1,
+              "losses": 2
+            },
+            "instruction_following": {
+              "n": 20,
+              "mean_a": 4.25,
+              "mean_b": 1.5,
+              "mean_diff": 2.75,
+              "lo": 2.45,
+              "hi": 3.1,
+              "p": 9.999000099990002e-05,
+              "wins": 20,
+              "ties": 0,
+              "losses": 0
+            }
+          }
+        }
+      },
+      "sft_cpt_u100": {
+        "a": "sft_cpt_u100",
+        "b": "instruct",
+        "n_shared": 60,
+        "n_only_a": 0,
+        "n_only_b": 0,
+        "all": {
+          "overall": {
+            "n": 60,
+            "mean_a": 2.466666666666667,
+            "mean_b": 1.65,
+            "mean_diff": 0.8166666666666667,
+            "lo": 0.45,
+            "hi": 1.1833333333333333,
+            "p": 9.999000099990002e-05,
+            "wins": 30,
+            "ties": 22,
+            "losses": 8
+          },
+          "correctness": {
+            "n": 60,
+            "mean_a": 2.316666666666667,
+            "mean_b": 1.6666666666666667,
+            "mean_diff": 0.65,
+            "lo": 0.31666666666666665,
+            "hi": 0.9837499999999939,
+            "p": 0.00029997000299970003,
+            "wins": 27,
+            "ties": 26,
+            "losses": 7
+          },
+          "fluency": {
+            "n": 60,
+            "mean_a": 3.8666666666666667,
+            "mean_b": 2.6333333333333333,
+            "mean_diff": 1.2333333333333334,
+            "lo": 0.85,
+            "hi": 1.6166666666666667,
+            "p": 9.999000099990002e-05,
+            "wins": 38,
+            "ties": 16,
+            "losses": 6
+          },
+          "instruction_following": {
+            "n": 60,
+            "mean_a": 3.65,
+            "mean_b": 2.15,
+            "mean_diff": 1.5,
+            "lo": 1.0166666666666666,
+            "hi": 1.95,
+            "p": 9.999000099990002e-05,
+            "wins": 46,
+            "ties": 5,
+            "losses": 9
+          }
+        },
+        "by_lang": {
+          "ur": {
+            "overall": {
+              "n": 30,
+              "mean_a": 1.9666666666666666,
+              "mean_b": 1.0333333333333334,
+              "mean_diff": 0.9333333333333333,
+              "lo": 0.5333333333333333,
+              "hi": 1.3666666666666667,
+              "p": 9.999000099990002e-05,
+              "wins": 15,
+              "ties": 15,
+              "losses": 0
+            },
+            "correctness": {
+              "n": 30,
+              "mean_a": 1.8666666666666667,
+              "mean_b": 1.1,
+              "mean_diff": 0.7666666666666667,
+              "lo": 0.4,
+              "hi": 1.2,
+              "p": 0.00039996000399960006,
+              "wins": 15,
+              "ties": 14,
+              "losses": 1
+            },
+            "fluency": {
+              "n": 30,
+              "mean_a": 3.3333333333333335,
+              "mean_b": 1.4,
+              "mean_diff": 1.9333333333333333,
+              "lo": 1.5,
+              "hi": 2.3666666666666667,
+              "p": 9.999000099990002e-05,
+              "wins": 27,
+              "ties": 3,
+              "losses": 0
+            },
+            "instruction_following": {
+              "n": 30,
+              "mean_a": 3.433333333333333,
+              "mean_b": 1.1,
+              "mean_diff": 2.3333333333333335,
+              "lo": 1.9333333333333333,
+              "hi": 2.7333333333333334,
+              "p": 9.999000099990002e-05,
+              "wins": 30,
+              "ties": 0,
+              "losses": 0
+            }
+          },
+          "en": {
+            "overall": {
+              "n": 30,
+              "mean_a": 2.966666666666667,
+              "mean_b": 2.2666666666666666,
+              "mean_diff": 0.7,
+              "lo": 0.13333333333333333,
+              "hi": 1.3,
+              "p": 0.036196380361963806,
+              "wins": 15,
+              "ties": 7,
+              "losses": 8
+            },
+            "correctness": {
+              "n": 30,
+              "mean_a": 2.7666666666666666,
+              "mean_b": 2.2333333333333334,
+              "mean_diff": 0.5333333333333333,
+              "lo": 0.03333333333333333,
+              "hi": 1.0666666666666667,
+              "p": 0.08239176082391761,
+              "wins": 12,
+              "ties": 12,
+              "losses": 6
+            },
+            "fluency": {
+              "n": 30,
+              "mean_a": 4.4,
+              "mean_b": 3.8666666666666667,
+              "mean_diff": 0.5333333333333333,
+              "lo": 0.03333333333333333,
+              "hi": 1.0666666666666667,
+              "p": 0.08759124087591241,
+              "wins": 11,
+              "ties": 13,
+              "losses": 6
+            },
+            "instruction_following": {
+              "n": 30,
+              "mean_a": 3.8666666666666667,
+              "mean_b": 3.2,
+              "mean_diff": 0.6666666666666666,
+              "lo": -0.06666666666666667,
+              "hi": 1.4,
+              "p": 0.10948905109489052,
+              "wins": 16,
+              "ties": 5,
+              "losses": 9
+            }
+          }
+        },
+        "by_task": {
+          "qa": {
+            "overall": {
+              "n": 20,
+              "mean_a": 2.6,
+              "mean_b": 1.75,
+              "mean_diff": 0.85,
+              "lo": 0.3,
+              "hi": 1.45,
+              "p": 0.013398660133986601,
+              "wins": 9,
+              "ties": 10,
+              "losses": 1
+            },
+            "correctness": {
+              "n": 20,
+              "mean_a": 2.5,
+              "mean_b": 1.75,
+              "mean_diff": 0.75,
+              "lo": 0.2,
+              "hi": 1.4,
+              "p": 0.032396760323967606,
+              "wins": 7,
+              "ties": 12,
+              "losses": 1
+            },
+            "fluency": {
+              "n": 20,
+              "mean_a": 4.35,
+              "mean_b": 2.75,
+              "mean_diff": 1.6,
+              "lo": 0.9,
+              "hi": 2.35,
+              "p": 0.0016998300169983002,
+              "wins": 12,
+              "ties": 7,
+              "losses": 1
+            },
+            "instruction_following": {
+              "n": 20,
+              "mean_a": 3.9,
+              "mean_b": 2.25,
+              "mean_diff": 1.65,
+              "lo": 1.05,
+              "hi": 2.25,
+              "p": 0.0004999500049995,
+              "wins": 16,
+              "ties": 3,
+              "losses": 1
+            }
+          },
+          "summarization": {
+            "overall": {
+              "n": 20,
+              "mean_a": 2.1,
+              "mean_b": 2.2,
+              "mean_diff": -0.1,
+              "lo": -0.6,
+              "hi": 0.45,
+              "p": 0.8598140185981402,
+              "wins": 4,
+              "ties": 9,
+              "losses": 7
+            },
+            "correctness": {
+              "n": 20,
+              "mean_a": 2.05,
+              "mean_b": 2.25,
+              "mean_diff": -0.2,
+              "lo": -0.6,
+              "hi": 0.15,
+              "p": 0.46855314468553144,
+              "wins": 4,
+              "ties": 10,
+              "losses": 6
+            },
+            "fluency": {
+              "n": 20,
+              "mean_a": 3.6,
+              "mean_b": 3.3,
+              "mean_diff": 0.3,
+              "lo": -0.2,
+              "hi": 0.8,
+              "p": 0.36766323367663234,
+              "wins": 7,
+              "ties": 9,
+              "losses": 4
+            },
+            "instruction_following": {
+              "n": 20,
+              "mean_a": 2.95,
+              "mean_b": 2.7,
+              "mean_diff": 0.25,
+              "lo": -0.65,
+              "hi": 1.15,
+              "p": 0.6774322567743226,
+              "wins": 10,
+              "ties": 2,
+              "losses": 8
+            }
+          },
+          "translation": {
+            "overall": {
+              "n": 20,
+              "mean_a": 2.7,
+              "mean_b": 1.0,
+              "mean_diff": 1.7,
+              "lo": 1.2,
+              "hi": 2.25,
+              "p": 9.999000099990002e-05,
+              "wins": 17,
+              "ties": 3,
+              "losses": 0
+            },
+            "correctness": {
+              "n": 20,
+              "mean_a": 2.4,
+              "mean_b": 1.0,
+              "mean_diff": 1.4,
+              "lo": 0.9,
+              "hi": 1.95,
+              "p": 9.999000099990002e-05,
+              "wins": 16,
+              "ties": 4,
+              "losses": 0
+            },
+            "fluency": {
+              "n": 20,
+              "mean_a": 3.65,
+              "mean_b": 1.85,
+              "mean_diff": 1.8,
+              "lo": 1.25,
+              "hi": 2.35,
+              "p": 9.999000099990002e-05,
+              "wins": 19,
+              "ties": 0,
+              "losses": 1
+            },
+            "instruction_following": {
+              "n": 20,
+              "mean_a": 4.1,
+              "mean_b": 1.5,
+              "mean_diff": 2.6,
+              "lo": 2.148750000000001,
+              "hi": 3.05,
+              "p": 9.999000099990002e-05,
+              "wins": 20,
+              "ties": 0,
+              "losses": 0
+            }
+          }
+        }
       }
     },
     "urdu_share": {
@@ -3457,6 +5445,128 @@
             "english_val": 22.121146180184482
           },
           "vs_ref": null
+        },
+        "90": {
+          "share": 90,
+          "tag": "sft_cpt_u90",
+          "judge_available": true,
+          "judge_overall": {
+            "ur": {
+              "mean": 2.1,
+              "lo": 1.6333333333333333,
+              "hi": 2.6,
+              "n": 30
+            },
+            "en": {
+              "mean": 3.2,
+              "lo": 2.7666666666666666,
+              "hi": 3.6333333333333333,
+              "n": 30
+            }
+          },
+          "cpt_ppl": {
+            "urdu_val": 4.31679952028783,
+            "english_val": 22.93405294743905
+          },
+          "vs_ref": {
+            "all": {
+              "n": 60,
+              "mean_a": 2.65,
+              "mean_b": 2.5166666666666666,
+              "mean_diff": 0.13333333333333333,
+              "lo": -0.15,
+              "hi": 0.4,
+              "p": 0.42525747425257476,
+              "wins": 18,
+              "ties": 31,
+              "losses": 11
+            },
+            "ur": {
+              "n": 30,
+              "mean_a": 2.1,
+              "mean_b": 2.0,
+              "mean_diff": 0.1,
+              "lo": -0.26666666666666666,
+              "hi": 0.43333333333333335,
+              "p": 0.7090290970902909,
+              "wins": 8,
+              "ties": 17,
+              "losses": 5
+            },
+            "en": {
+              "n": 30,
+              "mean_a": 3.2,
+              "mean_b": 3.033333333333333,
+              "mean_diff": 0.16666666666666666,
+              "lo": -0.26666666666666666,
+              "hi": 0.6,
+              "p": 0.5723427657234277,
+              "wins": 10,
+              "ties": 14,
+              "losses": 6
+            }
+          }
+        },
+        "100": {
+          "share": 100,
+          "tag": "sft_cpt_u100",
+          "judge_available": true,
+          "judge_overall": {
+            "ur": {
+              "mean": 1.9666666666666666,
+              "lo": 1.5666666666666667,
+              "hi": 2.4,
+              "n": 30
+            },
+            "en": {
+              "mean": 2.966666666666667,
+              "lo": 2.566666666666667,
+              "hi": 3.4,
+              "n": 30
+            }
+          },
+          "cpt_ppl": {
+            "urdu_val": 4.239328747019799,
+            "english_val": 48.25955146439891
+          },
+          "vs_ref": {
+            "all": {
+              "n": 60,
+              "mean_a": 2.466666666666667,
+              "mean_b": 2.5166666666666666,
+              "mean_diff": -0.05,
+              "lo": -0.3333333333333333,
+              "hi": 0.2,
+              "p": 0.8175182481751825,
+              "wins": 17,
+              "ties": 28,
+              "losses": 15
+            },
+            "ur": {
+              "n": 30,
+              "mean_a": 1.9666666666666666,
+              "mean_b": 2.0,
+              "mean_diff": -0.03333333333333333,
+              "lo": -0.43333333333333335,
+              "hi": 0.3,
+              "p": 1.0,
+              "wins": 8,
+              "ties": 15,
+              "losses": 7
+            },
+            "en": {
+              "n": 30,
+              "mean_a": 2.966666666666667,
+              "mean_b": 3.033333333333333,
+              "mean_diff": -0.06666666666666667,
+              "lo": -0.5,
+              "hi": 0.3,
+              "p": 0.8813118688131187,
+              "wins": 9,
+              "ties": 13,
+              "losses": 8
+            }
+          }
         }
       }
     },
@@ -3620,6 +5730,55 @@
         }
       }
     },
+    "sft_cpt_u100": {
+      "overall": {
+        "rate": 1.0,
+        "n": 60,
+        "n_pass": 60
+      },
+      "n_empty": 0,
+      "by_lang_in": {
+        "ur": {
+          "rate": 1.0,
+          "n": 30,
+          "n_pass": 30
+        },
+        "en": {
+          "rate": 1.0,
+          "n": 30,
+          "n_pass": 30
+        }
+      },
+      "by_task": {
+        "qa": {
+          "rate": 1.0,
+          "n": 20,
+          "n_pass": 20
+        },
+        "summarization": {
+          "rate": 1.0,
+          "n": 20,
+          "n_pass": 20
+        },
+        "translation": {
+          "rate": 1.0,
+          "n": 20,
+          "n_pass": 20
+        }
+      },
+      "by_expected_lang": {
+        "ur": {
+          "rate": 1.0,
+          "n": 30,
+          "n_pass": 30
+        },
+        "en": {
+          "rate": 1.0,
+          "n": 30,
+          "n_pass": 30
+        }
+      }
+    },
     "sft_cpt_u70": {
       "overall": {
         "rate": 1.0,
@@ -3670,6 +5829,55 @@
       }
     },
     "sft_cpt_u80": {
+      "overall": {
+        "rate": 1.0,
+        "n": 60,
+        "n_pass": 60
+      },
+      "n_empty": 0,
+      "by_lang_in": {
+        "ur": {
+          "rate": 1.0,
+          "n": 30,
+          "n_pass": 30
+        },
+        "en": {
+          "rate": 1.0,
+          "n": 30,
+          "n_pass": 30
+        }
+      },
+      "by_task": {
+        "qa": {
+          "rate": 1.0,
+          "n": 20,
+          "n_pass": 20
+        },
+        "summarization": {
+          "rate": 1.0,
+          "n": 20,
+          "n_pass": 20
+        },
+        "translation": {
+          "rate": 1.0,
+          "n": 20,
+          "n_pass": 20
+        }
+      },
+      "by_expected_lang": {
+        "ur": {
+          "rate": 1.0,
+          "n": 30,
+          "n_pass": 30
+        },
+        "en": {
+          "rate": 1.0,
+          "n": 30,
+          "n_pass": 30
+        }
+      }
+    },
+    "sft_cpt_u90": {
       "overall": {
         "rate": 1.0,
         "n": 60,
@@ -3750,6 +5958,16 @@
         "n": 10
       }
     },
+    "sft_cpt_u100": {
+      "en->ur": {
+        "chrf": 36.38,
+        "n": 10
+      },
+      "ur->en": {
+        "chrf": 54.15,
+        "n": 10
+      }
+    },
     "sft_cpt_u70": {
       "en->ur": {
         "chrf": 38.92,
@@ -3769,9 +5987,39 @@
         "chrf": 51.47,
         "n": 10
       }
+    },
+    "sft_cpt_u90": {
+      "en->ur": {
+        "chrf": 35.92,
+        "n": 10
+      },
+      "ur->en": {
+        "chrf": 54.18,
+        "n": 10
+      }
     }
   },
   "runs": {
+    "cpt_u100": {
+      "train_loss": {
+        "step": 1560,
+        "value": 1.4119781494140624,
+        "tokens_seen": 102236160
+      },
+      "eval_urdu_loss": {
+        "step": 1563,
+        "value": 1.4035592079162598,
+        "tokens_seen": 102400000
+      },
+      "eval_english_loss": {
+        "step": 1563,
+        "value": 3.8792476654052734,
+        "tokens_seen": 102400000
+      },
+      "eval_loss": null,
+      "steps": 1563,
+      "elapsed_s": 2576.58
+    },
     "cpt_u70": {
       "train_loss": {
         "step": 1560,
@@ -3811,6 +6059,26 @@
       "eval_loss": null,
       "steps": 1563,
       "elapsed_s": 2577.52
+    },
+    "cpt_u90": {
+      "train_loss": {
+        "step": 1560,
+        "value": 1.5612298011779786,
+        "tokens_seen": 102236160
+      },
+      "eval_urdu_loss": {
+        "step": 1563,
+        "value": 1.4239509105682373,
+        "tokens_seen": 102400000
+      },
+      "eval_english_loss": {
+        "step": 1563,
+        "value": 3.141295909881592,
+        "tokens_seen": 102400000
+      },
+      "eval_loss": null,
+      "steps": 1563,
+      "elapsed_s": 2579.36
     },
     "lrprobe_lr1e-4": {
       "train_loss": {
@@ -3908,6 +6176,22 @@
       "steps": 3448,
       "elapsed_s": 2018.79
     },
+    "sft_cpt_u100": {
+      "train_loss": {
+        "step": 3440,
+        "value": 1.033625602722168,
+        "tokens_seen": 30244086
+      },
+      "eval_urdu_loss": null,
+      "eval_english_loss": null,
+      "eval_loss": {
+        "step": 3448,
+        "value": 1.29594087600708,
+        "tokens_seen": 30260758
+      },
+      "steps": 3448,
+      "elapsed_s": 2025.33
+    },
     "sft_cpt_u70": {
       "train_loss": {
         "step": 3440,
@@ -3939,6 +6223,22 @@
       },
       "steps": 3448,
       "elapsed_s": 2012.65
+    },
+    "sft_cpt_u90": {
+      "train_loss": {
+        "step": 3440,
+        "value": 1.0343685150146484,
+        "tokens_seen": 30244086
+      },
+      "eval_urdu_loss": null,
+      "eval_english_loss": null,
+      "eval_loss": {
+        "step": 3448,
+        "value": 1.2990890741348267,
+        "tokens_seen": 30260758
+      },
+      "steps": 3448,
+      "elapsed_s": 2020.54
     }
   },
   "figures": [
