@@ -27,9 +27,10 @@ the other shares differs significantly from the 80% reference share.
 from transformers import AutoModelForCausalLM, AutoTokenizer
 tok = AutoTokenizer.from_pretrained("bilalrana351/qwen2.5-0.5b-urdu-english")
 model = AutoModelForCausalLM.from_pretrained("bilalrana351/qwen2.5-0.5b-urdu-english")
-ids = tok.apply_chat_template([{"role": "user", "content": "پاکستان کا دارالحکومت کون سا شہر ہے؟"}],
-                              add_generation_prompt=True, return_tensors="pt")
-print(tok.decode(model.generate(ids, max_new_tokens=128)[0][ids.shape[1]:], skip_special_tokens=True))
+inputs = tok.apply_chat_template([{"role": "user", "content": "پاکستان کا دارالحکومت کون سا شہر ہے؟"}],
+                                 add_generation_prompt=True, return_tensors="pt", return_dict=True)
+out = model.generate(**inputs, max_new_tokens=128, do_sample=False, repetition_penalty=1.1)
+print(tok.decode(out[0, inputs["input_ids"].shape[1]:], skip_special_tokens=True))
 ```
 
 An ablation checkpoint loads with `subfolder=`, for example
