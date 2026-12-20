@@ -65,9 +65,10 @@ from 21.08 to 21.65 with 30\% replay; without replay English perplexity more tha
 On 60 hand-written prompts scored blind by an LLM judge (1--5 scale), the released model
 (70\% Urdu CPT, then SFT) scores 2.68 overall, against 2.32 for SFT without CPT
 (paired difference $+0.37$, 95\% CI $[+0.10, +0.65]$, $p=0.013$) and 1.65 for Qwen2.5-0.5B-Instruct.
-The CPT gain is concentrated in Urdu responses. Raising the Urdu share from 70\% to 100\% improves
-Urdu perplexity by only 5\% and costs English perplexity, and after SFT no difference between shares
-is statistically significant. Absolute quality remains low: most Urdu answers contain factual or
+The CPT gain is concentrated in Urdu responses. Across Urdu shares of 50--100\%, a higher share lowers
+Urdu perplexity only slightly (4.65 to 4.24) while English perplexity rises (21.06 to 48.26), and after
+SFT no difference between shares is statistically significant; with 50\% Urdu, CPT gives no
+significant gain over SFT alone. Absolute quality remains low: most Urdu answers contain factual or
 translation errors.
 \end{abstract}
 
@@ -229,7 +230,7 @@ change. We did not run a LoRA comparison, so we make no claim about how much thi
 
 \textbf{Fixed token budget across shares.} Every CPT run sees the same 102.4M tokens in the same
 1,563 optimizer steps, so the Urdu share is the only variable and compute is constant. The
-consequence is that a higher share also means more Urdu tokens (71.7M at 70\%, 102.4M at 100\%).
+consequence is that a higher share also means more Urdu tokens (51.2M at 50\%, 102.4M at 100\%).
 This is the trade-off a practitioner with a fixed budget faces; the alternative (fixed Urdu data plus
 a variable amount of English) would confound the share with compute.
 
@@ -254,16 +255,16 @@ sign-flip permutation test (10,000 permutations), and we do not correct for mult
 validation loss during CPT for each Urdu share; the dotted line in (b) is the base model.
 (c) Final Urdu vs.\ English validation loss of the four learning-rate probes (star: chosen rate).
 (d) SFT validation loss (mixed Urdu/English) of direct SFT and of SFT from each CPT checkpoint; the
-CPT-initialised curves lie on top of each other.}
+CPT-initialised curves almost coincide.}
 \label{fig:curves}
 \end{figure*}
 
-\textbf{Perplexity} (Table~\ref{tab:ppl}). CPT lowers Urdu perplexity 3.4--3.6-fold, from 15.32 for
-the base model to 4.24--4.46. Instruct is slightly worse than base on raw text in both languages
+\textbf{Perplexity} (Table~\ref{tab:ppl}). CPT lowers Urdu perplexity 3.3--3.6-fold, from 15.32 for
+the base model to 4.24--4.65. Instruct is slightly worse than base on raw text in both languages
 (16.34 Urdu, 22.45 English). SFT raises perplexity relative to its CPT checkpoint (Urdu
 4.46$\to$5.40 and English 21.65$\to$26.32 for the 70\% model), which is expected: SFT moves the
 model towards short chat responses and away from web and encyclopaedia text. Even so, every
-CPT$\to$SFT model has far lower Urdu perplexity than SFT alone (5.04--5.40 vs.\ 8.79). SFT alone
+CPT$\to$SFT model has far lower Urdu perplexity than SFT alone (5.04--5.71 vs.\ 8.79). SFT alone
 also lowers Urdu perplexity by 43\% from the base model (15.32$\to$8.79), so part of what CPT
 provides is also learned from 30,050 Urdu instruction examples.
 
@@ -284,16 +285,17 @@ model & Urdu val & Urdu test & English val\\
 
 \textbf{Loss curves} (Fig.~\ref{fig:curves}). Urdu validation loss falls most in the first 13M
 tokens and is still decreasing slowly at the end. The English validation loss of the runs with replay
-is not monotone: it rises to a peak at step 500 (32.8M tokens, while the learning rate is still near
-its maximum) and then falls again as the learning rate decays, recovering 71\%, 58\% and 42\% of
-the peak increase at 70\%, 80\% and 90\% Urdu. Without replay it rises until about step 1,100 and
+is not monotone: it rises to a peak at step 300 (50\% Urdu) or 500 (70--90\%; 32.8M tokens), while the learning
+rate is still near its maximum, and then falls again as the learning rate decays. At 50\% Urdu it
+ends slightly below the base model (3.054 vs.\ 3.056); at 70\%, 80\% and 90\% it recovers 71\%,
+58\% and 42\% of the peak increase. Without replay it rises until about step 1,100 and
 then stays flat at 3.88. Our reading is that large early updates driven mostly by Urdu gradients
 disturb English, and that the replay data pulls English back once the steps become small; without
 replay nothing pulls it back and the drift stops only because the learning rate reaches zero. The
 2$\times10^{-4}$ probe shows the same rise and partial fall. We did not test this explanation (for
 example with a constant learning rate). In SFT (Fig.~\ref{fig:curves}d), all CPT-initialised runs
-end at a validation loss of 1.295--1.299, against 1.359 without CPT. The 100\% checkpoint starts
-SFT with the highest loss of the four (2.291 vs.\ 2.088--2.115), because SFT validation is
+end at a validation loss of 1.295--1.302, against 1.359 without CPT. The 100\% checkpoint starts
+SFT with the highest loss of the five (2.291 vs.\ 2.088--2.152), because SFT validation is
 45\% English, but it converges to the same value.
 
 \begin{table*}[t]
@@ -335,7 +337,7 @@ than Urdu (e.g.\ beginning with the Persian \ur{در اینجا} `here'). The sc
 necessary but not a sufficient test of answering in Urdu.
 
 \section{Q1: Urdu share vs.\ English performance}
-\textbf{Setting.} CPT at Urdu shares \sharelist{} (English replay 30, 20, 10 and 0\%), each with the
+\textbf{Setting.} CPT at Urdu shares \sharelist{} (English replay 50, 30, 20, 10 and 0\%), each with the
 same 102.4M-token budget, learning rate, schedule and seed, then the same SFT. We measure Urdu
 fluency by Urdu perplexity and by judge scores on the 30 Urdu-answer prompts, and English
 performance by FineWeb perplexity and the 30 English-answer prompts (Table~\ref{tab:q1},
@@ -372,23 +374,26 @@ for legibility; dashed lines: SFT without CPT in the same colour.}
 \end{figure*}
 
 \textbf{Perplexity: yes, with diminishing returns.} Urdu perplexity falls monotonically with the
-share, 4.46, 4.38, 4.32 and 4.24, but by only 5\% from 70\% to 100\% even though the 100\% run sees
-43\% more Urdu tokens. English perplexity rises monotonically, and the cost is convex: $+2.7\%$,
-$+4.9\%$ and $+8.8\%$ over the base model with 30, 20 and 10\% replay, then $+129\%$ (48.26) with no
-replay. Even 10\% replay prevents most of the forgetting. Both orderings survive SFT.
+share, 4.65, 4.46, 4.38, 4.32 and 4.24, but by only 9\% from 50\% to 100\% even though the 100\% run
+sees twice as many Urdu tokens. English perplexity rises monotonically, and the cost is convex:
+$-0.1\%$ (21.06, no forgetting), $+2.7\%$, $+4.9\%$ and $+8.8\%$ relative to the base model with
+50, 30, 20 and 10\% replay, then $+129\%$ (48.26) with no replay. Even 10\% replay prevents most of
+the forgetting. Both orderings survive SFT.
 
-\textbf{Judge after SFT: no detectable effect.} Urdu-answer scores are flat (1.97, 2.00, 2.10, 1.97),
-and no share differs from 80\% ($p\ge0.71$). English-answer scores are 3.40, 3.03, 3.20 and 2.97; the
-largest difference, 70\% vs.\ 80\%, is $+0.37$ $[+0.03, +0.73]$ with $p=0.081$, not significant.
+\textbf{Judge after SFT: no detectable effect.} Urdu-answer scores are 1.80, 1.97, 2.00, 2.10 and 1.97
+for 50--100\%; the lowest, 50\%, is $-0.20$ $[-0.57, +0.07]$ below 80\% ($p=0.37$), and no other share
+differs from 80\% ($p\ge0.71$). English-answer scores are 2.93, 3.40, 3.03, 3.20 and 2.97, so the share
+with the best English perplexity (50\%) does not give the best English answers; the largest
+difference, 70\% vs.\ 80\%, is $+0.37$ $[+0.03, +0.73]$ with $p=0.081$, not significant.
 With 30 prompts per language, differences below about 0.4 points cannot be resolved, so the
-perplexity differences between 70 and 90\% are too small to show up in the judge.
+perplexity differences between shares are too small to show up in the judge.
 
 \textbf{Is the forgetting recoverable?} The no-replay model is the clearest case of forgetting at the
 CPT stage, yet after SFT, whose responses are 45\% English, its English perplexity drops from 48.26
 to 30.25, its SFT validation loss matches the other shares, and its English judge score (2.97) is
 close to SFT without CPT (3.07; $\Delta=-0.10$ $[-0.47, +0.27]$, $p=0.73$). Most of the damage is
 thus undone by a moderate amount of English instruction data. The limits of this claim: English
-perplexity after SFT is still the worst of all models (30.25 vs.\ 26.32--27.58, and 26.86 without
+perplexity after SFT is still the worst of all models (30.25 vs.\ 25.73--27.58, and 26.86 without
 CPT); its English correctness score is lower than SFT-only's ($-0.30$ $[-0.67, +0.03]$, $p=0.16$, not
 significant but in the direction of lost knowledge); 30 simple English prompts cannot detect
 moderate losses; and we did not measure reasoning, code or broad knowledge benchmarks.
@@ -397,10 +402,11 @@ moderate losses; and we did not measure reasoning, code or broad knowledge bench
 English when measured by perplexity, with small Urdu gains and an English cost that grows sharply as
 replay goes to zero. After SFT, on our 60 prompts, the share makes no statistically detectable
 difference in either language. We release the 70\% model (30\% replay) because it has the highest
-mean judge score (2.68), its gain over SFT without CPT is significant (as is the 90\% model's), it
-has the least English forgetting at both stages, it is inside the brief's 20--30\% replay range, and
-its Urdu perplexity is only 3\% worse than at 90\%. The 70\% and 90\% models are not distinguishable
-by our evaluation.
+mean judge score (2.68), its gain over SFT without CPT is significant (as is the 90\% model's), it is
+inside the brief's 20--30\% replay range, and its English perplexity is the lowest among the shares
+with a significant gain. The 50\% model retains English best (perplexity 21.06, equal to the base
+model) but has the weakest Urdu perplexity (4.65) and no significant gain over SFT alone; the 70\% and
+90\% models are not distinguishable by our evaluation.
 
 \section{Q2: CPT$\to$SFT vs.\ direct SFT}
 \textbf{Setting.} SFT-only and every CPT$\to$SFT model use the same SFT data, hyper-parameters, seed
@@ -436,16 +442,19 @@ $+0.37$ $[+0.10, +0.65]$ overall ($p=0.013$; 18 wins, 35 ties, 7 losses). The ga
 ($+0.40$, $p=0.039$, mostly correctness: $+0.40$, $p=0.019$); on English answers it is $+0.33$ but not
 significant ($p=0.18$). Per task the differences point the same way (QA $+0.45$, summarization
 $+0.20$, translation $+0.45$) but none reaches $p<0.05$ with 20 prompts. Across shares the Urdu
-effect is consistent: $+0.40$, $+0.43$, $+0.53$ and $+0.40$ for 70--100\%, significant for 70, 90
-and 100\% ($p=0.039$, $0.008$, $0.015$) and $p=0.072$ for 80\%. The English effect is $+0.33$,
-$-0.03$, $+0.13$ and $-0.10$, never significant. Translation chrF agrees (38.9/56.3 for the
+effect is positive at every share but not everywhere significant: $+0.23$, $+0.40$, $+0.43$, $+0.53$
+and $+0.40$ for 50--100\%, significant for 70, 90 and 100\% ($p=0.039$, $0.008$, $0.015$), with
+$p=0.072$ for 80\% and $p=0.22$ for 50\%. The 50\% model shows no overall gain ($+0.05$
+$[-0.17, +0.27]$, $p=0.78$), its English effect is $-0.13$ and its QA effect $-0.25$ ($p=0.19$). The
+English effect is $-0.13$, $+0.33$, $-0.03$, $+0.13$ and $-0.10$, never significant. Translation chrF agrees (38.9/56.3 for the
 released model vs.\ 33.9/47.1), as do Urdu perplexity (5.40 vs.\ 8.79) and SFT validation loss
 (1.296 vs.\ 1.359).
 
-\textbf{Answer.} Yes for Urdu: CPT before SFT gives a consistent gain of about 0.4 judge points on
-Urdu answers, found at every share. For English we detect neither a gain nor a loss. Since we
-report many uncorrected tests, the consistency of the sign across the four independently trained
-CPT models is stronger evidence than any single $p$-value.
+\textbf{Answer.} Yes for Urdu, provided CPT is mostly Urdu: with 70--100\% Urdu, CPT before SFT
+gives a gain of about 0.4--0.5 judge points on Urdu answers; with 50\% Urdu the gain shrinks to
+$+0.23$ and is not significant. For English we detect neither a gain nor a loss at any share. Since
+we report many uncorrected tests, the positive sign across all five independently trained CPT models
+is stronger evidence than any single $p$-value.
 
 \section{Qualitative and failure-case analysis}
 We read all 60 responses of the released model with the judge's rationales and those of SFT-only.
@@ -526,16 +535,18 @@ chosen by a short probe (CPT) or not tuned (SFT), and we did not compare against
 
 \textbf{Conclusion.} With full fine-tuning, CPT on 102.4M tokens with 30\% English replay cuts Urdu
 perplexity 3.4-fold at a 2.7\% cost in English perplexity, and CPT before SFT improves the judged
-quality of Urdu answers by about 0.4 points on a 5-point scale, consistently across Urdu shares.
-Increasing the Urdu share beyond 70\% buys little Urdu perplexity, harms English perplexity, and
-makes no measurable difference after instruction tuning; dropping replay entirely causes forgetting
+quality of Urdu answers by about 0.4 points on a 5-point scale when CPT is 70\% Urdu or more. At 50\%
+Urdu, English perplexity is fully preserved but the gain over SFT alone is no longer significant.
+Beyond 70\%, a higher Urdu share buys little Urdu perplexity, harms English perplexity, and makes no
+measurable difference after instruction tuning; dropping replay entirely causes forgetting
 that SFT largely, but not completely, repairs. The released 0.5B model answers in the right language
 every time and is clearly better than Qwen2.5-0.5B-Instruct in Urdu, but most of its Urdu answers
 are still factually wrong or mistranslated. Models: \tg{bilalrana351/qwen2.5-0.5b-urdu-english}
 (final), \tg{bilalrana351/qwen2.5-0.5b-urdu-cpt} (CPT checkpoint) and
-\tg{bilalrana351/qwen2.5-0.5b-urdu-english-ablations} (all other runs) on the Hugging Face Hub.
+\tg{bilalrana351/qwen2.5-0.5b-urdu-english-ablations} (all other runs) on the Hugging Face Hub. A Gradio chat demo is in the repository as
+\tg{demo/app.py} and as a Colab notebook, \tg{demo/colab_demo.ipynb}.
 
-{\footnotesize
+{\footnotesize\raggedright
 \setlength{\itemsep}{0pt}
 \begin{thebibliography}{99}
 \setlength{\itemsep}{0pt}
@@ -546,11 +557,11 @@ are still factually wrong or mistranslated. Models: \tg{bilalrana351/qwen2.5-0.5
 \bibitem{judge} L.~Zheng et al. Judging LLM-as-a-judge with MT-Bench and Chatbot Arena. NeurIPS Datasets and Benchmarks, 2023.
 \bibitem{aya} S.~Singh et al. Aya dataset: an open-access collection for multilingual instruction tuning. ACL, 2024.
 \bibitem{indicalign} M.~S.~U.~R.~Khan et al. IndicLLMSuite: a blueprint for creating pre-training and fine-tuning datasets for Indian languages. ACL, 2024.
-\bibitem{uqa} S.~Arif et al. UQA: corpus for Urdu question answering. LREC-COLING, 2024.
+\bibitem{uqa} UQA: corpus for Urdu question answering. Hugging Face dataset \tg{uqa/UQA}, 2024.
 \bibitem{xlsum} T.~Hasan et al. XL-Sum: large-scale multilingual abstractive summarization for 44 languages. Findings of ACL, 2021.
 \bibitem{dolly} M.~Conover et al. Free Dolly: introducing the world's first truly open instruction-tuned LLM. Databricks, 2023.
-\bibitem{norobots} N.~Rajani et al. No Robots. Hugging Face dataset, 2023.
-\bibitem{alpaca} R.~Taori et al. Stanford Alpaca: an instruction-following LLaMA model. 2023.
+\bibitem{norobots} No Robots. Hugging Face dataset \tg{HuggingFaceH4/no_robots}, 2023.
+\bibitem{alpaca} R.~Taori et al. Stanford Alpaca: an instruction-following LLaMA model. 2023. Cleaned version used: \tg{yahma/alpaca-cleaned}.
 \bibitem{squad} P.~Rajpurkar et al. SQuAD: 100,000+ questions for machine comprehension of text. EMNLP, 2016.
 \end{thebibliography}}
 

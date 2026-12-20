@@ -150,10 +150,10 @@ def fig_curves():
         L = log(f"sft_cpt_u{s}")
         a.plot([r["step"] for r in L if "eval_loss" in r], [r["eval_loss"] for r in L if "eval_loss" in r],
                color=color(s), lw=1.0, label=f"CPT {s}%")
-    a.set_ylim(1.2, 2.0)
+    a.set_ylim(1.2, 2.3)
     a.set_title("(d) SFT: val. loss")
     a.set_xlabel("SFT optimizer step")
-    a.legend(frameon=False, loc="upper right", handlelength=1.6)
+    a.legend(frameon=False, loc="upper right", handlelength=1.4, fontsize=6.2, labelspacing=0.25)
     fig.tight_layout(w_pad=0.8)
     fig.savefig(FIG / "fig_cpt_curves.pdf")
     plt.close(fig)

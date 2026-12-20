@@ -55,7 +55,11 @@ when the system-prompt box is empty. Our model's template does not.
 
 ## Deploy as a Hugging Face Space
 
-The app runs on a free CPU Space without changes. The Space repo needs `app.py`,
+This project's demo is not hosted as a Space: when we tried (December 2026), Hugging Face
+required a paid PRO subscription to host Gradio Spaces, including on free CPU hardware. The app
+is delivered as `demo/app.py` (run locally, `--share` gives a temporary public link) and as the
+Colab notebook `demo/colab_demo.ipynb`. The steps below are for an account that can host Gradio
+Spaces; they were prepared but not run end to end. The Space repo needs `app.py`,
 `requirements.txt`, the `urdullm/` package and a `README.md` with the Space settings
 (`demo/SPACE_README.md`). `app.py` finds `urdullm/` whether it sits next to `app.py` (Space) or
 one level up (this repo).
@@ -79,5 +83,6 @@ needs an `HF_TOKEN` secret that can read it.
 
 The app was tested with Gradio 6.34.0, transformers 5.27.1 and torch 2.14.1 on Python 3.12,
 with `Qwen/Qwen2.5-0.5B-Instruct` standing in for our model, through `gradio_client` on GPU and
-CPU only. The page itself (right-to-left layout and the Urdu font) has not yet been checked by eye
+CPU only. The published model itself was checked separately by loading it from the Hub and
+generating with its chat template. The page itself (right-to-left layout and the Urdu font) has not yet been checked by eye
 in a browser.

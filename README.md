@@ -8,9 +8,9 @@ from FineWeb, then supervised fine-tuning (SFT) on a bilingual ChatML instructio
 validation perplexity moves only from 21.08 to 21.65. After SFT, the final model (`sft_cpt_u70`)
 gets a mean LLM-judge score of 2.68 out of 5 on 60 bilingual prompts, against 2.32 for direct SFT
 of the base model (paired difference +0.37, p = 0.013), 1.65 for `Qwen2.5-0.5B-Instruct` and 1.35
-for the base model, and it answers every prompt in the expected language. The differences between
-Urdu shares of 70, 80, 90 and 100% are not statistically significant on the judge; only perplexity
-separates them clearly.
+for the base model, and it answers every prompt in the expected language. We ran CPT at Urdu shares
+of 50, 70, 80, 90 and 100%. Perplexity separates them clearly; the judge scores do not, and none of
+the other shares differs significantly from the 80% reference share.
 
 ## Links
 
@@ -19,8 +19,8 @@ separates them clearly.
 | Final model (`sft_cpt_u70`) | https://huggingface.co/bilalrana351/qwen2.5-0.5b-urdu-english |
 | Its CPT checkpoint (`cpt_u70`) | https://huggingface.co/bilalrana351/qwen2.5-0.5b-urdu-cpt |
 | All other checkpoints (one subfolder per tag) | https://huggingface.co/bilalrana351/qwen2.5-0.5b-urdu-english-ablations |
-| Live demo (Gradio Space) | https://huggingface.co/spaces/bilalrana351/urdu-english-qwen-demo |
-| Technical report | [`report/report.pdf`](report/report.pdf) |
+| Live demo | [`demo/app.py`](demo/app.py) (Gradio, run locally) and [`demo/colab_demo.ipynb`](demo/colab_demo.ipynb), see [Demo](#6-demo) |
+| Technical report | [`report/report.pdf`](report/report.pdf) (source `report/report.tex`) |
 | All result tables | [`results/summary.md`](results/summary.md) (machine-readable: [`results/summary.json`](results/summary.json)) |
 
 ```python
@@ -53,6 +53,7 @@ bootstrap confidence intervals over prompts.
 | `base` | 15.32 | 21.08 | 1.35 [1.17, 1.57] | 1.00 [1.00, 1.00] | 1.70 [1.37, 2.07] | 63% (38/60) |
 | `instruct` | 16.34 | 22.45 | 1.65 [1.38, 1.93] | 1.03 [1.00, 1.10] | 2.27 [1.83, 2.73] | 85% (51/60) |
 | `sft_base` | 8.79 | 26.86 | 2.32 [1.97, 2.68] | 1.57 [1.23, 1.97] | 3.07 [2.60, 3.53] | 100% (60/60) |
+| `sft_cpt_u50` | 5.71 | 25.73 | 2.37 [2.02, 2.73] | 1.80 [1.37, 2.30] | 2.93 [2.47, 3.43] | 100% (60/60) |
 | **`sft_cpt_u70`** (final) | 5.40 | 26.32 | **2.68** [2.30, 3.07] | 1.97 [1.50, 2.47] | 3.40 [2.90, 3.87] | 100% (60/60) |
 | `sft_cpt_u80` | 5.27 | 26.75 | 2.52 [2.15, 2.90] | 2.00 [1.50, 2.53] | 3.03 [2.57, 3.53] | 100% (60/60) |
 | `sft_cpt_u90` | 5.16 | 27.58 | 2.65 [2.30, 3.00] | 2.10 [1.63, 2.60] | 3.20 [2.77, 3.63] | 100% (60/60) |
@@ -63,37 +64,41 @@ Perplexity of the CPT checkpoints themselves (before SFT):
 | CPT run | Urdu share | Urdu val ppl | Urdu test ppl | English val ppl |
 |---|---|---|---|---|
 | `base` (no CPT) | – | 15.32 | 15.91 | 21.08 |
+| `cpt_u50` | 50% | 4.65 | 4.62 | 21.06 |
 | `cpt_u70` | 70% | 4.46 | 4.42 | 21.65 |
 | `cpt_u80` | 80% | 4.38 | 4.33 | 22.12 |
 | `cpt_u90` | 90% | 4.32 | 4.27 | 22.93 |
 | `cpt_u100` | 100% | 4.24 | 4.18 | 48.26 |
 
 **Q1. Does a higher Urdu share in CPT improve Urdu at the expense of English?** In perplexity, yes:
-with the token budget fixed, Urdu validation perplexity falls steadily from 4.46 (70%) to 4.24
-(100%) while English validation perplexity rises from 21.65 to 22.93 at 90% and jumps to 48.26 when
-the English replay is removed entirely. After SFT, the judge does not show this trade-off: no share
-differs significantly from the 80% share on Urdu or English responses (all p > 0.05; the largest
-difference is +0.37 for 70% on English responses, p = 0.081).
+with the token budget fixed, Urdu validation perplexity falls steadily from 4.65 (50%) to 4.24
+(100%). English validation perplexity stays at the base model's level at 50% (21.06 against 21.08),
+rises slowly to 22.93 at 90% and jumps to 48.26 when the English replay is removed entirely. After
+SFT, the judge does not show this trade-off: no share differs significantly from the 80% share on
+Urdu or English responses (all p > 0.05; the largest differences are +0.37 for 70% on English
+responses, p = 0.081, and −0.20 for 50% on Urdu responses, p = 0.366).
 
-**Q2. Does CPT followed by SFT beat direct SFT of the base model?** Yes on Urdu, not measurably on
-English. All four CPT→SFT models score higher than `sft_base` on Urdu responses (+0.40 to +0.53),
-significantly for 70%, 90% and 100% (p = 0.039, 0.008, 0.015) but not for 80% (p = 0.072). Over all
-60 prompts the gain is significant for 70% (+0.37, p = 0.013) and 90% (+0.33, p = 0.028). On English
-responses no CPT→SFT model differs significantly from `sft_base`. CPT also leaves the SFT model with
-a much lower Urdu perplexity (5.04 to 5.40 against 8.79).
+**Q2. Does CPT followed by SFT beat direct SFT of the base model?** Yes on Urdu for most shares, not
+measurably on English. All five CPT→SFT models score higher than `sft_base` on Urdu responses
+(+0.23 to +0.53), significantly for 70%, 90% and 100% (p = 0.039, 0.008, 0.015) but not for 50%
+(p = 0.219) or 80% (p = 0.072). Over all 60 prompts the gain is significant for 70% (+0.37,
+p = 0.013) and 90% (+0.33, p = 0.028); at 50% it is +0.05 (p = 0.776). On English responses no
+CPT→SFT model differs significantly from `sft_base`. CPT also leaves the SFT model with a much lower
+Urdu perplexity (5.04 to 5.71 against 8.79).
 
 Every fine-tuned model scores significantly higher than `Qwen2.5-0.5B-Instruct` overall (p < 0.001),
 mostly on QA and translation; on summarization none of them differs significantly from Instruct.
 
 ![Q1: Urdu and English perplexity after CPT as a function of the Urdu share](results/figures/b_q1_ppl_vs_urdu_share.png)
 
-![Judge overall score by response language for every model](results/figures/c_judge_by_language.png)
+![Q1: judge overall score of the CPT→SFT models by Urdu share and response language](results/figures/f_q1_judge_vs_urdu_share.png)
 
-![CPT training, Urdu validation and English validation loss for every Urdu share](results/figures/a_cpt_loss_curves.png)
+![Q2: direct SFT vs CPT→SFT (70% Urdu), every judge criterion, by response language](results/figures/e_q2_sft_vs_cpt_sft.png)
 
 [`results/summary.md`](results/summary.md) has the full tables: every judge criterion, scores by
 task and by prompt category, all paired comparisons with p-values and win/tie/loss counts,
-language consistency, translation chrF and the training-run summary. The other figures are in
+language consistency, translation chrF and the training-run summary. The other figures (CPT and
+SFT loss curves, judge scores by language and by task for every model) are in
 [`results/figures/`](results/figures/).
 
 ## Repository layout
@@ -117,14 +122,15 @@ scripts/
   run_lr_probe.sh             learning-rate probe (4 short CPT runs)
   run_experiments.sh          main driver: all CPT/SFT runs, perplexity, generation
 eval/prompts.jsonl            60 hand-written bilingual evaluation prompts (see eval/README.md)
-demo/app.py                   Gradio chat demo (see demo/README.md); SPACE_README.md for the Space
+demo/app.py                   Gradio chat demo (see demo/README.md)
+demo/colab_demo.ipynb         runs the demo on Google Colab with a public link
 results/                      small outputs, committed
   data_stats.json             corpus cleaning and CPT block statistics
   sft_stats.json              SFT dataset composition, filters, sources and licences
   runs/<run>/                 log.jsonl (loss curves) and run_config.json for every training run
   perplexity/ generations/ judge/   per-model evaluation outputs
   summary.md summary.json figures/  aggregated results
-report/report.pdf             technical report
+report/report.pdf             technical report (source report.tex, rebuilt with report/build.sh)
 requirements.txt              pinned versions used for the experiments
 ```
 
@@ -192,7 +198,7 @@ Four CPT runs of 12,000 blocks (12.3 M tokens, 80% Urdu) at learning rates 2e-5,
 2e-4, about 350 s each, plus the perplexity of `base` and `instruct`. Only the logs are kept
 (`results/runs/lrprobe_lr*/`); the checkpoints are deleted.
 
-### 3. Main experiments (about 7 hours of training for four shares)
+### 3. Main experiments (6.9 hours of training for all five shares)
 
 ```bash
 LR=5e-5 T=100000 bash scripts/run_experiments.sh
@@ -201,9 +207,9 @@ LR=5e-5 T=100000 bash scripts/run_experiments.sh
 This is the exact command we ran. For each Urdu share it trains the CPT model, then the SFT model on
 top of it, and computes perplexity and generations for every model; the first share also trains
 `sft_base`. Anything whose output already exists is skipped, so the script can be restarted after
-an interruption. Each CPT run took 2,576–2,580 s (0.72 h, about 42,600 tokens/s) and each SFT run
-2,013–2,027 s (0.56 h). Perplexity takes about 45 s per model and generation 6–15 s per model, plus
-model loading.
+an interruption. Each of the five CPT runs took 2,576–2,580 s (0.72 h, about 42,600 tokens/s) and
+each of the six SFT runs 2,013–2,027 s (0.56 h), 6.9 h of training in total. Perplexity takes about
+45 s per model and generation 6–15 s per model, plus model loading.
 
 | variable | default | meaning |
 |---|---|---|
@@ -211,11 +217,11 @@ model loading.
 | `T` | `100000` | CPT budget in blocks of 1024 tokens, the same for every share (102.4 M tokens) |
 | `SHARES` | `"80 70 90 100 50"` | Urdu shares in percent, run in this order |
 | `CKPT` | `/workspace/checkpoints` | where checkpoints go (`$CKPT/<tag>/final`) |
-| `SFT_MICRO` | `8` | SFT micro-batch; if that run fails, the script retries with 4 |
+| `SFT_MICRO` | `4` | SFT micro-batch size (sequences per forward pass; the effective batch stays 32) |
 
-With the default `SFT_MICRO=8`, every SFT run ran out of memory on the 32 GB card and was retried
-with micro-batch 4, which is what all reported SFT runs used. Set `SFT_MICRO=4` to skip the failing
-attempt. To run fewer shares, for example only the final configuration:
+All reported SFT runs used micro-batch 4; a first attempt with 8 ran out of memory on the 32 GB
+card. CPT always runs with `--micro-batch 4` in the driver. To run fewer shares, for example only
+the final configuration:
 `LR=5e-5 T=100000 SHARES="70" bash scripts/run_experiments.sh`.
 
 To run a single stage by hand (these are the settings the driver uses):
@@ -256,7 +262,7 @@ Instruct model is prompted with its own template, which adds its default system 
 Judging (no GPU; about 30 s and an estimated US$0.14–0.17 per model with the default concurrency):
 
 ```bash
-for t in base instruct sft_base sft_cpt_u70 sft_cpt_u80 sft_cpt_u90 sft_cpt_u100; do
+for t in base instruct sft_base sft_cpt_u50 sft_cpt_u70 sft_cpt_u80 sft_cpt_u90 sft_cpt_u100; do
   python scripts/eval_judge.py --tag $t
 done
 ```
@@ -274,25 +280,33 @@ python scripts/eval_aggregate.py
 This writes `results/summary.md`, `results/summary.json` and `results/figures/*.png` from whatever
 results exist and lists the missing ones.
 
-### 5. Publishing and demo
+### 5. Publishing
 
 ```bash
-python scripts/publish_to_hub.py --final-tag sft_cpt_u70 --dry-run --print-cards   # show the plan and the cards
-python scripts/publish_to_hub.py --final-tag sft_cpt_u70                           # upload
+python scripts/publish_to_hub.py --dry-run --print-cards   # show the plan and the cards
+python scripts/publish_to_hub.py                           # upload
 ```
 
-`--final-tag sft_cpt_u70` publishes that model as the final assistant and `cpt_u70` as the CPT
-checkpoint; every other checkpoint goes to the ablations repository. Model cards are generated from
-the files in `results/`. Uploads are incremental: unchanged files are skipped, so the command can be
-run again after new results arrive. Note that the script's default `--final-tag` is `sft_cpt_u80`,
-so the flag is required.
+By default (`--final-tag sft_cpt_u70`) this publishes `sft_cpt_u70` as the final assistant and
+`cpt_u70` as the CPT checkpoint; every other checkpoint goes to the ablations repository. Model
+cards are generated from the files in `results/`. Uploads are incremental: unchanged files are
+skipped, so the command can be run again after new results arrive.
+
+### 6. Demo
+
+The demo is a Gradio chat app with streamed replies, example prompts and right-to-left rendering
+for Urdu. It is not hosted permanently; run it in one of two ways:
 
 ```bash
 python demo/app.py                                                     # final model from the Hub, http://127.0.0.1:7860
+python demo/app.py --share                                             # also prints a temporary public gradio.live link
 python demo/app.py --model /workspace/checkpoints/sft_cpt_u70/final    # a local checkpoint
 ```
 
-`demo/README.md` describes the options and how the Hugging Face Space is deployed.
+or open [`demo/colab_demo.ipynb`](demo/colab_demo.ipynb) in Google Colab and run its cells: it
+gets the repository, installs the dependencies and starts `demo/app.py --share`, which prints a
+public link that works while the cell runs. The model (1 GB) is downloaded from the Hub; the app
+uses a GPU runtime if there is one and otherwise runs on CPU. `demo/README.md` lists all options.
 
 ### What is and is not bit-identical on a re-run
 
@@ -364,10 +378,14 @@ are released under CC BY-NC-SA 4.0, for research and teaching only. The evaluati
 - **ChatML without a system prompt.** `<|im_start|>` and `<|im_end|>` are already single tokens in
   the Qwen2.5 vocabulary, so no embeddings are added; the template is saved with every SFT
   checkpoint. With no default system prompt, the response language is decided by the user's message.
-- **Final model `sft_cpt_u70`.** It has the highest mean judge score (2.68), its 30% English replay
-  is inside the 20–30% range set by the project brief, and its CPT checkpoint has the lowest English
-  perplexity of the four shares (21.65). Its lead over `sft_cpt_u90` (2.65) and `sft_cpt_u80` (2.52)
-  is not statistically significant, so the choice between 70% and 90% is close.
+- **Final model `sft_cpt_u70`.** It has the highest mean judge score of the five shares (2.68) and
+  is one of the two (with 90%) that beat direct SFT significantly over all prompts. Its 30% English
+  replay is inside the 20–30% range set by the project brief, and its CPT checkpoint keeps English
+  perplexity close to the base model (21.65 against 21.08). The 50% share keeps English perplexity
+  best (21.06) but has the weakest Urdu perplexity (4.65) and no significant gain over direct SFT
+  (+0.05, p = 0.776); 90% and 100% lie outside the brief's replay range and raise English
+  perplexity, sharply at 100%. The lead of `sft_cpt_u70` over `sft_cpt_u90` (2.65) and
+  `sft_cpt_u80` (2.52) is not statistically significant, so the choice between 70% and 90% is close.
 
 ## Limitations and known issues
 
@@ -376,10 +394,10 @@ are released under CC BY-NC-SA 4.0, for research and teaching only. The evaluati
   `results/summary.md`.
 - **One judge, no human evaluation.** All quality scores come from one Claude model; its scores are
   not validated against human ratings, and they vary between runs.
-- **One seed per configuration.** Differences between Urdu shares are within the variation we would
-  expect from a different seed, which we did not measure.
+- **One seed per configuration.** We did not measure seed-to-seed variation, so small differences
+  between Urdu shares cannot be separated from it.
 - **Urdu answers are still weak.** The fine-tuned models average 1.57–2.10 out of 5 on Urdu
-  responses (against 2.97–3.40 on English), and 1.4–1.9 on Urdu summarization.
+  responses (against 2.93–3.40 on English), and 1.3–1.9 on Urdu summarization.
 - **Machine-translated SFT data.** Much of the Urdu SFT data is machine-translated (IndicTrans2 in
   indic-align, the translated SQuAD in UQA) or generated by GPT-4o (urdu-instruct). Filters removed
   106 examples with MT artefacts, 258 with untranslated English runs and 877 with language
@@ -387,14 +405,14 @@ are released under CC BY-NC-SA 4.0, for research and teaching only. The evaluati
 - **Length bias in Urdu summarization data.** Examples must fit in 1,024 tokens; 9,079 Urdu XL-Sum
   candidates were dropped as too long, so the model mostly saw shorter articles.
 - **SFT raises English web-text perplexity.** English validation perplexity goes from 21.08 (base)
-  to 26.3–30.3 after SFT, for every model including `sft_base`. This measures FineWeb-style text,
+  to 25.7–30.3 after SFT, for every model including `sft_base`. This measures FineWeb-style text,
   not chat quality, but it is a form of drift.
 - **Language check is a script proxy.** The automatic check counts script, so Arabic or Persian text
   would pass as Urdu; the judge's `correct_language` field covers this.
 - **Baseline prompting.** The raw base model is prompted in ChatML, a format it was never trained
   on, and 34 of its 60 responses hit the 320-token limit; its low scores partly reflect that.
-- **`run_experiments.sh` default.** `SFT_MICRO=8` always fails with out-of-memory on a 32 GB card
-  and falls back to micro-batch 4 (see Reproduction).
+- **No permanently hosted demo.** Hugging Face Spaces for Gradio now need a paid subscription, so
+  the demo runs locally or on Colab, and its public link lasts only while it runs.
 
 ## Acknowledgements
 
