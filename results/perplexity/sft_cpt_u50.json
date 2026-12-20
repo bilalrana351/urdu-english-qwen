@@ -1,0 +1,23 @@
+{
+  "model": "/workspace/checkpoints/sft_cpt_u50/final",
+  "tag": "sft_cpt_u50",
+  "dtype": "bf16",
+  "urdu_val": {
+    "loss": 1.741974709438589,
+    "ppl": 5.708605136150007,
+    "tokens": 1997919,
+    "blocks": 1953
+  },
+  "urdu_test": {
+    "loss": 1.7432428330288505,
+    "ppl": 5.715848945042365,
+    "tokens": 1997919,
+    "blocks": 1953
+  },
+  "english_val": {
+    "loss": 3.247770936122745,
+    "ppl": 25.73291562708403,
+    "tokens": 998448,
+    "blocks": 976
+  }
+}
