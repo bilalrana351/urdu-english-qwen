@@ -47,6 +47,17 @@ CUDA_VISIBLE_DEVICES="" python demo/app.py                            # force CP
 python demo/app.py --host 0.0.0.0 --port 7860                         # reachable from other machines
 ```
 
+**Follow-up (phase 2) model.** The enhanced model, which translates better (+2 to +3 chrF++ on
+FLORES with greedy decoding, see `results/enhancements.md`) but is not better on facts or on the
+60-prompt judge, runs the same way:
+
+```bash
+MODEL_ID=bilalrana351/qwen2.5-0.5b-urdu-english-enhanced python demo/app.py
+```
+
+The demo samples (temperature 0.2) and has no beam-search option, so it does not reproduce the
+beam-search benchmark scores; set the temperature to 0 for greedy decoding.
+
 On a remote GPU machine, forward the port with `ssh -L 7860:127.0.0.1:7860 <host>` and open
 http://127.0.0.1:7860 locally.
 

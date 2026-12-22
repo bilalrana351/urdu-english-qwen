@@ -403,7 +403,8 @@ when CPT is at least 70\% Urdu; at 50\% Urdu English is fully preserved but the 
 Beyond 70\%, a higher share buys little Urdu and costs English perplexity; dropping replay causes
 forgetting that SFT largely, but not completely, repairs. The released model always answers in the right language and beats
 Qwen2.5-0.5B-Instruct in Urdu, but most of its Urdu answers still contain errors. A Gradio demo is in
-the repository (\tg{demo/app.py}; Colab: \tg{demo/colab_demo.ipynb}).
+the repository (\tg{demo/app.py}; Colab: \tg{demo/colab_demo.ipynb}). Appendix~A, after the
+references, reports follow-up experiments made after the release; they do not change the released model.
 
 {\footnotesize
 \begin{thebibliography}{10}
@@ -419,6 +420,54 @@ the repository (\tg{demo/app.py}; Colab: \tg{demo/colab_demo.ipynb}).
 \bibitem{squad} P.~Rajpurkar et al. SQuAD: 100,000+ questions for machine comprehension of text. EMNLP, 2016.
 \bibitem{judge} L.~Zheng et al. Judging LLM-as-a-judge with MT-Bench and Chatbot Arena. NeurIPS, 2023.
 \end{thebibliography}}
+
+% ---------------------------------------------------------------- appendix (follow-up, phase 2)
+\clearpage
+\section*{Appendix A: Follow-up experiments}
+After the release we ran further experiments; the released model and the results above are unchanged
+(details: \tg{results/enhancements.md}). An audit found no pipeline bug: on all
+55,145 SFT rows the inference prompt equals the training prompt token for token, the loss covers
+exactly the assistant tokens and no row exceeds 1,024 tokens. We added public benchmarks that never
+enter training: FLORES-200 devtest (500 sentences,
+chrF++), XL-Sum Urdu test (300), UQA validation (500) and Belebele Urdu and English (900 each, chance
+25\%). Settings were chosen on these items and confirmed on disjoint held-out items (Belebele has none).
+
+\textbf{Variants.} Merges without training: interpolation toward Qwen2.5-0.5B-Instruct (WiSE) and its
+``chat vector'' (Instruct minus base) added with weight $\alpha$. Translation SFT: the released
+recipe with 10,000 general SFT rows replaced by LaBSE-filtered English--Urdu pairs (68\% human
+translations). A decoding grid. ``Enhanced'': translation
+SFT plus $0.5\times$ the chat vector, embeddings kept (\tg{bilalrana351/qwen2.5-0.5b-urdu-english-enhanced}).
+
+\begin{table}[h]
+\begin{center}\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{\textbf{FLORES chrF++}} & \textbf{XL-Sum} & \multicolumn{2}{c}{\textbf{UQA}} & \multicolumn{2}{c}{\textbf{Belebele acc.}}\\
+\cmidrule(lr){2-3}\cmidrule(lr){5-6}\cmidrule(l){7-8}
+\textbf{Model, decoding} & \textbf{en$\to$ur} & \textbf{ur$\to$en} & \textbf{ROUGE-L} & \textbf{F1} & \textbf{EM} & \textbf{Urdu} & \textbf{English}\\
+\midrule
+\input{generated/tab_phase2.tex}
+\bottomrule
+\end{tabular*}
+\end{center}
+\tabletitle{6}{Follow-up results on the main benchmark items (top) and on held-out items (bottom);
+greedy decoding unless beam search (4 beams) is named. $^{*}$\,$p<0.05$ against the released model
+with greedy decoding on the same items (paired bootstrap). $^{\dagger}$\,Released model.}
+\end{table}
+
+\textbf{Findings.} Translation SFT adds $+2.8$ / $+2.4$ chrF++ but costs 5.1 points of English
+Belebele. Adding half the chat vector brings English Belebele back to 1.0 point below the released
+model ($[-3.7, +1.8]$, $p=0.49$) and keeps the translation gain on held-out items ($+2.8$ / $+1.8$);
+summarisation and QA do not change measurably. Beam search adds 2--4 chrF++ and about 2 ROUGE-L but
+lowers UQA exact match. The chat vector without our SFT gives no usable assistant; WiSE toward
+Instruct trades Urdu generation for English Belebele; repetition penalty 1.2 and $n$-gram blocking
+hurt. On the 60 judged prompts the enhanced model scores 2.68, like the released model
+($\Delta=0.00$ $[-0.32, +0.32]$), and it is not better on facts (it names Lahore as Pakistan's
+capital). On the benchmarks every CPT$\to$SFT model beats SFT only on FLORES, XL-Sum and (except at
+80\%) Urdu Belebele, so Q2 holds; 100\% Urdu matches or beats 70\% on every benchmark, English
+Belebele included (44.0 vs.\ 43.3). \textbf{Limits:} settings chosen on the main items, one seed,
+no perplexity for the new models, no teacher-written data or DPO.
 \label{last}
 
 \end{document}

@@ -22,6 +22,8 @@ the other shares differs significantly from the 80% reference share.
 | Live demo | [`demo/app.py`](demo/app.py) (Gradio, run locally) and [`demo/colab_demo.ipynb`](demo/colab_demo.ipynb), see [Demo](#6-demo) |
 | Technical report | [`report/report.pdf`](report/report.pdf) (source `report/report.tex`) |
 | All result tables | [`results/summary.md`](results/summary.md) (machine-readable: [`results/summary.json`](results/summary.json)) |
+| Follow-up (phase 2) model, better at translation | https://huggingface.co/bilalrana351/qwen2.5-0.5b-urdu-english-enhanced, see [Follow-up experiments](#follow-up-experiments-phase-2) |
+| Follow-up write-up | [`results/enhancements.md`](results/enhancements.md) |
 
 ```python
 from transformers import AutoModelForCausalLM, AutoTokenizer
@@ -102,6 +104,64 @@ language consistency, translation chrF and the training-run summary. The other f
 SFT loss curves, judge scores by language and by task for every model) are in
 [`results/figures/`](results/figures/).
 
+## Follow-up experiments (phase 2)
+
+After the release we ran a second, cheaper round of experiments (one more GPU rental, about
+3 hours on an RTX 5090). The released model and every number above are unchanged; the full
+write-up, with all tables, confidence intervals and commands, is in
+[`results/enhancements.md`](results/enhancements.md).
+
+- **Audit.** The inference prompt matches the training prompt token for token on all 55,145
+  SFT rows, the loss covers exactly the assistant tokens and no row exceeds 1,024 tokens: no bug.
+- **Reference benchmarks** (`scripts/eval_benchmarks.py`): FLORES-200 devtest en→ur and ur→en
+  (500 sentences, chrF++), XL-Sum Urdu test (300, ROUGE-L), UQA validation (500, F1 / exact
+  match) and Belebele Urdu and English (900 each, accuracy), none of them in the training data,
+  plus held-out items for confirming any setting chosen on the main subset.
+- **Weight merges without training** (`scripts/merge_weights.py`): interpolation toward
+  Qwen2.5-0.5B-Instruct, the Instruct "chat vector" (Instruct − base) added to our models, and
+  model soups.
+- **Translation-augmented SFT** (`scripts/data/05_build_sft_translation_variant.py`): the same
+  CPT checkpoint and SFT recipe, with 10,000 general rows replaced by filtered English–Urdu
+  parallel pairs (68% human translations).
+- **Decoding settings** for the released model: repetition penalty, n-gram blocking, beam search
+  and MBR.
+
+Main results (paired bootstrap against the released model with greedy decoding; * p < 0.05):
+
+| model, decoding | FLORES en→ur | FLORES ur→en | XL-Sum ROUGE-L | UQA F1 | Belebele en | judge (60 prompts) |
+|---|---|---|---|---|---|---|
+| released `sft_cpt_u70`, greedy | 27.3 | 35.9 | 25.0 | 45.6 | 43.3 | 2.68 |
+| translation SFT `sft_tr_cpt_u70`, greedy | 30.1* | 38.3* | 25.9 | 47.4 | 38.2* | 2.77 |
+| **enhanced** `tr_cv_noemb_a0.5`, greedy | 30.0* | 38.1* | 25.5 | 47.5 | 42.3 | 2.68 |
+| enhanced, held-out items, greedy | 30.5* (27.7) | 39.2* (37.5) | 23.9 (24.5) | 45.5 (46.0) | – | – |
+| enhanced, held-out items, beam 4 | 34.7* (27.7) | 41.5* (37.5) | 26.0* (24.5) | 45.3 (46.0) | – | – |
+
+Held-out rows: the released model's greedy score on the same items in brackets. The parallel pairs
+add 2–3 chrF++ in both directions but cost 5 points of English Belebele; adding half the chat
+vector with the embeddings left unchanged (`tr_cv_noemb_a0.5`) brings English Belebele back to
+1.0 point below the released model (not significant) and keeps the translation gain. With beam
+search (4 beams) it is +7.0 / +4.1 chrF++ above the released model on held-out items. The 60-prompt
+judge shows no difference (2.68 for both), and factual knowledge is not better: the enhanced
+model names Lahore as the capital of Pakistan, where the released model says Islamabad.
+
+What did not help: the chat vector added to the CPT model without SFT (ur→en chrF++ 0.3–2.1),
+interpolating toward Instruct (English Belebele up, Urdu generation down), repetition penalty 1.2
+and no-repeat-3-gram (both worse everywhere). On the benchmarks, CPT→SFT still beats SFT only on
+translation, summarisation and Urdu Belebele (Q2), and the 100% Urdu share does as well as or
+better than 70% on every benchmark, including English Belebele (Q1). Not done: perplexity of the
+new models, teacher-written Urdu data and DPO; the translation run has a single seed.
+
+The enhanced model is published separately (CC BY-NC-SA 4.0 like the others; part of the added
+parallel data is non-commercial or has no stated licence). Its `sft_tr_cpt_u70/` folder holds the
+translation SFT model before merging. To chat with it:
+
+```bash
+MODEL_ID=bilalrana351/qwen2.5-0.5b-urdu-english-enhanced python demo/app.py
+```
+
+For translation and summarisation, generate with `num_beams=4`; for short factual answers greedy
+decoding is better (beam search lowers UQA exact match).
+
 ## Repository layout
 
 ```
@@ -113,21 +173,35 @@ scripts/
   data/02_clean_corpus.py     residual cleaning, normalisation, deduplication (val/test vs train)
   data/03_build_cpt_blocks.py tokenise Urdu + FineWeb English into 1024-token blocks (.npy)
   data/04_build_sft_dataset.py build the bilingual ChatML SFT set from nine Hub datasets
+  data/05_build_sft_translation_variant.py  phase 2: SFT set with 10,000 rows replaced by parallel pairs
   train_cpt.py                CPT (full fine-tuning; LoRA available with --lora)
   train_sft.py                SFT with loss on assistant tokens only
   eval_perplexity.py          perplexity on the held-out block files
   eval_generate.py            responses to the 60 evaluation prompts
   eval_judge.py               LLM-as-a-judge scoring with Claude
   eval_aggregate.py           tables, paired statistics, figures -> results/summary.*
+  eval_benchmarks.py          phase 2: FLORES, XL-Sum, UQA and Belebele benchmarks (--holdout for held-out items)
+  benchmarks_compare.py       benchmark tables and paired bootstraps between runs
+  merge_weights.py            chat vector, interpolation and model soups of checkpoints
+  audit_sft_pipeline.py       checks prompt format, loss mask and lengths of the SFT data
+  make_enhancement_tables.py  phase-2 tables and figure -> results/enhancements_tables.*
   publish_to_hub.py           upload checkpoints with generated model cards
   run_lr_probe.sh             learning-rate probe (4 short CPT runs)
   run_experiments.sh          main driver: all CPT/SFT runs, perplexity, generation
+  run_enhancements.sh         phase-2 driver: merges, translation SFT, decoding grid
+  run_enhancements_confirm.sh  phase-2 second step: combined models, held-out confirmation runs
 eval/prompts.jsonl            60 hand-written bilingual evaluation prompts (see eval/README.md)
 demo/app.py                   Gradio chat demo (see demo/README.md)
 demo/colab_demo.ipynb         runs the demo on Google Colab with a public link
 results/                      small outputs, committed
   data_stats.json             corpus cleaning and CPT block statistics
   sft_stats.json              SFT dataset composition, filters, sources and licences
+  sft_tr_stats.json           phase 2: translation-augmented SFT set, sources and filters
+  audit/                      SFT pipeline audit (sft_pipeline.json)
+  benchmarks/                 benchmark results per model and decoding, per-item outputs in items/
+  benchmarks_holdout/         the same on held-out items
+  merges/                     merge settings of the published merged models
+  enhancements.md             phase-2 write-up (tables in enhancements_tables.md / .json)
   runs/<run>/                 log.jsonl (loss curves) and run_config.json for every training run
   perplexity/ generations/ judge/   per-model evaluation outputs
   summary.md summary.json figures/  aggregated results
@@ -310,6 +384,14 @@ gets the repository, installs the dependencies and starts `demo/app.py --share`,
 public link that works while the cell runs. The model (1 GB) is downloaded from the Hub; the app
 uses a GPU runtime if there is one and otherwise runs on CPU. `demo/README.md` lists all options.
 
+### 7. Follow-up experiments (phase 2)
+
+`bash scripts/run_enhancements.sh` runs the merges, the translation-augmented SFT run and the
+decoding grid, and benchmarks each result; the dataset build it needs first, the combined model, the
+held-out runs (`--holdout`, with and without `--decode-name beam4_rp1.1 --num-beams 4`) and the
+judge runs are listed in [`results/enhancements.md`](results/enhancements.md#8-reproduction).
+`python scripts/make_enhancement_tables.py` rebuilds the phase-2 tables and figure (no GPU).
+
 ### What is and is not bit-identical on a re-run
 
 - Data building is deterministic: the Hub datasets and the FineWeb shard are pinned to revisions,
@@ -422,7 +504,9 @@ Base models: `Qwen/Qwen2.5-0.5B` and `Qwen/Qwen2.5-0.5B-Instruct` by the Qwen te
 Data: the Urdu Wikipedia, UFAL and Express sources of our Assignment-1 corpus; FineWeb
 (Hugging Face); urdu-instruct (Large Traversaal / Alif), Aya (Cohere Labs), IndicAlign
 (AI4Bharat), UQA, XL-Sum (BUET CSE NLP), Dolly 15k (Databricks), No Robots (Hugging Face H4),
-Alpaca-cleaned, and SQuAD. Libraries: Hugging Face transformers, datasets, accelerate, peft and
+Alpaca-cleaned, and SQuAD. Phase 2 also uses FLORES-200 and Belebele (Meta), SMOL (Google),
+Tatoeba, Global Voices, TED2020, OpenSubtitles and CCMatrix (via OPUS and sentence-transformers)
+and LaBSE. Libraries: Hugging Face transformers, datasets, accelerate, peft and
 huggingface_hub, PyTorch, Gradio, sacrebleu and the Anthropic SDK.
 
 Authors: Bilal Rana (454035), Haseeb Ul Haq (454512), Samama Usman (454520), Muhammad Moiz (464192). CS 417 Large Language Models,
