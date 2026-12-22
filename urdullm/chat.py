@@ -79,5 +79,6 @@ def render_with_assistant_spans(messages: list[dict]) -> tuple[str, list[tuple[i
         start = len(text) + len(header)
         text += render_turn(m["role"], m["content"])
         if m["role"] == "assistant":
+            # <|im_end|> is part of the span so the model also learns when to stop.
             spans.append((start, start + len(m["content"]) + len(IM_END)))
     return text, spans
