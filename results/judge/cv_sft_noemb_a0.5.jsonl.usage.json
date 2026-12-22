@@ -1,0 +1,18 @@
+[
+  {
+    "tag": "cv_sft_noemb_a0.5",
+    "judge_model": "claude-sonnet-5-5",
+    "this_run": {
+      "input_tokens": 24141,
+      "output_tokens": 7083,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 157080,
+      "requests": 60,
+      "judged_via_api": 60,
+      "failures": [],
+      "elapsed_s": 34.8,
+      "estimated_cost_usd": 0.13482,
+      "estimated_cost_per_response_usd": 0.00225
+    }
+  }
+]

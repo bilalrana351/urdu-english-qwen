@@ -1,0 +1,284 @@
+{
+  "tasks": {
+    "flores_en_ur": {
+      "n": 500,
+      "metrics": {
+        "chrf_pp": {
+          "value": 12.678262033392338,
+          "ci_low": 12.067522723004627,
+          "ci_high": 13.280768481407906
+        },
+        "script_ok": {
+          "value": 84.4,
+          "ci_low": 81.2,
+          "ci_high": 87.6
+        },
+        "mean_output_words": {
+          "value": 87.688
+        },
+        "n_hit_max_new_tokens": {
+          "value": 410
+        }
+      },
+      "dataset": {
+        "repo": "mteb/flores",
+        "revision": "69edd3336d102dd184dd531b57defac6c9c60c8f",
+        "split": "devtest",
+        "columns": {
+          "en": "eng_Latn",
+          "ur": "urd_Arab"
+        },
+        "n": 500
+      },
+      "items_file": "results/benchmarks/items/cv_cpt_a0.5__greedy_rp1.1__flores_en_ur.jsonl",
+      "limit": null,
+      "generation_config": {
+        "max_new_tokens": 256,
+        "do_sample": false,
+        "num_beams": 1,
+        "repetition_penalty": 1.1,
+        "num_return_sequences": 1,
+        "pad_token_id": 151643,
+        "eos_token_id": [
+          151645,
+          151643
+        ],
+        "transformers_version": "5.27.1"
+      },
+      "mbr_samples": null,
+      "elapsed_s": 11.8,
+      "example_formatted_prompt": "<|im_start|>user\nTranslate the following text into Urdu:\n\nDr. Ehud Ur, professor of medicine at Dalhousie University in Halifax, Nova Scotia and chair of the clinical and scientific division of the Canadian Diabetes Association cautioned that the research is still in its early days.<|im_end|>\n<|im_start|>assistant\n"
+    },
+    "flores_ur_en": {
+      "n": 500,
+      "metrics": {
+        "chrf_pp": {
+          "value": 0.2622317351085536,
+          "ci_low": 0.19625471576215886,
+          "ci_high": 0.33780472318740107
+        },
+        "script_ok": {
+          "value": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0
+        },
+        "mean_output_words": {
+          "value": 54.988
+        },
+        "n_hit_max_new_tokens": {
+          "value": 381
+        }
+      },
+      "dataset": {
+        "repo": "mteb/flores",
+        "revision": "69edd3336d102dd184dd531b57defac6c9c60c8f",
+        "split": "devtest",
+        "columns": {
+          "en": "eng_Latn",
+          "ur": "urd_Arab"
+        },
+        "n": 500
+      },
+      "items_file": "results/benchmarks/items/cv_cpt_a0.5__greedy_rp1.1__flores_ur_en.jsonl",
+      "limit": null,
+      "generation_config": {
+        "max_new_tokens": 192,
+        "do_sample": false,
+        "num_beams": 1,
+        "repetition_penalty": 1.1,
+        "num_return_sequences": 1,
+        "pad_token_id": 151643,
+        "eos_token_id": [
+          151645,
+          151643
+        ],
+        "transformers_version": "5.27.1"
+      },
+      "mbr_samples": null,
+      "elapsed_s": 9.8,
+      "example_formatted_prompt": "<|im_start|>user\nدرج ذیل متن کا انگریزی میں ترجمہ کریں:\n\nہالیفیکس، نووا اسکاٹیا کی ڈلہوزی یونیورسٹی میں طب کے پروفیسر اور کینیڈین ڈائبیٹک ایسوسی ایشن کے طبی و سائنسی ڈویژن کے صدر ڈاکٹر ایہود یوآر نے متنبہ کیا ہے کہ تحقیق ابھی تک اپنے ابتدائی مراحل میں ہے۔<|im_end|>\n<|im_start|>assistant\n"
+    },
+    "xlsum_ur": {
+      "n": 300,
+      "metrics": {
+        "rouge_l": {
+          "value": 9.264055863020287,
+          "ci_low": 8.423254084584107,
+          "ci_high": 10.121664147600015
+        },
+        "chrf": {
+          "value": 17.181494441674534,
+          "ci_low": 15.965222340566308,
+          "ci_high": 18.30298222167302
+        },
+        "script_ok": {
+          "value": 100.0,
+          "ci_low": 100.0,
+          "ci_high": 100.0
+        },
+        "mean_output_words": {
+          "value": 43.25
+        },
+        "n_hit_max_new_tokens": {
+          "value": 226
+        }
+      },
+      "dataset": {
+        "repo": "csebuetnlp/xlsum",
+        "revision": "30fece425f9a3866e04321773ca7a80056d55ca6",
+        "file": "data/urdu_XLSum_v2.0.tar.bz2",
+        "split": "test",
+        "n": 300
+      },
+      "items_file": "results/benchmarks/items/cv_cpt_a0.5__greedy_rp1.1__xlsum_ur.jsonl",
+      "limit": null,
+      "generation_config": {
+        "max_new_tokens": 160,
+        "do_sample": false,
+        "num_beams": 1,
+        "repetition_penalty": 1.1,
+        "num_return_sequences": 1,
+        "pad_token_id": 151643,
+        "eos_token_id": [
+          151645,
+          151643
+        ],
+        "transformers_version": "5.27.1"
+      },
+      "mbr_samples": null,
+      "elapsed_s": 28.2,
+      "example_formatted_prompt": "<|im_start|>user\nدرج ذیل خبر کا مختصر خلاصہ لکھیں۔\n\nابتدائی طور پر یہ بھیڑیں سعودی عرب لائی جا رہی تھیں تاہم بعد میں صحت سے متعلق تحفظات کے پیشِ نظر سعودی حکام نے انہیں قبول کرنے سے انکار کردیا۔ سعودی حکام کا کہنا ہے کہ ان بھیڑوں میں سے چھ فیصد منہ کی خارش کی بیماری میں مبتلا ہیں جبکہ آسٹریلوی حکام کا دعویٰ ہے کہ صرف چند بھیڑیں بیماری سے متاثر ہیں۔ جانوروں کی فلاح و بہبود کی تنظیموں نے دعویٰ کیا ہے کہ جہاز پر موجود تین ہزار سے زائد بھیڑیں خراب موسمی حالات کے باعث مر چکی ہیں۔ ان تنظیموں کا کہنا ہے کہ جہاز پر موجود بقیہ بھیڑوں کو ضائع کردینا چاہئے۔ آسٹریلوی ذرائع ابلاغ نے اس بحری جہاز کو ’موت کا جہاز‘ کا نام دیا ہے۔ اب یہ کوششیں کی جارہی ہیں کہ ان جانوروں کو بلا معاوضہ مشرقِ وسطیٰ یاافریقہ کے کسی ملک اتار دیا جائے۔ تاہم یہ اقدام بھی مشکل ثابت ہورہا ہے۔ متحدہ عرب امارات نے پہلے ہی بھیڑوں کی اس کھیپ کو قبول کرنے سے انکار کردیا ہے۔ آسٹریلوی حزبِ مخالف کے رہنما نے وزیرِ اعظم جان ہاورڈ پر زور دیا ہے کہ وہ اس معاملے میں مداخلت کریں اور بھیڑوں کو کسی ملک اتارنے کے لئے حکومتوں سے رابطے کریں۔ آسٹریلیا نے سعودی عرب کے لئے مویشیوں کی سپلائی معطل کردی ہے۔ اور یہ اس وقت تک معطل رہے گی جب تک ماہرینِ صحت یہ اشارہ نہیں دیتے کہ مویشیوں کو برآمد کیا جا سکتا ہے۔ آسٹریلیا مویشی درآمد کرنے والا دنیا کا سب سے بڑاملک ہے۔<|im_end|>\n<|im_start|>assistant\n"
+    },
+    "uqa": {
+      "n": 500,
+      "metrics": {
+        "f1": {
+          "value": 6.699027866927676,
+          "ci_low": 5.816250898346035,
+          "ci_high": 7.600594480297764
+        },
+        "em": {
+          "value": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0
+        },
+        "mean_output_words": {
+          "value": 21.588
+        },
+        "n_hit_max_new_tokens": {
+          "value": 500
+        }
+      },
+      "dataset": {
+        "repo": "uqa/UQA",
+        "revision": "92455d5936280a83aa750edb12753f4a95488b7c",
+        "split": "validation",
+        "n": 500
+      },
+      "items_file": "results/benchmarks/items/cv_cpt_a0.5__greedy_rp1.1__uqa.jsonl",
+      "limit": null,
+      "generation_config": {
+        "max_new_tokens": 64,
+        "do_sample": false,
+        "num_beams": 1,
+        "repetition_penalty": 1.1,
+        "num_return_sequences": 1,
+        "pad_token_id": 151643,
+        "eos_token_id": [
+          151645,
+          151643
+        ],
+        "transformers_version": "5.27.1"
+      },
+      "mbr_samples": null,
+      "elapsed_s": 13.5,
+      "example_formatted_prompt": "<|im_start|>user\nاقتباس:\nرولو کی آمد سے پہلے ، اس کی آبادی پکارڈی یا آئل ڈی فرانس سے مختلف نہیں تھی ، جسے فرینک سمجھا جاتا تھا۔ اس سے پہلے کے وائکنگ آباد کاروں نے 880 کی دہائی میں پہنچنا شروع کیا تھا ، لیکن کم سین وادی کے آس پاس مشرق میں کالونیوں (روموس اور پیس ڈی کاکس) اور مغرب میں کوٹینٹن جزیرہ نما میں تقسیم کیا گیا تھا ، اور روایتی پیجی کے ذریعہ الگ کیا گیا تھا ، جہاں آبادی تقریبا کوئی غیر ملکی آباد کاروں کے ساتھ تقریبا the ایک جیسی ہی رہی تھی۔ رولو کے دستوں میں جنہوں نے نارمنڈی اور بالآخر بحر اوقیانوس کے ساحل کے کچھ حصوں پر چھاپہ مارا اور آباد کیا ان میں ڈینز ، ناروے ، نورسی - گیلز ، اورکنی وائکنگ ، ممکنہ طور پر سویڈش ، اور انگلش ڈینز شامل تھے۔\n\nسوال: پہنچنے پر کس نے اصل وائکنگ آباد کاروں کو ایک مشترکہ شناخت دی؟\nاس اقتباس کی مدد سے مختصر جواب دیں۔<|im_end|>\n<|im_start|>assistant\n"
+    },
+    "belebele_ur": {
+      "n": 900,
+      "metrics": {
+        "accuracy": {
+          "value": 25.88888888888889,
+          "ci_low": 23.0,
+          "ci_high": 28.666666666666668
+        },
+        "label_is_top1": {
+          "value": 23.0,
+          "ci_low": 20.333333333333332,
+          "ci_high": 25.666666666666668
+        }
+      },
+      "dataset": {
+        "repo": "facebook/belebele",
+        "revision": "c8e56b6fb6e58e7000e648ffb8828375ac7c059b",
+        "split": "test",
+        "config": "urd_Arab"
+      },
+      "items_file": "results/benchmarks/items/cv_cpt_a0.5__greedy_rp1.1__belebele_ur.jsonl",
+      "limit": null,
+      "mcq_prefix": "answer",
+      "elapsed_s": 9.7,
+      "example_formatted_prompt": "<|im_start|>user\nاقتباس پڑھیں اور دیے گئے اختیارات میں سے ایک چن کر سوال کا جواب دیں۔\n\nاقتباس:\nفرانس میں، رائے دہندگی کا عمل روایتی طور پر کم تکنیکی تجربہ رہا ہے: رائے دہندگان ووٹنگ بوتھ میں خود کو الگ کرتے ہیں، پہلے سے چھپی ہوئی کاغذ کی شیٹ پر اپنی پسند کے امیدوار کو نشان زد کرکے اسے ایک لفافے میں ڈال دیتے ہیں۔ عہدیداران کے رائے دہندہ کی شناخت کی تصدیق کر لینے کے بعد رائے دہندہ بیلٹ باکس میں لفافہ ڈالتا ہے اور ووٹنگ رول پر دستخط کرتا ہے۔ فرانسیسی انتخابی قانون ان کارروائیوں کی سختی سے قانون سازی کرتا ہے۔ 1988 کے بعد سے بیلٹ بکسوں کا شفاف ہونا ضروری ہے، تاکہ رائے دہندگان اور مبصرین دیکھ سکیں کہ ووٹ کے آغاز میں کوئی لفافہ موجود نہیں تھا اور نہ ہی کسی لفافے کا اضافہ کیا گیا، سوائے اجازت یافتہ رائے دہندگان کے لفافے کے جو اچھی طرح سے شمار کئے گئے ہیں۔ امیدواروں کو حق ہے کہ وہ اس عمل کے ہر جزو کی نگرانی کے لئے اپنے نمایندے بھیجیں۔ شام کے وقت والنٹیرس سخت نگرانی اور مخصوص ضابطوں کے مطا بق ووٹوں کی گنتی کرتے ہیں۔\n\nسوال: فرانس کے ووٹنگ کے عمل کا حصہ مندرجہ ذیل میں سے کون سا نہیں ہے؟\n\nA. شفاف ووٹنگ باکس\nB. امیدواروں کی طرف سے بھیجے گئے نمائندے\nC. ووٹنگ رول پر دستخط کرنا\nD. امیدواروں کے نمائندوں کی ہی جانب سے ووٹوں کی گنتی\n\nصرف درست اختیار کا حرف لکھیں (A، B، C یا D)۔<|im_end|>\n<|im_start|>assistant\nجواب:"
+    },
+    "belebele_en": {
+      "n": 900,
+      "metrics": {
+        "accuracy": {
+          "value": 47.22222222222222,
+          "ci_low": 44.0,
+          "ci_high": 50.44444444444444
+        },
+        "label_is_top1": {
+          "value": 100.0,
+          "ci_low": 100.0,
+          "ci_high": 100.0
+        }
+      },
+      "dataset": {
+        "repo": "facebook/belebele",
+        "revision": "c8e56b6fb6e58e7000e648ffb8828375ac7c059b",
+        "split": "test",
+        "config": "eng_Latn"
+      },
+      "items_file": "results/benchmarks/items/cv_cpt_a0.5__greedy_rp1.1__belebele_en.jsonl",
+      "limit": null,
+      "mcq_prefix": "answer",
+      "elapsed_s": 3.6,
+      "example_formatted_prompt": "<|im_start|>user\nRead the passage and answer the question by choosing one of the options.\n\nPassage:\nMake sure your hand is as relaxed as possible while still hitting all the notes correctly - also try not to make much extraneous motion with your fingers. This way, you will tire yourself out as little as possible. Remember there's no need to hit the keys with a lot of force for extra volume like on the piano. On the accordion, to get extra volume, you use the bellows with more pressure or speed.\n\nQuestion: According to the passage, what would not be considered an accurate tip for successfully playing the accordion?\n\nA. For additional volume, increase the force with which you hit the keys\nB. Keep unnecessary movement to a minimum in order to preserve your stamina\nC. Be mindful of hitting the notes while maintaining a relaxed hand\nD. Increase the speed with which you operate the bellows to achieve extra volume\n\nAnswer with only the letter of the correct option (A, B, C or D).<|im_end|>\n<|im_start|>assistant\nAnswer:"
+    }
+  },
+  "model": "/workspace/merged/cv_cpt_a0.5",
+  "tag": "cv_cpt_a0.5",
+  "template": "chatml",
+  "decode_name": "greedy_rp1.1",
+  "decoding": {
+    "num_beams": 1,
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "top_k": 0,
+    "repetition_penalty": 1.1,
+    "no_repeat_ngram_size": 0,
+    "max_new_tokens": null,
+    "mbr": 0
+  },
+  "dtype": "float32",
+  "seed": 1234,
+  "subset_seed": 1234,
+  "n_bootstrap": 2000,
+  "versions": {
+    "torch": "2.14.1+cu130",
+    "transformers": "5.27.1",
+    "sacrebleu": "2.6.0",
+    "python": "3.12.3"
+  },
+  "gpu": "NVIDIA GeForce RTX 5090",
+  "chrf_signature": {
+    "chrf_pp": "nrefs:1|case:mixed|eff:yes|nc:6|nw:2|space:no|version:2.6.0",
+    "chrf": "nrefs:1|case:mixed|eff:yes|nc:6|nw:0|space:no|version:2.6.0"
+  },
+  "notes": [
+    "hypotheses and references normalised with urdullm.normalize before scoring",
+    "ROUGE-L / QA F1 tokens: normalise, case-fold, punctuation -> space, whitespace split",
+    "95% percentile bootstrap over items; chrF CIs resample sentence statistics"
+  ]
+}

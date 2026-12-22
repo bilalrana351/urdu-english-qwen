@@ -1,0 +1,86 @@
+{
+  "script": "scripts/merge_weights.py",
+  "mode": "chat-vector",
+  "formula": "A + alpha * (instruct - base)",
+  "alpha": 0.5,
+  "roles": {
+    "A": "/workspace/checkpoints/sft_tr_cpt_u70/final",
+    "instruct": "/workspace/checkpoints/instruct",
+    "base": "/workspace/checkpoints/base"
+  },
+  "inputs": [
+    {
+      "spec": "/workspace/checkpoints/sft_tr_cpt_u70/final",
+      "path": "/workspace/checkpoints/sft_tr_cpt_u70/final",
+      "hub_repo": null,
+      "subfolder": null,
+      "revision": null,
+      "coefficient": 1.0
+    },
+    {
+      "spec": "/workspace/checkpoints/instruct",
+      "path": "/workspace/checkpoints/instruct",
+      "hub_repo": null,
+      "subfolder": null,
+      "revision": null,
+      "coefficient": 0.5
+    },
+    {
+      "spec": "/workspace/checkpoints/base",
+      "path": "/workspace/checkpoints/base",
+      "hub_repo": null,
+      "subfolder": null,
+      "revision": null,
+      "coefficient": -0.5
+    }
+  ],
+  "skip_embeddings": true,
+  "compute_dtype": "float32",
+  "input_dtypes": {
+    "/workspace/checkpoints/sft_tr_cpt_u70/final": [
+      "BF16"
+    ],
+    "/workspace/checkpoints/instruct": [
+      "BF16"
+    ],
+    "/workspace/checkpoints/base": [
+      "BF16"
+    ]
+  },
+  "save_dtype": "bf16",
+  "n_tensors": 290,
+  "relative_change_from_A": {
+    "mean": 0.021911,
+    "max": 0.052477,
+    "min": 0.0,
+    "embeddings": {
+      "model.embed_tokens.weight": 0.0
+    }
+  },
+  "tokenizer": {
+    "template": "chatml",
+    "eos_token": "<|im_end|>",
+    "pad_token": "<|endoftext|>",
+    "chat_template_is_project_chatml": true
+  },
+  "args": {
+    "mode": "chat-vector",
+    "model_a": "/workspace/checkpoints/sft_tr_cpt_u70/final",
+    "instruct": "/workspace/checkpoints/instruct",
+    "base": "/workspace/checkpoints/base",
+    "alpha": 0.5,
+    "out": "/workspace/merged/tr_cv_noemb_a0.5",
+    "save_dtype": "bf16",
+    "skip_embeddings": true,
+    "template": "chatml",
+    "allow_tokenizer_mismatch": false,
+    "overwrite": false
+  },
+  "versions": {
+    "python": "3.12.3",
+    "torch": "2.14.1+cu130",
+    "transformers": "5.27.1",
+    "safetensors": "0.8.0"
+  },
+  "seconds": 2.7
+}

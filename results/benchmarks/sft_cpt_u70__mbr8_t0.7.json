@@ -1,0 +1,138 @@
+{
+  "tasks": {
+    "flores_en_ur": {
+      "n": 500,
+      "metrics": {
+        "chrf_pp": {
+          "value": 28.171779433443277,
+          "ci_low": 27.538201843169364,
+          "ci_high": 28.804775458223524
+        },
+        "script_ok": {
+          "value": 100.0,
+          "ci_low": 100.0,
+          "ci_high": 100.0
+        },
+        "mean_output_words": {
+          "value": 30.822
+        },
+        "n_hit_max_new_tokens": {
+          "value": 0
+        }
+      },
+      "dataset": {
+        "repo": "mteb/flores",
+        "revision": "69edd3336d102dd184dd531b57defac6c9c60c8f",
+        "split": "devtest",
+        "columns": {
+          "en": "eng_Latn",
+          "ur": "urd_Arab"
+        },
+        "n": 500
+      },
+      "items_file": "results/benchmarks/items/sft_cpt_u70__mbr8_t0.7__flores_en_ur.jsonl",
+      "limit": null,
+      "generation_config": {
+        "max_new_tokens": 256,
+        "do_sample": true,
+        "num_beams": 1,
+        "temperature": 0.7,
+        "repetition_penalty": 1.1,
+        "num_return_sequences": 8,
+        "pad_token_id": 151643,
+        "eos_token_id": [
+          151645,
+          151643
+        ],
+        "transformers_version": "5.27.1"
+      },
+      "mbr_samples": 8,
+      "elapsed_s": 61.6,
+      "example_formatted_prompt": "<|im_start|>user\nTranslate the following text into Urdu:\n\nDr. Ehud Ur, professor of medicine at Dalhousie University in Halifax, Nova Scotia and chair of the clinical and scientific division of the Canadian Diabetes Association cautioned that the research is still in its early days.<|im_end|>\n<|im_start|>assistant\n"
+    },
+    "flores_ur_en": {
+      "n": 500,
+      "metrics": {
+        "chrf_pp": {
+          "value": 36.96294700508084,
+          "ci_low": 36.1231188747799,
+          "ci_high": 37.877388993881034
+        },
+        "script_ok": {
+          "value": 100.0,
+          "ci_low": 100.0,
+          "ci_high": 100.0
+        },
+        "mean_output_words": {
+          "value": 23.992
+        },
+        "n_hit_max_new_tokens": {
+          "value": 0
+        }
+      },
+      "dataset": {
+        "repo": "mteb/flores",
+        "revision": "69edd3336d102dd184dd531b57defac6c9c60c8f",
+        "split": "devtest",
+        "columns": {
+          "en": "eng_Latn",
+          "ur": "urd_Arab"
+        },
+        "n": 500
+      },
+      "items_file": "results/benchmarks/items/sft_cpt_u70__mbr8_t0.7__flores_ur_en.jsonl",
+      "limit": null,
+      "generation_config": {
+        "max_new_tokens": 192,
+        "do_sample": true,
+        "num_beams": 1,
+        "temperature": 0.7,
+        "repetition_penalty": 1.1,
+        "num_return_sequences": 8,
+        "pad_token_id": 151643,
+        "eos_token_id": [
+          151645,
+          151643
+        ],
+        "transformers_version": "5.27.1"
+      },
+      "mbr_samples": 8,
+      "elapsed_s": 31.8,
+      "example_formatted_prompt": "<|im_start|>user\nدرج ذیل متن کا انگریزی میں ترجمہ کریں:\n\nہالیفیکس، نووا اسکاٹیا کی ڈلہوزی یونیورسٹی میں طب کے پروفیسر اور کینیڈین ڈائبیٹک ایسوسی ایشن کے طبی و سائنسی ڈویژن کے صدر ڈاکٹر ایہود یوآر نے متنبہ کیا ہے کہ تحقیق ابھی تک اپنے ابتدائی مراحل میں ہے۔<|im_end|>\n<|im_start|>assistant\n"
+    }
+  },
+  "model": "/workspace/checkpoints/sft_cpt_u70",
+  "tag": "sft_cpt_u70",
+  "template": "chatml",
+  "decode_name": "mbr8_t0.7",
+  "decoding": {
+    "num_beams": 1,
+    "temperature": 0.7,
+    "top_p": 1.0,
+    "top_k": 0,
+    "repetition_penalty": 1.1,
+    "no_repeat_ngram_size": 0,
+    "max_new_tokens": null,
+    "mbr": 8
+  },
+  "dtype": "float32",
+  "seed": 1234,
+  "subset_seed": 1234,
+  "n_bootstrap": 2000,
+  "versions": {
+    "torch": "2.14.1+cu130",
+    "transformers": "5.27.1",
+    "sacrebleu": "2.6.0",
+    "python": "3.12.3"
+  },
+  "gpu": "NVIDIA GeForce RTX 5090",
+  "chrf_signature": {
+    "chrf_pp": "nrefs:1|case:mixed|eff:yes|nc:6|nw:2|space:no|version:2.6.0",
+    "chrf": "nrefs:1|case:mixed|eff:yes|nc:6|nw:0|space:no|version:2.6.0"
+  },
+  "notes": [
+    "hypotheses and references normalised with urdullm.normalize before scoring",
+    "ROUGE-L / QA F1 tokens: normalise, case-fold, punctuation -> space, whitespace split",
+    "95% percentile bootstrap over items; chrF CIs resample sentence statistics"
+  ]
+}

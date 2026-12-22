@@ -1,0 +1,232 @@
+{
+  "tasks": {
+    "flores_en_ur": {
+      "n": 500,
+      "metrics": {
+        "chrf_pp": {
+          "value": 27.960179574820476,
+          "ci_low": 27.305973074377302,
+          "ci_high": 28.69007611598288
+        },
+        "script_ok": {
+          "value": 100.0,
+          "ci_low": 100.0,
+          "ci_high": 100.0
+        },
+        "mean_output_words": {
+          "value": 28.486
+        },
+        "n_hit_max_new_tokens": {
+          "value": 7
+        }
+      },
+      "dataset": {
+        "repo": "mteb/flores",
+        "revision": "69edd3336d102dd184dd531b57defac6c9c60c8f",
+        "split": "devtest",
+        "columns": {
+          "en": "eng_Latn",
+          "ur": "urd_Arab"
+        },
+        "n": 500
+      },
+      "items_file": "results/benchmarks/items/sft_cpt_u70__greedy_rp1.0__flores_en_ur.jsonl",
+      "limit": null,
+      "generation_config": {
+        "max_new_tokens": 256,
+        "do_sample": false,
+        "num_beams": 1,
+        "repetition_penalty": 1.0,
+        "num_return_sequences": 1,
+        "pad_token_id": 151643,
+        "eos_token_id": [
+          151645,
+          151643
+        ],
+        "transformers_version": "5.27.1"
+      },
+      "mbr_samples": null,
+      "elapsed_s": 10.0,
+      "example_formatted_prompt": "<|im_start|>user\nTranslate the following text into Urdu:\n\nDr. Ehud Ur, professor of medicine at Dalhousie University in Halifax, Nova Scotia and chair of the clinical and scientific division of the Canadian Diabetes Association cautioned that the research is still in its early days.<|im_end|>\n<|im_start|>assistant\n"
+    },
+    "flores_ur_en": {
+      "n": 500,
+      "metrics": {
+        "chrf_pp": {
+          "value": 36.09166320310428,
+          "ci_low": 35.191345652566966,
+          "ci_high": 37.049255975082474
+        },
+        "script_ok": {
+          "value": 100.0,
+          "ci_low": 100.0,
+          "ci_high": 100.0
+        },
+        "mean_output_words": {
+          "value": 23.228
+        },
+        "n_hit_max_new_tokens": {
+          "value": 1
+        }
+      },
+      "dataset": {
+        "repo": "mteb/flores",
+        "revision": "69edd3336d102dd184dd531b57defac6c9c60c8f",
+        "split": "devtest",
+        "columns": {
+          "en": "eng_Latn",
+          "ur": "urd_Arab"
+        },
+        "n": 500
+      },
+      "items_file": "results/benchmarks/items/sft_cpt_u70__greedy_rp1.0__flores_ur_en.jsonl",
+      "limit": null,
+      "generation_config": {
+        "max_new_tokens": 192,
+        "do_sample": false,
+        "num_beams": 1,
+        "repetition_penalty": 1.0,
+        "num_return_sequences": 1,
+        "pad_token_id": 151643,
+        "eos_token_id": [
+          151645,
+          151643
+        ],
+        "transformers_version": "5.27.1"
+      },
+      "mbr_samples": null,
+      "elapsed_s": 5.1,
+      "example_formatted_prompt": "<|im_start|>user\nدرج ذیل متن کا انگریزی میں ترجمہ کریں:\n\nہالیفیکس، نووا اسکاٹیا کی ڈلہوزی یونیورسٹی میں طب کے پروفیسر اور کینیڈین ڈائبیٹک ایسوسی ایشن کے طبی و سائنسی ڈویژن کے صدر ڈاکٹر ایہود یوآر نے متنبہ کیا ہے کہ تحقیق ابھی تک اپنے ابتدائی مراحل میں ہے۔<|im_end|>\n<|im_start|>assistant\n"
+    },
+    "xlsum_ur": {
+      "n": 300,
+      "metrics": {
+        "rouge_l": {
+          "value": 25.57843248112913,
+          "ci_low": 24.395038395303278,
+          "ci_high": 26.72520184185104
+        },
+        "chrf": {
+          "value": 28.41207387619041,
+          "ci_low": 27.455384754035133,
+          "ci_high": 29.443331619059823
+        },
+        "script_ok": {
+          "value": 100.0,
+          "ci_low": 100.0,
+          "ci_high": 100.0
+        },
+        "mean_output_words": {
+          "value": 27.333333333333332
+        },
+        "n_hit_max_new_tokens": {
+          "value": 3
+        }
+      },
+      "dataset": {
+        "repo": "csebuetnlp/xlsum",
+        "revision": "30fece425f9a3866e04321773ca7a80056d55ca6",
+        "file": "data/urdu_XLSum_v2.0.tar.bz2",
+        "split": "test",
+        "n": 300
+      },
+      "items_file": "results/benchmarks/items/sft_cpt_u70__greedy_rp1.0__xlsum_ur.jsonl",
+      "limit": null,
+      "generation_config": {
+        "max_new_tokens": 160,
+        "do_sample": false,
+        "num_beams": 1,
+        "repetition_penalty": 1.0,
+        "num_return_sequences": 1,
+        "pad_token_id": 151643,
+        "eos_token_id": [
+          151645,
+          151643
+        ],
+        "transformers_version": "5.27.1"
+      },
+      "mbr_samples": null,
+      "elapsed_s": 26.4,
+      "example_formatted_prompt": "<|im_start|>user\nدرج ذیل خبر کا مختصر خلاصہ لکھیں۔\n\nابتدائی طور پر یہ بھیڑیں سعودی عرب لائی جا رہی تھیں تاہم بعد میں صحت سے متعلق تحفظات کے پیشِ نظر سعودی حکام نے انہیں قبول کرنے سے انکار کردیا۔ سعودی حکام کا کہنا ہے کہ ان بھیڑوں میں سے چھ فیصد منہ کی خارش کی بیماری میں مبتلا ہیں جبکہ آسٹریلوی حکام کا دعویٰ ہے کہ صرف چند بھیڑیں بیماری سے متاثر ہیں۔ جانوروں کی فلاح و بہبود کی تنظیموں نے دعویٰ کیا ہے کہ جہاز پر موجود تین ہزار سے زائد بھیڑیں خراب موسمی حالات کے باعث مر چکی ہیں۔ ان تنظیموں کا کہنا ہے کہ جہاز پر موجود بقیہ بھیڑوں کو ضائع کردینا چاہئے۔ آسٹریلوی ذرائع ابلاغ نے اس بحری جہاز کو ’موت کا جہاز‘ کا نام دیا ہے۔ اب یہ کوششیں کی جارہی ہیں کہ ان جانوروں کو بلا معاوضہ مشرقِ وسطیٰ یاافریقہ کے کسی ملک اتار دیا جائے۔ تاہم یہ اقدام بھی مشکل ثابت ہورہا ہے۔ متحدہ عرب امارات نے پہلے ہی بھیڑوں کی اس کھیپ کو قبول کرنے سے انکار کردیا ہے۔ آسٹریلوی حزبِ مخالف کے رہنما نے وزیرِ اعظم جان ہاورڈ پر زور دیا ہے کہ وہ اس معاملے میں مداخلت کریں اور بھیڑوں کو کسی ملک اتارنے کے لئے حکومتوں سے رابطے کریں۔ آسٹریلیا نے سعودی عرب کے لئے مویشیوں کی سپلائی معطل کردی ہے۔ اور یہ اس وقت تک معطل رہے گی جب تک ماہرینِ صحت یہ اشارہ نہیں دیتے کہ مویشیوں کو برآمد کیا جا سکتا ہے۔ آسٹریلیا مویشی درآمد کرنے والا دنیا کا سب سے بڑاملک ہے۔<|im_end|>\n<|im_start|>assistant\n"
+    },
+    "uqa": {
+      "n": 500,
+      "metrics": {
+        "f1": {
+          "value": 48.13649382236312,
+          "ci_low": 44.24977121162792,
+          "ci_high": 52.1024025695813
+        },
+        "em": {
+          "value": 33.8,
+          "ci_low": 29.8,
+          "ci_high": 38.0
+        },
+        "mean_output_words": {
+          "value": 3.952
+        },
+        "n_hit_max_new_tokens": {
+          "value": 10
+        }
+      },
+      "dataset": {
+        "repo": "uqa/UQA",
+        "revision": "92455d5936280a83aa750edb12753f4a95488b7c",
+        "split": "validation",
+        "n": 500
+      },
+      "items_file": "results/benchmarks/items/sft_cpt_u70__greedy_rp1.0__uqa.jsonl",
+      "limit": null,
+      "generation_config": {
+        "max_new_tokens": 64,
+        "do_sample": false,
+        "num_beams": 1,
+        "repetition_penalty": 1.0,
+        "num_return_sequences": 1,
+        "pad_token_id": 151643,
+        "eos_token_id": [
+          151645,
+          151643
+        ],
+        "transformers_version": "5.27.1"
+      },
+      "mbr_samples": null,
+      "elapsed_s": 13.1,
+      "example_formatted_prompt": "<|im_start|>user\nاقتباس:\nرولو کی آمد سے پہلے ، اس کی آبادی پکارڈی یا آئل ڈی فرانس سے مختلف نہیں تھی ، جسے فرینک سمجھا جاتا تھا۔ اس سے پہلے کے وائکنگ آباد کاروں نے 880 کی دہائی میں پہنچنا شروع کیا تھا ، لیکن کم سین وادی کے آس پاس مشرق میں کالونیوں (روموس اور پیس ڈی کاکس) اور مغرب میں کوٹینٹن جزیرہ نما میں تقسیم کیا گیا تھا ، اور روایتی پیجی کے ذریعہ الگ کیا گیا تھا ، جہاں آبادی تقریبا کوئی غیر ملکی آباد کاروں کے ساتھ تقریبا the ایک جیسی ہی رہی تھی۔ رولو کے دستوں میں جنہوں نے نارمنڈی اور بالآخر بحر اوقیانوس کے ساحل کے کچھ حصوں پر چھاپہ مارا اور آباد کیا ان میں ڈینز ، ناروے ، نورسی - گیلز ، اورکنی وائکنگ ، ممکنہ طور پر سویڈش ، اور انگلش ڈینز شامل تھے۔\n\nسوال: پہنچنے پر کس نے اصل وائکنگ آباد کاروں کو ایک مشترکہ شناخت دی؟\nاس اقتباس کی مدد سے مختصر جواب دیں۔<|im_end|>\n<|im_start|>assistant\n"
+    }
+  },
+  "model": "/workspace/checkpoints/sft_cpt_u70",
+  "tag": "sft_cpt_u70",
+  "template": "chatml",
+  "decode_name": "greedy_rp1.0",
+  "decoding": {
+    "num_beams": 1,
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "top_k": 0,
+    "repetition_penalty": 1.0,
+    "no_repeat_ngram_size": 0,
+    "max_new_tokens": null,
+    "mbr": 0
+  },
+  "dtype": "float32",
+  "seed": 1234,
+  "subset_seed": 1234,
+  "n_bootstrap": 2000,
+  "versions": {
+    "torch": "2.14.1+cu130",
+    "transformers": "5.27.1",
+    "sacrebleu": "2.6.0",
+    "python": "3.12.3"
+  },
+  "gpu": "NVIDIA GeForce RTX 5090",
+  "chrf_signature": {
+    "chrf_pp": "nrefs:1|case:mixed|eff:yes|nc:6|nw:2|space:no|version:2.6.0",
+    "chrf": "nrefs:1|case:mixed|eff:yes|nc:6|nw:0|space:no|version:2.6.0"
+  },
+  "notes": [
+    "hypotheses and references normalised with urdullm.normalize before scoring",
+    "ROUGE-L / QA F1 tokens: normalise, case-fold, punctuation -> space, whitespace split",
+    "95% percentile bootstrap over items; chrF CIs resample sentence statistics"
+  ]
+}

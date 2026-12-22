@@ -1,0 +1,232 @@
+{
+  "tasks": {
+    "flores_en_ur": {
+      "n": 500,
+      "metrics": {
+        "chrf_pp": {
+          "value": 27.729789489958684,
+          "ci_low": 27.04259200390886,
+          "ci_high": 28.386974678792036
+        },
+        "script_ok": {
+          "value": 100.0,
+          "ci_low": 100.0,
+          "ci_high": 100.0
+        },
+        "mean_output_words": {
+          "value": 26.68
+        },
+        "n_hit_max_new_tokens": {
+          "value": 1
+        }
+      },
+      "dataset": {
+        "repo": "mteb/flores",
+        "revision": "69edd3336d102dd184dd531b57defac6c9c60c8f",
+        "split": "devtest",
+        "columns": {
+          "en": "eng_Latn",
+          "ur": "urd_Arab"
+        },
+        "n": 500
+      },
+      "items_file": "results/benchmarks_holdout/items/sft_cpt_u70__greedy_rp1.1__flores_en_ur.jsonl",
+      "limit": null,
+      "generation_config": {
+        "max_new_tokens": 256,
+        "do_sample": false,
+        "num_beams": 1,
+        "repetition_penalty": 1.1,
+        "num_return_sequences": 1,
+        "pad_token_id": 151643,
+        "eos_token_id": [
+          151645,
+          151643
+        ],
+        "transformers_version": "5.27.1"
+      },
+      "mbr_samples": null,
+      "elapsed_s": 7.9,
+      "example_formatted_prompt": "<|im_start|>user\nTranslate the following text into Urdu:\n\n\"We now have 4-month-old mice that are non-diabetic that used to be diabetic,\" he added.<|im_end|>\n<|im_start|>assistant\n"
+    },
+    "flores_ur_en": {
+      "n": 500,
+      "metrics": {
+        "chrf_pp": {
+          "value": 37.47061413136769,
+          "ci_low": 36.527530840212165,
+          "ci_high": 38.48152906041677
+        },
+        "script_ok": {
+          "value": 100.0,
+          "ci_low": 100.0,
+          "ci_high": 100.0
+        },
+        "mean_output_words": {
+          "value": 22.068
+        },
+        "n_hit_max_new_tokens": {
+          "value": 0
+        }
+      },
+      "dataset": {
+        "repo": "mteb/flores",
+        "revision": "69edd3336d102dd184dd531b57defac6c9c60c8f",
+        "split": "devtest",
+        "columns": {
+          "en": "eng_Latn",
+          "ur": "urd_Arab"
+        },
+        "n": 500
+      },
+      "items_file": "results/benchmarks_holdout/items/sft_cpt_u70__greedy_rp1.1__flores_ur_en.jsonl",
+      "limit": null,
+      "generation_config": {
+        "max_new_tokens": 192,
+        "do_sample": false,
+        "num_beams": 1,
+        "repetition_penalty": 1.1,
+        "num_return_sequences": 1,
+        "pad_token_id": 151643,
+        "eos_token_id": [
+          151645,
+          151643
+        ],
+        "transformers_version": "5.27.1"
+      },
+      "mbr_samples": null,
+      "elapsed_s": 3.6,
+      "example_formatted_prompt": "<|im_start|>user\nدرج ذیل متن کا انگریزی میں ترجمہ کریں:\n\nانہوں نے مزید بتایا کہ، \"اب ہمارے پاس غیر ذیابیس والے 4 مہینے کی عمر کے چوہے ہیں جنہیں شوگر ہوجایا کرتا تھا۔\"<|im_end|>\n<|im_start|>assistant\n"
+    },
+    "xlsum_ur": {
+      "n": 300,
+      "metrics": {
+        "rouge_l": {
+          "value": 24.463436358662534,
+          "ci_low": 23.34206325265526,
+          "ci_high": 25.591933694905173
+        },
+        "chrf": {
+          "value": 27.515024664527328,
+          "ci_low": 26.58794461779676,
+          "ci_high": 28.420651783902816
+        },
+        "script_ok": {
+          "value": 100.0,
+          "ci_low": 100.0,
+          "ci_high": 100.0
+        },
+        "mean_output_words": {
+          "value": 28.67
+        },
+        "n_hit_max_new_tokens": {
+          "value": 8
+        }
+      },
+      "dataset": {
+        "repo": "csebuetnlp/xlsum",
+        "revision": "30fece425f9a3866e04321773ca7a80056d55ca6",
+        "file": "data/urdu_XLSum_v2.0.tar.bz2",
+        "split": "test",
+        "n": 300
+      },
+      "items_file": "results/benchmarks_holdout/items/sft_cpt_u70__greedy_rp1.1__xlsum_ur.jsonl",
+      "limit": null,
+      "generation_config": {
+        "max_new_tokens": 160,
+        "do_sample": false,
+        "num_beams": 1,
+        "repetition_penalty": 1.1,
+        "num_return_sequences": 1,
+        "pad_token_id": 151643,
+        "eos_token_id": [
+          151645,
+          151643
+        ],
+        "transformers_version": "5.27.1"
+      },
+      "mbr_samples": null,
+      "elapsed_s": 27.0,
+      "example_formatted_prompt": "<|im_start|>user\nدرج ذیل خبر کا مختصر خلاصہ لکھیں۔\n\nجنوبی افریقہ کی پوری ٹیم ایک اسیے وکٹ پر صرف ایک سو اکتیس رن بنا کر آؤٹ ہوگئی جس پر آخری دن گیند کئی بار اتنی ’لو‘ رہ رہی تھی کہ بیٹسمین کے لیے دفاعی سٹروک کھیلنا بھی بہت مشکل ثابت ہو رہا تھا۔ میچ کے آخری دن کی صبح جنوبی افریقہ نے کھیلنا شروع کیا تو قدرے خراب وکٹ پر اس کے وکٹ مسلسل گرتے رہے۔ انگلینڈ کے باؤلروں نے وکٹ سے خوب فائدہ اٹھایا۔ جنوبی افریقہ کے لئے تھوڑی دیر کے لئے اس وقت امید جاگی جب نوویں وکٹ کے لئے باؤچر اور پال ایڈمز کے درمیان پینتالیس رن کی پارٹنرشپ بنی۔ تاہم کرٹلی نے اپنی ہی گیند پر ایڈمز کا کیچ لے کر اس شراکت کو توڑ دیا۔ باؤچر کو بھی کرٹلی ہی نے آؤٹ کیا۔ جنوبای افریقہ کی طرف سے مارک باؤچر نے آخری لمحے تک انگلینڈ کی باؤلنگ کا زبردست مقابلہ کیا اور باون رن بنائے۔ میچ کئی دلچسپ مراحل سے گزرا جس کے دوران دونوں ٹیموں کے کھلاڑیوں نے زبردست کارکردگی دکھائی۔ ناصر حسین اور مارک باؤچر نے سینچریاں بنا کر انگینلڈ کی پہلی اننگز میں ایک اچھا سکور بننانے میں مدد کی۔ جنوبی افریقہ کے سابق کپتان شان پولک نے آٹھ وکٹ حاصل کئے اور نصف سینچری بھی بنائی۔ نیل میکنزی نے ایک خراب وکٹ پر نوے رن بناکر عمدہ بیٹنگ کا مظاہرہ کیا۔ انگلینڈ کے لئے جیمس اینڈرسن نے پہلی اننگز میں پانچ اور دوسری میں دو وکٹ حاصل کرکے ایک مرتبہ پھر ثابت کردیا کہ وہ انگلینڈ کے سٹرائک باؤلر بن سکتے ہیں۔ سیریز کا چوتھا ٹیسٹ جمعرات کو ہیڈنگلی میں شروع ہو رہا ہے۔<|im_end|>\n<|im_start|>assistant\n"
+    },
+    "uqa": {
+      "n": 500,
+      "metrics": {
+        "f1": {
+          "value": 46.01249374177376,
+          "ci_low": 42.139781466635824,
+          "ci_high": 49.87525157601605
+        },
+        "em": {
+          "value": 30.2,
+          "ci_low": 26.2,
+          "ci_high": 34.2
+        },
+        "mean_output_words": {
+          "value": 3.864
+        },
+        "n_hit_max_new_tokens": {
+          "value": 15
+        }
+      },
+      "dataset": {
+        "repo": "uqa/UQA",
+        "revision": "92455d5936280a83aa750edb12753f4a95488b7c",
+        "split": "validation",
+        "n": 500
+      },
+      "items_file": "results/benchmarks_holdout/items/sft_cpt_u70__greedy_rp1.1__uqa.jsonl",
+      "limit": null,
+      "generation_config": {
+        "max_new_tokens": 64,
+        "do_sample": false,
+        "num_beams": 1,
+        "repetition_penalty": 1.1,
+        "num_return_sequences": 1,
+        "pad_token_id": 151643,
+        "eos_token_id": [
+          151645,
+          151643
+        ],
+        "transformers_version": "5.27.1"
+      },
+      "mbr_samples": null,
+      "elapsed_s": 12.7,
+      "example_formatted_prompt": "<|im_start|>user\nاقتباس:\nنارمن (Norman: Nourmands؛ French: Normands؛ Latin: Normanni) وہ لوگ تھے جنہوں نے دسویں اور گیارہویں صدیوں میں فرانس کے ایک خطے نارمنڈی کو اپنا نام دیا۔ وہ ڈنمارک ، آئس لینڈ اور ناروے کے نارمن (نورمن نارمن سے آتا ہے) حملہ آوروں اور قزاقوں سے descended تھے ، جنہوں نے اپنے رہنما رولو کے تحت ، مغربی فرانس کے بادشاہ چارلس III کے ساتھ وفاداری کی قسم کھانے پر اتفاق کیا۔ مقامی فرینک اور رومن-گالش آبادیوں کے ساتھ ہم آہنگی اور اختلاط کی نسلوں کے ذریعے ، ان کی اولاد آہستہ آہستہ مغربی فرانس کی کیرولنگین پر مبنی ثقافتوں میں ضم ہوجائے گی۔ نارمن کی الگ ثقافتی اور نسلی شناخت ابتدائی طور پر دسویں صدی کے پہلے نصف میں سامنے آئی ، اور اس نے آنے والی صدیوں میں تیار ہونا جاری رکھا۔\n\nسوال: نورس کس ملک سے پیدا ہوئے تھے؟\nاس اقتباس کی مدد سے مختصر جواب دیں۔<|im_end|>\n<|im_start|>assistant\n"
+    }
+  },
+  "model": "/workspace/checkpoints/sft_cpt_u70",
+  "tag": "sft_cpt_u70",
+  "template": "chatml",
+  "decode_name": "greedy_rp1.1",
+  "decoding": {
+    "num_beams": 1,
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "top_k": 0,
+    "repetition_penalty": 1.1,
+    "no_repeat_ngram_size": 0,
+    "max_new_tokens": null,
+    "mbr": 0
+  },
+  "dtype": "float32",
+  "seed": 1234,
+  "subset_seed": 1234,
+  "n_bootstrap": 2000,
+  "versions": {
+    "torch": "2.14.1+cu130",
+    "transformers": "5.27.1",
+    "sacrebleu": "2.6.0",
+    "python": "3.12.3"
+  },
+  "gpu": "NVIDIA GeForce RTX 5090",
+  "chrf_signature": {
+    "chrf_pp": "nrefs:1|case:mixed|eff:yes|nc:6|nw:2|space:no|version:2.6.0",
+    "chrf": "nrefs:1|case:mixed|eff:yes|nc:6|nw:0|space:no|version:2.6.0"
+  },
+  "notes": [
+    "hypotheses and references normalised with urdullm.normalize before scoring",
+    "ROUGE-L / QA F1 tokens: normalise, case-fold, punctuation -> space, whitespace split",
+    "95% percentile bootstrap over items; chrF CIs resample sentence statistics"
+  ]
+}

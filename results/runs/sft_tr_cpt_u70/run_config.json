@@ -1,0 +1,72 @@
+{
+  "script": "train_sft.py",
+  "args": {
+    "model": "/workspace/checkpoints/cpt_u70",
+    "data_dir": "/workspace/data/sft_tr",
+    "output_dir": "/workspace/checkpoints/sft_tr_cpt_u70",
+    "max_length": 1024,
+    "drop_long": false,
+    "eval_every": 50,
+    "no_group_by_length": false,
+    "lr": 2e-05,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.03,
+    "max_grad_norm": 1.0,
+    "epochs": 2.0,
+    "max_steps": -1,
+    "effective_batch": 32,
+    "micro_batch": 4,
+    "eval_batch": 8,
+    "seed": 42,
+    "liger": "off",
+    "torch_compile": true,
+    "grad_ckpt": false,
+    "attn_impl": "kernels-community/flash-attn2",
+    "optim": "adamw_torch_fused",
+    "num_workers": 2,
+    "lora": false,
+    "lora_r": 64,
+    "lora_alpha": 128,
+    "lora_dropout": 0.05,
+    "lora_target_modules": "q_proj,k_proj,v_proj,o_proj,gate_proj,up_proj,down_proj",
+    "lora_modules_to_save": "",
+    "log_every": 10,
+    "save_every": 0,
+    "resume": false,
+    "save_dtype": "bf16",
+    "overwrite": true,
+    "results_dir": "/workspace/urdu-english-qwen/results/runs"
+  },
+  "data": {
+    "train": {
+      "examples": 55145,
+      "dropped_too_long": 0,
+      "tokens": 13192482,
+      "trained_tokens": 5227608
+    },
+    "val": {
+      "examples": 1000,
+      "dropped_too_long": 0,
+      "tokens": 267140,
+      "trained_tokens": 105877
+    }
+  },
+  "gradient_accumulation_steps": 8,
+  "optimizer_steps": 3448,
+  "trainable_params": 494032768,
+  "versions": {
+    "python": "3.12.3",
+    "torch": "2.14.1+cu130",
+    "transformers": "5.27.1",
+    "accelerate": "1.16.0",
+    "peft": "0.22.0",
+    "numpy": "2.5.3",
+    "cuda": "13.0",
+    "gpu": "NVIDIA GeForce RTX 5090"
+  },
+  "git_commit": "042908576cc908cbb6049c1a016b76cfe893cd24",
+  "resumed_from": null,
+  "train_runtime_s": 1999.8,
+  "peak_mem_gb": 20.43,
+  "final_eval_loss": 1.305539846420288
+}
