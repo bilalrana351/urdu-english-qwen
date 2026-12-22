@@ -54,6 +54,7 @@ def score_blocks(model, blocks: np.ndarray, batch_size: int, device: str) -> dic
         # Next-token loss in fp32, one row at a time to bound the memory of the fp32 copy.
         for row in range(ids.size(0)):
             total_nll += F.cross_entropy(logits[row, :-1].float(), ids[row, 1:], reduction="sum").double()
+        # The first token of each block has nothing before it to predict it from, so it is not counted.
         total_tokens += ids[:, 1:].numel()
         del logits
     loss = float(total_nll) / total_tokens
