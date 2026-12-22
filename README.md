@@ -1,4 +1,4 @@
-# Bilingual Urdu–English Qwen2.5-0.5B: continual pre-training and instruction tuning
+# Bilingual Urdu–English Qwen2.5-0.5B: continual pre-training and instruction tuning.
 
 CS 417 Large Language Models (NUST SEECS), semester group project. We adapt the base model
 `Qwen/Qwen2.5-0.5B` into a bilingual Urdu–English instruction-following assistant in two stages:
