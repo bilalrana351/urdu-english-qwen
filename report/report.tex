@@ -135,8 +135,6 @@ about three times more tokens than English (1.50 vs.\ 4.55 characters per token)
 compared only within a language.
 
 \begin{table}[t]
-\tabletitle{1}{CPT data in 1,024-token blocks (left) and SFT training examples by task and response
-language (right).}
 \begin{center}\small
 \begin{minipage}[t]{0.54\linewidth}
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
@@ -163,6 +161,8 @@ Translation   &  3,585 &  3,585\\
 \end{tabular*}
 \end{minipage}
 \end{center}
+\tabletitle{1}{CPT data in 1,024-token blocks (left) and SFT training examples by task and response
+language (right).}
 \end{table}
 
 \subhead{1.2\quad SFT data and evaluation set}
@@ -186,9 +186,6 @@ model, for the Q2 control) on ChatML conversations with the loss on assistant to
 33.6--33.8 per SFT run) and also updates the embeddings. Settings are identical within a stage (Table~2).
 
 \begin{table}[t]
-\tabletitle{2}{Left: hyper-parameters; both stages: AdamW, weight decay 0.01, 3\% warm-up, cosine
-decay, clipping 1.0, bf16, seed 42. Right: CPT learning-rate probe (80\% Urdu, 12.3M tokens), final
-validation loss in nats/token (base model 2.748 / 3.056; bold: chosen).}
 \begin{center}\small
 \begin{minipage}[t]{0.56\linewidth}
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lll@{}}
@@ -215,6 +212,9 @@ $2\times10^{-4}$ & 1.716 & 3.349\\
 \end{tabular*}
 \end{minipage}
 \end{center}
+\tabletitle{2}{Left: hyper-parameters; both stages: AdamW, weight decay 0.01, 3\% warm-up, cosine
+decay, clipping 1.0, bf16, seed 42. Right: CPT learning-rate probe (80\% Urdu, 12.3M tokens), final
+validation loss in nats/token (base model 2.748 / 3.056; bold: chosen).}
 \end{table}
 
 \textbf{Learning-rate probe.} $5\times10^{-5}$ reaches 94\% of the Urdu loss reduction of $2\times10^{-4}$ (0.975 vs.\ 1.032 nats)
@@ -248,9 +248,6 @@ base model at 50\% (3.054 vs.\ 3.056) and recovering 71\%, 58\% and 42\% of the 
 end at a validation loss of 1.295--1.302, against 1.359 without CPT.
 
 \begin{table}[t]
-\tabletitle{3}{Perplexity on Urdu and English (FineWeb) validation data after CPT and of the final
-model (lower is better), and judge overall score on all 60 prompts (mean, 95\% CI) and on the 30 with an
-Urdu or English answer (1--5, higher is better). $^{\dagger}$\,Released model.}
 \begin{center}\small
 \setlength{\tabcolsep}{4pt}
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrccc@{}}
@@ -263,6 +260,9 @@ Urdu or English answer (1--5, higher is better). $^{\dagger}$\,Released model.}
 \bottomrule
 \end{tabular*}
 \end{center}
+\tabletitle{3}{Perplexity on Urdu and English (FineWeb) validation data after CPT and of the final
+model (lower is better), and judge overall score on all 60 prompts (mean, 95\% CI) and on the 30 with an
+Urdu or English answer (1--5, higher is better). $^{\dagger}$\,Released model.}
 \end{table}
 
 \textbf{Perplexity and judge scores} (Table~3). CPT lowers Urdu perplexity 3.3--3.6-fold (Urdu test
@@ -311,8 +311,6 @@ decoding; only the starting checkpoint differs. The comparison is not compute-ma
 training tokens.
 
 \begin{table}[t]
-\tabletitle{4}{Q2: paired difference in judge overall score, CPT$\to$SFT minus SFT only ($\Delta$
-[95\% CI]; $^{*}\,p<0.05$). $^{\dagger}$\,Released model.}
 \begin{center}\small
 \setlength{\tabcolsep}{4pt}
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcrcrcr@{}}
@@ -325,6 +323,8 @@ training tokens.
 \bottomrule
 \end{tabular*}
 \end{center}
+\tabletitle{4}{Q2: paired difference in judge overall score, CPT$\to$SFT minus SFT only ($\Delta$
+[95\% CI]; $^{*}\,p<0.05$). $^{\dagger}$\,Released model.}
 \end{table}
 
 \textbf{Evidence.} The released model beats SFT-only by $+0.37$ $[+0.10, +0.65]$ overall ($p=0.013$;
@@ -350,8 +350,6 @@ summaries that copy the passage), invented dialogue turns 0. There is no sign of
 forgetting: English QA is the strongest group (mean 4.0). Examples, with English glosses:
 
 \begin{table}[t]
-\tabletitle{5}{Main failure of each released-model response scoring $\le3$ overall, by expected
-response language (our categorisation).}
 \begin{center}\small
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
 \toprule
@@ -364,6 +362,8 @@ Translation: wrong word / idiom mistranslated / information dropped & 7 / 1 / 0 
 \bottomrule
 \end{tabular*}
 \end{center}
+\tabletitle{5}{Main failure of each released-model response scoring $\le3$ overall, by expected
+response language (our categorisation).}
 \end{table}
 
 \textbf{E1, Urdu QA} (\tg{qa-ur-05}). `Which is the largest ocean in the world?' Output: `The largest
