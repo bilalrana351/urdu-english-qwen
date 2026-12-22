@@ -1,0 +1,708 @@
+{
+  "data_dir": "/home/bilal/urdu-llm-artifacts/sft",
+  "tokenizer": "Qwen/Qwen2.5-0.5B",
+  "released_model": "bilalrana351/qwen2.5-0.5b-urdu-english",
+  "max_length": 1024,
+  "limit": null,
+  "splits": {
+    "train": {
+      "rows": 55145,
+      "seconds": 70.1,
+      "prompt_identity": {
+        "eval_generate_checked": 55145,
+        "eval_generate_mismatches": 0,
+        "demo_turns_checked": 55767,
+        "demo_mismatches": 0,
+        "user_turns_changed_by_normalize_text": 0,
+        "examples": []
+      },
+      "loss_mask": {
+        "check_mask_failures": 0,
+        "structure_failures": 0,
+        "examples": [],
+        "trained_tokens": 5974391,
+        "total_tokens": 15130379
+      },
+      "lengths": {
+        "rows_over_1024": 0,
+        "note": "train_sft.py never truncates: rows over --max-length 1024 stop the run, or are dropped with --drop-long",
+        "by_lang_task": {
+          "ALL": {
+            "total": {
+              "n": 55145,
+              "mean": 274.4,
+              "median": 172,
+              "p90": 688,
+              "p99": 987,
+              "max": 1024,
+              "over_1024": 0,
+              "over_512": 9448
+            },
+            "prompt": {
+              "n": 55145,
+              "mean": 164.3,
+              "median": 51,
+              "p90": 536,
+              "p99": 890,
+              "max": 1020,
+              "over_1024": 0,
+              "over_512": 5973
+            },
+            "trained": {
+              "n": 55145,
+              "mean": 108.3,
+              "median": 57,
+              "p90": 272,
+              "p99": 804,
+              "max": 990,
+              "over_1024": 0,
+              "over_512": 1813
+            }
+          },
+          "en-ur/translation": {
+            "total": {
+              "n": 3585,
+              "mean": 132.3,
+              "median": 73,
+              "p90": 344,
+              "p99": 569,
+              "max": 670,
+              "over_1024": 0,
+              "over_512": 90
+            },
+            "prompt": {
+              "n": 3585,
+              "mean": 46.7,
+              "median": 36,
+              "p90": 94,
+              "p99": 150,
+              "max": 192,
+              "over_1024": 0,
+              "over_512": 0
+            },
+            "trained": {
+              "n": 3585,
+              "mean": 84.6,
+              "median": 37,
+              "p90": 249,
+              "p99": 429,
+              "max": 516,
+              "over_1024": 0,
+              "over_512": 1
+            }
+          },
+          "en/instruct": {
+            "total": {
+              "n": 10841,
+              "mean": 229.8,
+              "median": 192,
+              "p90": 470,
+              "p99": 778,
+              "max": 1023,
+              "over_1024": 0,
+              "over_512": 712
+            },
+            "prompt": {
+              "n": 10841,
+              "mean": 71.1,
+              "median": 33,
+              "p90": 177,
+              "p99": 548,
+              "max": 988,
+              "over_1024": 0,
+              "over_512": 144
+            },
+            "trained": {
+              "n": 10841,
+              "mean": 157.7,
+              "median": 113,
+              "p90": 376,
+              "p99": 549,
+              "max": 983,
+              "over_1024": 0,
+              "over_512": 173
+            }
+          },
+          "en/qa": {
+            "total": {
+              "n": 6237,
+              "mean": 188.8,
+              "median": 169,
+              "p90": 326,
+              "p99": 707,
+              "max": 1024,
+              "over_1024": 0,
+              "over_512": 165
+            },
+            "prompt": {
+              "n": 6237,
+              "mean": 139.0,
+              "median": 140,
+              "p90": 282,
+              "p99": 574,
+              "max": 985,
+              "over_1024": 0,
+              "over_512": 95
+            },
+            "trained": {
+              "n": 6237,
+              "mean": 48.8,
+              "median": 18,
+              "p90": 126,
+              "p99": 371,
+              "max": 914,
+              "over_1024": 0,
+              "over_512": 28
+            }
+          },
+          "en/summarization": {
+            "total": {
+              "n": 4432,
+              "mean": 460.3,
+              "median": 420,
+              "p90": 792,
+              "p99": 987,
+              "max": 1023,
+              "over_1024": 0,
+              "over_512": 1587
+            },
+            "prompt": {
+              "n": 4432,
+              "mean": 416.5,
+              "median": 379,
+              "p90": 750,
+              "p99": 947,
+              "max": 990,
+              "over_1024": 0,
+              "over_512": 1344
+            },
+            "trained": {
+              "n": 4432,
+              "mean": 42.8,
+              "median": 28,
+              "p90": 83,
+              "p99": 238,
+              "max": 687,
+              "over_1024": 0,
+              "over_512": 10
+            }
+          },
+          "ur-en/translation": {
+            "total": {
+              "n": 3585,
+              "mean": 142.1,
+              "median": 78,
+              "p90": 374,
+              "p99": 601,
+              "max": 795,
+              "over_1024": 0,
+              "over_512": 126
+            },
+            "prompt": {
+              "n": 3585,
+              "mean": 112.4,
+              "median": 65,
+              "p90": 286,
+              "p99": 457,
+              "max": 637,
+              "over_1024": 0,
+              "over_512": 13
+            },
+            "trained": {
+              "n": 3585,
+              "mean": 28.7,
+              "median": 12,
+              "p90": 83,
+              "p99": 139,
+              "max": 198,
+              "over_1024": 0,
+              "over_512": 0
+            }
+          },
+          "ur/instruct": {
+            "total": {
+              "n": 12520,
+              "mean": 250.7,
+              "median": 164,
+              "p90": 667,
+              "p99": 983,
+              "max": 1024,
+              "over_1024": 0,
+              "over_512": 1693
+            },
+            "prompt": {
+              "n": 12520,
+              "mean": 60.1,
+              "median": 49,
+              "p90": 97,
+              "p99": 205,
+              "max": 796,
+              "over_1024": 0,
+              "over_512": 5
+            },
+            "trained": {
+              "n": 12520,
+              "mean": 186.4,
+              "median": 110,
+              "p90": 567,
+              "p99": 917,
+              "max": 980,
+              "over_1024": 0,
+              "over_512": 1418
+            }
+          },
+          "ur/qa": {
+            "total": {
+              "n": 10016,
+              "mean": 223.0,
+              "median": 94,
+              "p90": 568,
+              "p99": 898,
+              "max": 1024,
+              "over_1024": 0,
+              "over_512": 1450
+            },
+            "prompt": {
+              "n": 10016,
+              "mean": 156.5,
+              "median": 39,
+              "p90": 529,
+              "p99": 869,
+              "max": 1020,
+              "over_1024": 0,
+              "over_512": 1114
+            },
+            "trained": {
+              "n": 10016,
+              "mean": 65.5,
+              "median": 35,
+              "p90": 122,
+              "p99": 625,
+              "max": 990,
+              "over_1024": 0,
+              "over_512": 183
+            }
+          },
+          "ur/summarization": {
+            "total": {
+              "n": 3929,
+              "mean": 780.0,
+              "median": 803,
+              "p90": 983,
+              "p99": 1020,
+              "max": 1024,
+              "over_1024": 0,
+              "over_512": 3625
+            },
+            "prompt": {
+              "n": 3929,
+              "mean": 683.8,
+              "median": 704,
+              "p90": 884,
+              "p99": 941,
+              "max": 967,
+              "over_1024": 0,
+              "over_512": 3258
+            },
+            "trained": {
+              "n": 3929,
+              "mean": 95.3,
+              "median": 91,
+              "p90": 132,
+              "p99": 182,
+              "max": 245,
+              "over_1024": 0,
+              "over_512": 0
+            }
+          }
+        }
+      }
+    },
+    "val": {
+      "rows": 1000,
+      "seconds": 1.2,
+      "prompt_identity": {
+        "eval_generate_checked": 1000,
+        "eval_generate_mismatches": 0,
+        "demo_turns_checked": 1012,
+        "demo_mismatches": 0,
+        "user_turns_changed_by_normalize_text": 0,
+        "examples": []
+      },
+      "loss_mask": {
+        "check_mask_failures": 0,
+        "structure_failures": 0,
+        "examples": [],
+        "trained_tokens": 105877,
+        "total_tokens": 267140
+      },
+      "lengths": {
+        "rows_over_1024": 0,
+        "note": "train_sft.py never truncates: rows over --max-length 1024 stop the run, or are dropped with --drop-long",
+        "by_lang_task": {
+          "ALL": {
+            "total": {
+              "n": 1000,
+              "mean": 267.1,
+              "median": 171,
+              "p90": 658,
+              "p99": 989,
+              "max": 1020,
+              "over_1024": 0,
+              "over_512": 165
+            },
+            "prompt": {
+              "n": 1000,
+              "mean": 159.4,
+              "median": 51,
+              "p90": 521,
+              "p99": 891,
+              "max": 983,
+              "over_1024": 0,
+              "over_512": 104
+            },
+            "trained": {
+              "n": 1000,
+              "mean": 105.9,
+              "median": 56,
+              "p90": 255,
+              "p99": 779,
+              "max": 964,
+              "over_1024": 0,
+              "over_512": 31
+            }
+          },
+          "en-ur/translation": {
+            "total": {
+              "n": 65,
+              "mean": 128.8,
+              "median": 70,
+              "p90": 337,
+              "p99": 649,
+              "max": 649,
+              "over_1024": 0,
+              "over_512": 2
+            },
+            "prompt": {
+              "n": 65,
+              "mean": 45.3,
+              "median": 30,
+              "p90": 97,
+              "p99": 156,
+              "max": 156,
+              "over_1024": 0,
+              "over_512": 0
+            },
+            "trained": {
+              "n": 65,
+              "mean": 82.5,
+              "median": 35,
+              "p90": 229,
+              "p99": 492,
+              "max": 492,
+              "over_1024": 0,
+              "over_512": 0
+            }
+          },
+          "en/instruct": {
+            "total": {
+              "n": 197,
+              "mean": 228.2,
+              "median": 200,
+              "p90": 474,
+              "p99": 684,
+              "max": 879,
+              "over_1024": 0,
+              "over_512": 14
+            },
+            "prompt": {
+              "n": 197,
+              "mean": 66.0,
+              "median": 32,
+              "p90": 175,
+              "p99": 519,
+              "max": 584,
+              "over_1024": 0,
+              "over_512": 2
+            },
+            "trained": {
+              "n": 197,
+              "mean": 161.2,
+              "median": 125,
+              "p90": 381,
+              "p99": 545,
+              "max": 659,
+              "over_1024": 0,
+              "over_512": 3
+            }
+          },
+          "en/qa": {
+            "total": {
+              "n": 113,
+              "mean": 176.6,
+              "median": 157,
+              "p90": 312,
+              "p99": 448,
+              "max": 563,
+              "over_1024": 0,
+              "over_512": 1
+            },
+            "prompt": {
+              "n": 113,
+              "mean": 131.1,
+              "median": 129,
+              "p90": 282,
+              "p99": 418,
+              "max": 480,
+              "over_1024": 0,
+              "over_512": 0
+            },
+            "trained": {
+              "n": 113,
+              "mean": 44.5,
+              "median": 19,
+              "p90": 114,
+              "p99": 287,
+              "max": 434,
+              "over_1024": 0,
+              "over_512": 0
+            }
+          },
+          "en/summarization": {
+            "total": {
+              "n": 80,
+              "mean": 448.4,
+              "median": 389,
+              "p90": 694,
+              "p99": 1010,
+              "max": 1010,
+              "over_1024": 0,
+              "over_512": 27
+            },
+            "prompt": {
+              "n": 80,
+              "mean": 409.1,
+              "median": 353,
+              "p90": 671,
+              "p99": 983,
+              "max": 983,
+              "over_1024": 0,
+              "over_512": 24
+            },
+            "trained": {
+              "n": 80,
+              "mean": 38.4,
+              "median": 29,
+              "p90": 69,
+              "p99": 223,
+              "max": 223,
+              "over_1024": 0,
+              "over_512": 0
+            }
+          },
+          "ur-en/translation": {
+            "total": {
+              "n": 65,
+              "mean": 126.2,
+              "median": 75,
+              "p90": 321,
+              "p99": 554,
+              "max": 554,
+              "over_1024": 0,
+              "over_512": 1
+            },
+            "prompt": {
+              "n": 65,
+              "mean": 99.0,
+              "median": 62,
+              "p90": 253,
+              "p99": 429,
+              "max": 429,
+              "over_1024": 0,
+              "over_512": 0
+            },
+            "trained": {
+              "n": 65,
+              "mean": 26.2,
+              "median": 12,
+              "p90": 68,
+              "p99": 137,
+              "max": 137,
+              "over_1024": 0,
+              "over_512": 0
+            }
+          },
+          "ur/instruct": {
+            "total": {
+              "n": 227,
+              "mean": 243.2,
+              "median": 164,
+              "p90": 629,
+              "p99": 958,
+              "max": 1007,
+              "over_1024": 0,
+              "over_512": 25
+            },
+            "prompt": {
+              "n": 227,
+              "mean": 61.2,
+              "median": 48,
+              "p90": 100,
+              "p99": 242,
+              "max": 284,
+              "over_1024": 0,
+              "over_512": 0
+            },
+            "trained": {
+              "n": 227,
+              "mean": 177.5,
+              "median": 106,
+              "p90": 532,
+              "p99": 902,
+              "max": 964,
+              "over_1024": 0,
+              "over_512": 23
+            }
+          },
+          "ur/qa": {
+            "total": {
+              "n": 182,
+              "mean": 214.8,
+              "median": 96,
+              "p90": 571,
+              "p99": 884,
+              "max": 912,
+              "over_1024": 0,
+              "over_512": 26
+            },
+            "prompt": {
+              "n": 182,
+              "mean": 148.5,
+              "median": 39,
+              "p90": 517,
+              "p99": 863,
+              "max": 890,
+              "over_1024": 0,
+              "over_512": 19
+            },
+            "trained": {
+              "n": 182,
+              "mean": 65.2,
+              "median": 33,
+              "p90": 86,
+              "p99": 758,
+              "max": 802,
+              "over_1024": 0,
+              "over_512": 5
+            }
+          },
+          "ur/summarization": {
+            "total": {
+              "n": 71,
+              "mean": 781.5,
+              "median": 785,
+              "p90": 989,
+              "p99": 1020,
+              "max": 1020,
+              "over_1024": 0,
+              "over_512": 69
+            },
+            "prompt": {
+              "n": 71,
+              "mean": 684.7,
+              "median": 691,
+              "p90": 887,
+              "p99": 955,
+              "max": 955,
+              "over_1024": 0,
+              "over_512": 59
+            },
+            "trained": {
+              "n": 71,
+              "mean": 95.8,
+              "median": 97,
+              "p90": 123,
+              "p99": 194,
+              "max": 194,
+              "over_1024": 0,
+              "over_512": 0
+            }
+          }
+        }
+      }
+    }
+  },
+  "chat_templates": {
+    "bilalrana351/qwen2.5-0.5b-urdu-english": {
+      "has_chat_template": true,
+      "samples": 402,
+      "template_text_mismatches": 0,
+      "token_id_mismatches_vs_base": 0,
+      "inserts_system_prompt": false,
+      "rendered_single_turn": "<|im_start|>user\nx<|im_end|>\n<|im_start|>assistant\n",
+      "eos_token": "<|im_end|>",
+      "pad_token": "<|endoftext|>",
+      "first_mismatch": null
+    },
+    "bilalrana351/qwen2.5-0.5b-urdu-english-ablations/sft_base": {
+      "has_chat_template": true,
+      "samples": 402,
+      "template_text_mismatches": 0,
+      "token_id_mismatches_vs_base": 0,
+      "inserts_system_prompt": false,
+      "rendered_single_turn": "<|im_start|>user\nx<|im_end|>\n<|im_start|>assistant\n",
+      "eos_token": "<|im_end|>",
+      "pad_token": "<|endoftext|>",
+      "first_mismatch": null
+    },
+    "bilalrana351/qwen2.5-0.5b-urdu-english-ablations/sft_cpt_u100": {
+      "has_chat_template": true,
+      "samples": 402,
+      "template_text_mismatches": 0,
+      "token_id_mismatches_vs_base": 0,
+      "inserts_system_prompt": false,
+      "rendered_single_turn": "<|im_start|>user\nx<|im_end|>\n<|im_start|>assistant\n",
+      "eos_token": "<|im_end|>",
+      "pad_token": "<|endoftext|>",
+      "first_mismatch": null
+    },
+    "bilalrana351/qwen2.5-0.5b-urdu-english-ablations/sft_cpt_u50": {
+      "has_chat_template": true,
+      "samples": 402,
+      "template_text_mismatches": 0,
+      "token_id_mismatches_vs_base": 0,
+      "inserts_system_prompt": false,
+      "rendered_single_turn": "<|im_start|>user\nx<|im_end|>\n<|im_start|>assistant\n",
+      "eos_token": "<|im_end|>",
+      "pad_token": "<|endoftext|>",
+      "first_mismatch": null
+    },
+    "bilalrana351/qwen2.5-0.5b-urdu-english-ablations/sft_cpt_u80": {
+      "has_chat_template": true,
+      "samples": 402,
+      "template_text_mismatches": 0,
+      "token_id_mismatches_vs_base": 0,
+      "inserts_system_prompt": false,
+      "rendered_single_turn": "<|im_start|>user\nx<|im_end|>\n<|im_start|>assistant\n",
+      "eos_token": "<|im_end|>",
+      "pad_token": "<|endoftext|>",
+      "first_mismatch": null
+    },
+    "bilalrana351/qwen2.5-0.5b-urdu-english-ablations/sft_cpt_u90": {
+      "has_chat_template": true,
+      "samples": 402,
+      "template_text_mismatches": 0,
+      "token_id_mismatches_vs_base": 0,
+      "inserts_system_prompt": false,
+      "rendered_single_turn": "<|im_start|>user\nx<|im_end|>\n<|im_start|>assistant\n",
+      "eos_token": "<|im_end|>",
+      "pad_token": "<|endoftext|>",
+      "first_mismatch": null
+    },
+    "_base_tokenizer_own_template": {
+      "inserts_system_prompt": true,
+      "rendered_single_turn": "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\nx<|im_end|>\n<|im_start|>assistant\n",
+      "note": "only matters for --template model on the base model; eval_generate uses chatml for base"
+    }
+  }
+}

@@ -2,7 +2,7 @@
 .env
 *.key
 # data and model artefacts (hosted on Drive / Hugging Face, not in git)
-data/
+/data/
 checkpoints/
 outputs/
 wandb/

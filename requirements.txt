@@ -8,6 +8,7 @@ trl==1.20.0
 tokenizers==0.23.3
 huggingface_hub==2.8.0
 kernels==0.19.3        # FlashAttention-2 kernel used by train_cpt.py / train_sft.py
+sentence-transformers==6.3.0  # LaBSE filter in scripts/data/05_build_sft_translation_variant.py
 numpy
 pandas
 pyarrow
