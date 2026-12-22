@@ -105,6 +105,7 @@ def _build_translate_table() -> dict[int, str | None]:
 _TRANSLATE = _build_translate_table()
 
 # --- Step 6: whitespace ------------------------------------------------------------------
+# Tabs and other Unicode spaces are already plain spaces by this step, so matching " " is enough.
 _SPACES_RE = re.compile(r" {2,}")
 _SPACE_AROUND_NEWLINE_RE = re.compile(r" *\n *")
 _MANY_NEWLINES_RE = re.compile(r"\n{3,}")
