@@ -304,7 +304,8 @@ python demo/app.py --share                                             # also pr
 python demo/app.py --model /workspace/checkpoints/sft_cpt_u70/final    # a local checkpoint
 ```
 
-or open [`demo/colab_demo.ipynb`](demo/colab_demo.ipynb) in Google Colab and run its cells: it
+or open [`demo/colab_demo.ipynb`](demo/colab_demo.ipynb) in Google Colab
+([direct link](https://colab.research.google.com/github/bilalrana351/urdu-english-qwen/blob/main/demo/colab_demo.ipynb)) and run its cells: it
 gets the repository, installs the dependencies and starts `demo/app.py --share`, which prints a
 public link that works while the cell runs. The model (1 GB) is downloaded from the Hub; the app
 uses a GPU runtime if there is one and otherwise runs on CPU. `demo/README.md` lists all options.
