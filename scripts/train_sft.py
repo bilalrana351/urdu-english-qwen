@@ -172,6 +172,7 @@ class PadCollator:
         for f in features:
             pad = n - len(f["input_ids"])
             batch["input_ids"].append(f["input_ids"] + [self.pad_id] * pad)
+            # Padding is labelled IGNORE_INDEX so it never contributes to the loss.
             batch["labels"].append(f["labels"] + [IGNORE_INDEX] * pad)
             batch["attention_mask"].append([1] * len(f["input_ids"]) + [0] * pad)
         return {k: torch.tensor(v, dtype=torch.long) for k, v in batch.items()}
