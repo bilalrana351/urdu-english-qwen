@@ -6,10 +6,11 @@ so a new share (e.g. 50 %) appears in every table and figure after re-running
 `scripts/eval_aggregate.py` and then this script. Nothing is typed in by hand here.
 
 Outputs:
-    report/figures/fig_cpt_curves.pdf    CPT Urdu/English validation loss, LR probe, SFT val loss
-    report/figures/fig_q1.pdf            perplexity and judge score against Urdu share
-    report/figures/fig_q2.pdf            paired judge differences CPT->SFT minus direct SFT
-    report/generated/*.tex               table bodies \\input by report.tex
+    report/figures/fig_cpt_curves.pdf    CPT Urdu/English and SFT validation loss; judge score by Urdu share
+    report/generated/tab_main.tex        perplexity (after CPT, final) and judge scores per model
+    report/generated/tab_q2.tex          paired judge differences CPT->SFT minus direct SFT, per share
+    report/generated/macros.tex          share list quoted in the text
+Figures are sized for the single-column report (text width 160 mm = 6.3 in).
 
 Run from anywhere:  /home/bilal/urdu-english-qwen/.venv/bin/python report/make_assets.py
 """
@@ -25,7 +26,6 @@ import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
-from matplotlib.lines import Line2D  # noqa: E402
 
 REPORT = Path(__file__).resolve().parent
 RESULTS = Path(os.environ.get("REPORT_RESULTS", REPORT.parent / "results"))  # override only for tests
@@ -96,9 +96,9 @@ def series(rows, key):
     return [x / 1e6 for x, _ in pts], [y for _, y in pts]
 
 
-# ---------------------------------------------------------------- figure 1: training curves
+# ---------------------------------------------------------------- figure 1: training curves and Q1
 def fig_curves():
-    fig, ax = plt.subplots(1, 4, figsize=(7.05, 1.95))
+    fig, ax = plt.subplots(1, 4, figsize=(6.3, 1.55))
     for s in SHARES:
         L = log(f"cpt_u{s}")
         x, y = series(L, "eval_urdu_loss")
@@ -110,38 +110,16 @@ def fig_curves():
     for a in ax[:2]:
         a.set_xlabel("CPT tokens seen (M)")
     ax[0].set_ylabel("cross-entropy (nats/token)")
-    ax[0].legend(frameon=False, loc="upper right", handlelength=1.6)
+    ax[0].set_ylim(1.35, 3.75)
+    ax[0].legend(frameon=False, loc="upper right", handlelength=1.4, fontsize=6, labelspacing=0.2)
     # direct label for the outlier curve in (b)
     base_en = series(log(f"cpt_u{SHARES[0]}"), "eval_english_loss")[1][0]
     ax[1].axhline(base_en, color=GRAY, lw=0.8, ls=":")
-    ax[1].set_ylim(2.97, None)
+    ax[1].set_ylim(2.92, None)
     ax[1].text(102, base_en - 0.015, "base model", color=GRAY, fontsize=6.5, ha="right", va="top")
 
-    # (c) learning-rate probe: final Urdu vs English val loss
-    probe = []
-    for p in sorted((RESULTS / "runs").glob("lrprobe_lr*")):
-        lr = float(p.name.replace("lrprobe_lr", ""))
-        L = load_jsonl(p / "log.jsonl")
-        u = [r["eval_urdu_loss"] for r in L if "eval_urdu_loss" in r]
-        e = [r["eval_english_loss"] for r in L if "eval_english_loss" in r]
-        probe.append((lr, u[-1], e[-1], u[0], e[0]))
-    probe.sort()
+    # (c) SFT validation loss
     a = ax[2]
-    a.plot([p[2] for p in probe], [p[1] for p in probe], color=GRAY, lw=0.8, zorder=1)
-    for i, (lr, u, e, _, _) in enumerate(probe):
-        c = RAMP[[0, 2, 3, 5][i]] if len(probe) == 4 else RAMP[2]
-        chosen = abs(lr - 5e-5) < 1e-12
-        a.scatter(e, u, s=70 if chosen else 26, color=c, edgecolor="white", linewidth=0.6, zorder=3,
-                  marker="*" if chosen else "o")
-        a.annotate(f"{lr:.0e}".replace("e-0", "e-"), (e, u), textcoords="offset points",
-                   xytext=(4, 2), fontsize=6.5)
-    a.set_title("(c) LR probe, 12.3M tokens")
-    a.set_xlabel("English val. loss")
-    a.set_ylabel("Urdu val. loss")
-    a.set_xlim(3.03, 3.42)
-
-    # (d) SFT validation loss
-    a = ax[3]
     L = log("sft_base")
     st = [r["step"] for r in L if "eval_loss" in r]
     a.plot(st, [r["eval_loss"] for r in L if "eval_loss" in r], color=GRAY, ls="--",
@@ -150,71 +128,37 @@ def fig_curves():
         L = log(f"sft_cpt_u{s}")
         a.plot([r["step"] for r in L if "eval_loss" in r], [r["eval_loss"] for r in L if "eval_loss" in r],
                color=color(s), lw=1.0, label=f"CPT {s}%")
-    a.set_ylim(1.2, 2.3)
-    a.set_title("(d) SFT: val. loss")
+    a.set_ylim(1.2, 2.95)
+    a.set_title("(c) SFT: val. loss")
     a.set_xlabel("SFT optimizer step")
-    a.legend(frameon=False, loc="upper right", handlelength=1.4, fontsize=6.2, labelspacing=0.25)
-    fig.tight_layout(w_pad=0.8)
-    fig.savefig(FIG / "fig_cpt_curves.pdf")
-    plt.close(fig)
+    a.legend(frameon=False, loc="upper right", handlelength=1.4, fontsize=6, labelspacing=0.2)
 
-
-# ---------------------------------------------------------------- figure 2: Q1
-def fig_q1():
-    fig, ax = plt.subplots(1, 3, figsize=(7.05, 1.85))
-    xs = SHARES
-    for k, (split, title) in enumerate([("urdu_val", "(a) Urdu val. perplexity"),
-                                        ("english_val", "(b) English val. perplexity")]):
-        a = ax[k]
-        a.plot(xs, [PPL[f"cpt_u{s}"][split]["ppl"] for s in xs], color=RAMP[3], marker="o", ms=3.5,
-               label="after CPT")
-        js = [s for s in xs if f"sft_cpt_u{s}" in PPL]
-        a.plot(js, [PPL[f"sft_cpt_u{s}"][split]["ppl"] for s in js], color=RAMP[0], marker="s", ms=3.5,
-               ls="-", label="after CPT→SFT")
-        a.axhline(PPL["base"][split]["ppl"], color=GRAY, ls=":", lw=0.8)
-        a.axhline(PPL["sft_base"][split]["ppl"], color=GRAY, ls="--", lw=0.8)
-        a.set_title(title)
-        a.set_xlabel("Urdu share in CPT (%)")
-        a.set_xticks(xs)
-        a.set_yscale("log")
-        a.yaxis.set_major_formatter(matplotlib.ticker.FormatStrFormatter("%g"))
-        a.yaxis.set_minor_formatter(matplotlib.ticker.NullFormatter())
-    ax[0].set_yticks([4, 5, 6, 8, 10, 15])
-    ax[1].set_yticks([20, 25, 30, 40, 50])
-    ax[0].text(xs[0], PPL["base"]["urdu_val"]["ppl"] * 0.93, "base", color=GRAY, fontsize=6.5, va="top")
-    ax[0].text(xs[0], PPL["sft_base"]["urdu_val"]["ppl"] * 0.95, "SFT, no CPT", color=GRAY,
-               fontsize=6.5, va="top")
-    ax[1].text(xs[-1], PPL["base"]["english_val"]["ppl"] * 1.02, "base", color=GRAY, fontsize=6.5,
-               va="bottom", ha="right")
-    ax[1].text(xs[0], PPL["sft_base"]["english_val"]["ppl"] * 1.03, "SFT, no CPT", color=GRAY,
-               fontsize=6.5, va="bottom")
-    ax[0].set_ylabel("perplexity (log scale)")
-    ax[0].legend(frameon=False, loc="lower right", bbox_to_anchor=(1.0, 0.22), handlelength=1.6)
-
-    a = ax[2]
+    # (d) Q1: judge overall score after SFT against the Urdu share, by response language
+    a = ax[3]
     rows = SUMMARY["paired"]["urdu_share"]["rows"]
     ref = SUMMARY["judge"]["sft_base"]["by_lang"]
-    for lang, col, mk, off, name in [("ur", RAMP[3], "o", -0.9, "Urdu resp."),
-                                     ("en", "#f47230", "s", 0.9, "English resp.")]:
+    for lang, col, mk, off, lab in [("ur", RAMP[3], "o", -0.9, "Urdu ans."),
+                                    ("en", "#f47230", "s", 0.9, "English ans.")]:
         ss = [s for s in JSHARES if str(s) in rows]
         m = [rows[str(s)]["judge_overall"][lang]["mean"] for s in ss]
         lo = [rows[str(s)]["judge_overall"][lang]["lo"] for s in ss]
         hi = [rows[str(s)]["judge_overall"][lang]["hi"] for s in ss]
         a.errorbar([s + off for s in ss], m, yerr=[[mm - l for mm, l in zip(m, lo)],
-                   [h - mm for mm, h in zip(m, hi)]], color=col, marker=mk, ms=3.5, capsize=1.5,
-                   elinewidth=0.7, lw=1.0, label=name)
+                   [h - mm for mm, h in zip(m, hi)]], color=col, marker=mk, ms=3.2, capsize=1.5,
+                   elinewidth=0.7, lw=1.0, label=lab)
         a.axhline(ref[lang]["overall"]["mean"], color=col, ls="--", lw=0.8)
-    a.set_title("(c) Judge overall score (1–5)")
+    a.set_title("(d) Judge score after SFT")
     a.set_xlabel("Urdu share in CPT (%)")
     a.set_xticks(SHARES)
-    a.set_ylim(1, 4.7)
-    a.legend(frameon=False, loc="upper center", ncol=2, handlelength=1.4, columnspacing=0.8)
+    a.set_ylim(1, 5.6)
+    a.legend(frameon=False, loc="upper center", ncol=2, handlelength=1.2, columnspacing=0.6,
+             fontsize=6.2, handletextpad=0.3)
     fig.tight_layout(w_pad=0.8)
-    fig.savefig(FIG / "fig_q1.pdf")
+    fig.savefig(FIG / "fig_cpt_curves.pdf")
     plt.close(fig)
 
 
-# ---------------------------------------------------------------- figure 3: Q2 forest plot
+# ---------------------------------------------------------------- paired comparisons
 SUBSETS = [("all", "all", None), ("Urdu resp.", "by_lang", "ur"), ("English resp.", "by_lang", "en"),
            ("QA", "by_task", "qa"), ("Summarization", "by_task", "summarization"),
            ("Translation", "by_task", "translation")]
@@ -223,35 +167,6 @@ SUBSETS = [("all", "all", None), ("Urdu resp.", "by_lang", "ur"), ("English resp
 def q2_cell(tag: str, group: str, key: str | None, crit: str = "overall") -> dict:
     d = SUMMARY["paired"]["q2_vs_sft_base"][tag]
     return d["all"][crit] if group == "all" else d[group][key][crit]
-
-
-def fig_q2():
-    fig, a = plt.subplots(figsize=(3.35, 2.6))
-    ss = [s for s in JSHARES if f"sft_cpt_u{s}" in SUMMARY["paired"]["q2_vs_sft_base"]]
-    n = len(ss)
-    for i, (label, g, k) in enumerate(SUBSETS):
-        for j, s in enumerate(ss):
-            c = q2_cell(f"sft_cpt_u{s}", g, k)
-            y = i + (j - (n - 1) / 2) * 0.16
-            sig = c["p"] < 0.05
-            a.plot([c["lo"], c["hi"]], [y, y], color=color(s), lw=1.0)
-            a.scatter(c["mean_diff"], y, s=16, marker=marker(s), color=color(s) if sig else "white",
-                      edgecolor=color(s), linewidth=0.9, zorder=3)
-    a.axvline(0, color=GRAY, lw=0.8)
-    a.set_yticks(range(len(SUBSETS)))
-    a.set_yticklabels([f"{l} (n={q2_cell('sft_cpt_u%d' % ss[0], g, k)['n']})" for l, g, k in SUBSETS])
-    a.invert_yaxis()
-    a.grid(axis="y", visible=False)
-    a.set_xlabel("Δ judge overall score, CPT→SFT − direct SFT")
-    handles = [Line2D([], [], color=color(s), marker=marker(s), ms=4, lw=1.0, label=f"CPT {s}%")
-               for s in ss]
-    handles.append(Line2D([], [], color=GRAY, marker="o", ms=4, lw=0, markerfacecolor="white",
-                          label="open: p ≥ 0.05"))
-    a.legend(handles=handles, frameon=False, loc="lower center", bbox_to_anchor=(0.4, 1.0), ncol=3,
-             fontsize=6.5, handlelength=1.4, columnspacing=0.9, borderaxespad=0.1)
-    fig.tight_layout()
-    fig.savefig(FIG / "fig_q2.pdf")
-    plt.close(fig)
 
 
 # ---------------------------------------------------------------- tables
@@ -271,11 +186,11 @@ def fmt_d(c: dict, star: bool = True, small: bool = False) -> str:
 
 def name(tag: str) -> str:
     if tag == "base":
-        return "Qwen2.5-0.5B (base)"
+        return "Qwen base"
     if tag == "instruct":
-        return "Qwen2.5-0.5B-Instruct"
+        return "Qwen Instruct"
     if tag == "sft_base":
-        return "SFT only (no CPT)"
+        return "SFT only"
     m = re.fullmatch(r"sft_cpt_u(\d+)", tag)
     if m:
         return f"CPT {m.group(1)}\\%$\\to$SFT"
@@ -292,107 +207,48 @@ def row_style(tag: str, cells: list[str]) -> str:
     return " & ".join(cells) + " \\\\"
 
 
-def table_ppl():
-    tags = ["base", "instruct"] + [f"cpt_u{s}" for s in SHARES] + ["sft_base"] + \
-           [f"sft_cpt_u{s}" for s in SHARES if f"sft_cpt_u{s}" in PPL]
-    lines = []
-    for t in tags:
-        if t in ("cpt_u%d" % SHARES[0], "sft_base"):
-            lines.append("\\midrule")
-        p = PPL[t]
-        cells = [name(t), f"{p['urdu_val']['ppl']:.2f}", f"{p['urdu_test']['ppl']:.2f}",
-                 f"{p['english_val']['ppl']:.2f}"]
-        lines.append(row_style(t, cells))
-    (GEN / "tab_ppl.tex").write_text("\n".join(lines) + "\n")
-
-
 def ci(c: dict) -> str:
     return f"{c['mean']:.2f} {{\\scriptsize[{c['lo']:.2f}, {c['hi']:.2f}]}}"
 
 
-def table_judge():
+def table_main():
+    """One row per model: perplexity after CPT and of the final model (Urdu val, English val), and
+    judge overall score on all prompts (with 95% CI) and on Urdu- and English-answer prompts."""
     J = SUMMARY["judge"]
-    LC = SUMMARY["language_consistency"]
-    tags = ["base", "instruct", "sft_base"] + [f"sft_cpt_u{s}" for s in JSHARES]
+    groups = [["base", "instruct"], ["sft_base"] + [f"sft_cpt_u{s}" for s in JSHARES]]
     lines = []
-    for t in tags:
-        if t == "sft_base":
+    for gi, g in enumerate(groups):
+        if gi:
             lines.append("\\midrule")
-        j = J[t]
-        lj = j["correct_language_judge"]
-        ls = LC[t]["overall"]
-        chrf = SUMMARY["chrf"].get(t, {})
-        cells = [name(t), ci(j["overall"]), ci(j["by_lang"]["ur"]["overall"]),
-                 ci(j["by_lang"]["en"]["overall"]),
-                 f"{j['by_task']['qa']['overall']['mean']:.2f}",
-                 f"{j['by_task']['summarization']['overall']['mean']:.2f}",
-                 f"{j['by_task']['translation']['overall']['mean']:.2f}",
-                 f"{lj['n_pass']}/{lj['n']}", f"{ls['n_pass']}/{ls['n']}",
-                 f"{chrf['en->ur']['chrf']:.1f}/{chrf['ur->en']['chrf']:.1f}" if chrf else "--"]
-        lines.append(row_style(t, cells))
-    (GEN / "tab_judge.tex").write_text("\n".join(lines) + "\n")
+        for t in g:
+            m = re.fullmatch(r"sft_cpt_u(\d+)", t)
+            c = PPL.get(f"cpt_u{m.group(1)}") if m else None
+            p = PPL[t]
+            cells = [name(t)]
+            cells += [f"{c['urdu_val']['ppl']:.2f}", f"{c['english_val']['ppl']:.2f}"] if c else ["--", "--"]
+            cells += [f"{p['urdu_val']['ppl']:.2f}", f"{p['english_val']['ppl']:.2f}"]
+            j = J[t]
+            cells += [ci(j["overall"]), f"{j['by_lang']['ur']['overall']['mean']:.2f}",
+                      f"{j['by_lang']['en']['overall']['mean']:.2f}"]
+            lines.append(row_style(t, cells))
+    (GEN / "tab_main.tex").write_text("\n".join(lines) + "\n")
 
 
 def table_q2():
-    """Main comparison for the final model, all subsets and criteria, then 'all' rows of the others."""
+    """Per share: paired judge difference to direct SFT, all prompts and by response language."""
     d = SUMMARY["paired"]["q2_vs_sft_base"]
-    lines = []
-    for label, g, k in SUBSETS:
-        c = q2_cell(FINAL, g, k)
-        cr = q2_cell(FINAL, g, k, "correctness")
-        fl = q2_cell(FINAL, g, k, "fluency")
-        inf = q2_cell(FINAL, g, k, "instruction_following")
-        lines.append(" & ".join([label, str(c["n"]), f"{c['mean_a']:.2f}", f"{c['mean_b']:.2f}",
-                                 fmt_d(c), fmt_p(c["p"]), f"{c['wins']}/{c['ties']}/{c['losses']}",
-                                 fmt_d(cr, small=True), fmt_d(fl, small=True),
-                                 fmt_d(inf, small=True)]) + " \\\\")
-    (GEN / "tab_q2_final.tex").write_text("\n".join(lines) + "\n")
-
     lines = []
     for s in JSHARES:
         t = f"sft_cpt_u{s}"
         if t not in d:
             continue
-        cells = [f"{s}\\%"]
-        for label, g, k in SUBSETS[:3]:
+        c = q2_cell(t, "all", None)
+        cells = [f"{s}\\%", fmt_d(c, small=True), fmt_p(c["p"])]
+        for _, g, k in SUBSETS[1:3]:
             c = q2_cell(t, g, k)
-            cells += [fmt_d(c), fmt_p(c["p"])]
+            cells += [fmt_d(c, small=True), fmt_p(c["p"])]
         lines.append(row_style(t, cells))
-    (GEN / "tab_q2_shares.tex").write_text("\n".join(lines) + "\n")
-
-
-def table_q1():
-    rows = SUMMARY["paired"]["urdu_share"]["rows"]
-    ref = SUMMARY["paired"]["urdu_share"]["reference"]
-    lines = []
-    for s in SHARES:
-        r = rows.get(str(s))
-        cpt = PPL[f"cpt_u{s}"]
-        replay = 100 - s
-        cells = [f"{s}\\% / {replay}\\%", f"{0.01 * s * 102.4:.1f}",
-                 f"{cpt['urdu_val']['ppl']:.2f}", f"{cpt['english_val']['ppl']:.2f}"]
-        if r and r.get("judge_available"):
-            cells += [ci(r["judge_overall"]["ur"]), ci(r["judge_overall"]["en"])]
-            if f"sft_cpt_u{s}" == ref:
-                cells += ["reference", "reference"]
-            else:
-                cells += [fmt_d(r["vs_ref"]["ur"]) + f", p={r['vs_ref']['ur']['p']:.2f}",
-                          fmt_d(r["vs_ref"]["en"]) + f", p={r['vs_ref']['en']['p']:.2f}"]
-        else:
-            cells += ["--"] * 4
-        lines.append(row_style(f"sft_cpt_u{s}", cells))
-    (GEN / "tab_q1.tex").write_text("\n".join(lines) + "\n")
-
-
-def table_runs():
-    """Wall-clock time, throughput and memory of each training run."""
-    lines = []
-    for s in SHARES:
-        c = json.loads((RESULTS / "runs" / f"cpt_u{s}" / "run_config.json").read_text())
-        tps = [r["tokens_per_s"] for r in log(f"cpt_u{s}") if "tokens_per_s" in r]
-        lines.append(f"% cpt_u{s}: {c['train_runtime_s'] / 60:.1f} min, last tokens/s {tps[-1]:.0f}, "
-                     f"peak {c['peak_mem_gb']} GB")
-    (GEN / "runs_note.tex").write_text("\n".join(lines) + "\n")
+    (GEN / "tab_q2.tex").write_text("\n".join(lines) + "\n")
 
 
 def macros():
@@ -405,12 +261,7 @@ def macros():
 if __name__ == "__main__":
     print("CPT shares:", SHARES, "with SFT+judge:", JSHARES)
     fig_curves()
-    fig_q1()
-    fig_q2()
-    table_ppl()
-    table_judge()
+    table_main()
     table_q2()
-    table_q1()
-    table_runs()
     macros()
     print("wrote", sorted(p.name for p in FIG.iterdir()), sorted(p.name for p in GEN.iterdir()))

@@ -424,5 +424,5 @@ Data: the Urdu Wikipedia, UFAL and Express sources of our Assignment-1 corpus; F
 Alpaca-cleaned, and SQuAD. Libraries: Hugging Face transformers, datasets, accelerate, peft and
 huggingface_hub, PyTorch, Gradio, sacrebleu and the Anthropic SDK.
 
-Authors: Bilal Rana, **[other group members: names to be added]**. CS 417 Large Language Models,
+Authors: Bilal Rana (454035), Haseeb Ul Haq (454512), Samama Usman (454520), Muhammad Moiz (464192). CS 417 Large Language Models,
 NUST SEECS.
