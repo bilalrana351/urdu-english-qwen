@@ -253,6 +253,7 @@ class ChatModel:
         Returns (ids, number of earlier user turns dropped).
         """
         budget = self.max_context_tokens - max_new_tokens
+        # The system prompt is always kept; only old conversation turns get trimmed.
         system = messages[:1] if messages[0]["role"] == "system" else []
         turns = messages[len(system):]
         dropped = 0
