@@ -37,14 +37,17 @@ sft() {   # sft <start model> <run name>
   gen $CKPT/$2/final $2 chatml
 }
 
+# Baselines first: these don't depend on the Urdu share, so they only run once.
 ppl Qwen/Qwen2.5-0.5B base
 ppl Qwen/Qwen2.5-0.5B-Instruct instruct
+# base gets our ChatML prompt like the fine-tuned models; Instruct keeps its own chat template.
 gen Qwen/Qwen2.5-0.5B base chatml
 gen Qwen/Qwen2.5-0.5B-Instruct instruct model
 
 first=1
 for P in $SHARES; do
   cpt $P
+  # sft_base (the Q2 control) skips CPT entirely, so it only needs training once.
   if [ $first = 1 ]; then sft Qwen/Qwen2.5-0.5B sft_base; first=0; fi
   sft $CKPT/cpt_u$P/final sft_cpt_u$P
   echo "SHARE_${P}_DONE"
