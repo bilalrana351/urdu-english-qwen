@@ -66,13 +66,14 @@ when the system-prompt box is empty. Our model's template does not.
 
 ## Deploy as a Hugging Face Space
 
-This project's demo is not hosted as a Space: when we tried (December 2026), Hugging Face
-required a paid PRO subscription to host Gradio Spaces, including on free CPU hardware. The app
-is delivered as `demo/app.py` (run locally, `--share` gives a temporary public link) and as the
-Colab notebook `demo/colab_demo.ipynb`. The steps below are for an account that can host Gradio
-Spaces; they were prepared but not run end to end. The Space repo needs `app.py`,
-`requirements.txt`, the `urdullm/` package and a `README.md` with the Space settings
-(`demo/SPACE_README.md`). `app.py` finds `urdullm/` whether it sits next to `app.py` (Space) or
+The demo is hosted at <https://huggingface.co/spaces/bilalrana351/urdu-english-qwen-demo> on ZeroGPU (a free shared GPU). Hugging Face no longer lets free
+accounts create Gradio Spaces on CPU hardware, but ZeroGPU Spaces are allowed. The Space holds
+the three files in `demo/space/` (`app.py`, `requirements.txt`, `README.md`), a copy of
+`demo/app.py` named `demo_app.py`, and the `urdullm/` package. `demo/space/app.py` loads the
+model once and wraps the reply function in `@spaces.GPU`, so each request borrows a GPU for a few
+seconds. The CPU instructions below (`demo/SPACE_README.md`, `demo/requirements.txt`) are for an
+account that can host CPU Spaces; they were prepared but not run end to end.
+`app.py` finds `urdullm/` whether it sits next to `app.py` (Space) or
 one level up (this repo).
 
 From the repo root, with `huggingface_hub` 2.x (`hf` CLI) and a write token:

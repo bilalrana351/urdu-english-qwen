@@ -19,7 +19,7 @@ the other shares differs significantly from the 80% reference share.
 | Final model (`sft_cpt_u70`) | https://huggingface.co/bilalrana351/qwen2.5-0.5b-urdu-english |
 | Its CPT checkpoint (`cpt_u70`) | https://huggingface.co/bilalrana351/qwen2.5-0.5b-urdu-cpt |
 | All other checkpoints (one subfolder per tag) | https://huggingface.co/bilalrana351/qwen2.5-0.5b-urdu-english-ablations |
-| Live demo | [`demo/app.py`](demo/app.py) (Gradio, run locally) and [`demo/colab_demo.ipynb`](demo/colab_demo.ipynb), see [Demo](#6-demo) |
+| Live demo | **[Hosted Space](https://huggingface.co/spaces/bilalrana351/urdu-english-qwen-demo)** (opens in the browser, free shared GPU); also [`demo/app.py`](demo/app.py) (Gradio, run locally) and [`demo/colab_demo.ipynb`](demo/colab_demo.ipynb), see [Demo](#6-demo) |
 | Technical report | [`report/report.pdf`](report/report.pdf) (source `report/report.tex`) |
 | All result tables | [`results/summary.md`](results/summary.md) (machine-readable: [`results/summary.json`](results/summary.json)) |
 | Follow-up (phase 2) model, better at translation | https://huggingface.co/bilalrana351/qwen2.5-0.5b-urdu-english-enhanced, see [Follow-up experiments](#follow-up-experiments-phase-2) |
@@ -495,8 +495,9 @@ are released under CC BY-NC-SA 4.0, for research and teaching only. The evaluati
   would pass as Urdu; the judge's `correct_language` field covers this.
 - **Baseline prompting.** The raw base model is prompted in ChatML, a format it was never trained
   on, and 34 of its 60 responses hit the 320-token limit; its low scores partly reflect that.
-- **No permanently hosted demo.** Hugging Face Spaces for Gradio now need a paid subscription, so
-  the demo runs locally or on Colab, and its public link lasts only while it runs.
+- **The hosted demo depends on free shared hardware.** The Space runs on Hugging Face ZeroGPU,
+  which gives each visitor a small daily GPU quota and may queue requests. The Colab notebook and
+  `demo/app.py` are the fallbacks.
 
 ## Acknowledgements
 
